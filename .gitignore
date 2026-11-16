@@ -1,0 +1,55 @@
+# Operating system and editors
+.DS_Store
+.idea/
+.vscode/
+
+# Python and local environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+.python-version
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Notebook cache
+.ipynb_checkpoints/
+
+# Datasets: keep only documentation
+/data/*
+!/data/README.md
+
+# Checkpoints and experiment logs
+/checkpoints/
+/runs/
+/wandb/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.log
+
+# Large numerical arrays and archives
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# Generated build and temporary files
+/build/
+/dist/
+/tmp/

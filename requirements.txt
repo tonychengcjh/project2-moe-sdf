@@ -1,0 +1,2 @@
+# Dependencies will be added with verified versions when implementation begins.
+# Planned tools: PyTorch, NumPy, SciPy, Matplotlib, scikit-image, trimesh/Open3D.
