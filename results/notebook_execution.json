@@ -1,0 +1,45 @@
+[
+  {
+    "notebook": "01_data_preparation.ipynb",
+    "status": "passed",
+    "code_cells": 10,
+    "seconds": 11.02,
+    "idempotent_rerun_verified": true
+  },
+  {
+    "notebook": "02_baseline.ipynb",
+    "status": "passed",
+    "code_cells": 6,
+    "seconds": 0.77
+  },
+  {
+    "notebook": "03_moe_sdf.ipynb",
+    "status": "passed",
+    "code_cells": 5,
+    "seconds": 0.65
+  },
+  {
+    "notebook": "04_attention_ablation.ipynb",
+    "status": "passed",
+    "code_cells": 4,
+    "seconds": 0.59
+  },
+  {
+    "notebook": "05_efficient_attention.ipynb",
+    "status": "passed",
+    "code_cells": 4,
+    "seconds": 0.64
+  },
+  {
+    "notebook": "06_expert_sampling.ipynb",
+    "status": "passed",
+    "code_cells": 3,
+    "seconds": 0.63
+  },
+  {
+    "notebook": "07_results_and_visualization.ipynb",
+    "status": "passed",
+    "code_cells": 2,
+    "seconds": 0.66
+  }
+]

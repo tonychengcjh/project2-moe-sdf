@@ -24,6 +24,7 @@ env/
 
 # Notebook cache
 .ipynb_checkpoints/
+.cache/
 
 # Datasets: keep only documentation
 /data/*

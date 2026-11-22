@@ -1,1 +1,1 @@
-"""Mixture-of-experts SDF project; implementation pending."""
+"""SDF data preparation utilities; neural model training is a later milestone."""

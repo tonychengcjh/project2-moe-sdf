@@ -1,0 +1,152 @@
+[
+  {
+    "file": "100026.stl",
+    "source_sha256": "f1f1a4d7239df03d084d0e3dbfeba467f4e32a1f227b15b71e1e3881055479b5",
+    "accepted": false,
+    "vertices": 117,
+    "triangles": 270,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 16,
+    "inconsistent_shared_edges": 17,
+    "zero_area_faces": 11,
+    "duplicate_faces": 0,
+    "vertex_connected_components": 1,
+    "signed_volume": -40648.94252687979,
+    "component_signed_volumes": [
+      -40648.94252687979
+    ],
+    "bbox_extents": [
+      51.0,
+      54.95636,
+      142.8358
+    ],
+    "self_intersections_checked": true,
+    "passes_basic_checks": false,
+    "vertex_manifold": true,
+    "self_intersection_pairs": 51,
+    "reason": "Rejected mesh: nonmanifold_edges, zero_area_faces, nonorientable surface, self-intersections, near-degenerate faces"
+  },
+  {
+    "file": "100027.stl",
+    "source_sha256": "9e12d440a3552cba14df57c0e20a7ec5437b62c6611c215bf47860797f5e0d9c",
+    "accepted": false,
+    "vertices": 218,
+    "triangles": 508,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 56,
+    "inconsistent_shared_edges": 3,
+    "zero_area_faces": 18,
+    "duplicate_faces": 3,
+    "vertex_connected_components": 1,
+    "signed_volume": 4496.330037271057,
+    "component_signed_volumes": [
+      4496.330037271057
+    ],
+    "bbox_extents": [
+      90.733960100702,
+      41.0,
+      7.100000000000023
+    ],
+    "self_intersections_checked": true,
+    "passes_basic_checks": false,
+    "vertex_manifold": true,
+    "self_intersection_pairs": 190,
+    "reason": "Rejected mesh: nonmanifold_edges, zero_area_faces, duplicate_faces, nonorientable surface, self-intersections, near-degenerate faces"
+  },
+  {
+    "file": "100028.stl",
+    "source_sha256": "77ab6ad7276efc04cbd5ac1da74ff171f4fc2789324e382e92915bca0dae2619",
+    "accepted": true,
+    "vertices": 120,
+    "triangles": 228,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "inconsistent_shared_edges": 0,
+    "zero_area_faces": 0,
+    "duplicate_faces": 0,
+    "vertex_connected_components": 3,
+    "signed_volume": 0.036004699598056814,
+    "component_signed_volumes": [
+      0.02588813753447838,
+      0.005056975499387977,
+      0.005059586564190456
+    ],
+    "bbox_extents": [
+      1.6,
+      0.20713347761304465,
+      0.16126648313824474
+    ],
+    "self_intersections_checked": true,
+    "passes_basic_checks": true,
+    "vertex_manifold": true,
+    "self_intersection_pairs": 0,
+    "orientable": true,
+    "near_degenerate_faces": 0,
+    "component_count": 3,
+    "component_volumes_normalized": [
+      0.005056975499387978,
+      0.005059586564190456,
+      0.02588813753447838
+    ],
+    "outward_flipped_components": [],
+    "winding_corrected": false,
+    "nested_components": false,
+    "component_policy": "all disjoint non-nested components retained",
+    "final_inconsistent_shared_edges": 0
+  },
+  {
+    "file": "100029.stl",
+    "source_sha256": "24bf46eb22e100337fb7b07a98db264e4d68918bae21c068c9440c9a759f9a5c",
+    "accepted": false,
+    "vertices": 202,
+    "triangles": 452,
+    "boundary_edges": 2,
+    "nonmanifold_edges": 8,
+    "inconsistent_shared_edges": 0,
+    "zero_area_faces": 20,
+    "duplicate_faces": 0,
+    "vertex_connected_components": 2,
+    "signed_volume": 20475.01527745516,
+    "component_signed_volumes": [
+      8651.66182483391,
+      11823.353452621244
+    ],
+    "bbox_extents": [
+      217.4628,
+      147.12316,
+      2.523315
+    ],
+    "self_intersections_checked": true,
+    "passes_basic_checks": false,
+    "vertex_manifold": true,
+    "self_intersection_pairs": 225,
+    "reason": "Rejected mesh: boundary_edges, nonmanifold_edges, zero_area_faces, nonorientable surface, self-intersections, near-degenerate faces"
+  },
+  {
+    "file": "100030.stl",
+    "source_sha256": "52c9b8596eb7df94ebef0e0e090c439a48826655c6ebcb45c60092691901ed17",
+    "accepted": false,
+    "vertices": 608,
+    "triangles": 1504,
+    "boundary_edges": 5,
+    "nonmanifold_edges": 228,
+    "inconsistent_shared_edges": 225,
+    "zero_area_faces": 5,
+    "duplicate_faces": 7,
+    "vertex_connected_components": 1,
+    "signed_volume": 253380.76934178555,
+    "component_signed_volumes": [
+      253380.76934178555
+    ],
+    "bbox_extents": [
+      96.90716,
+      60.45044,
+      88.4128
+    ],
+    "self_intersections_checked": true,
+    "passes_basic_checks": false,
+    "vertex_manifold": true,
+    "self_intersection_pairs": 66,
+    "reason": "Rejected mesh: boundary_edges, nonmanifold_edges, zero_area_faces, duplicate_faces, nonorientable surface, self-intersections, near-degenerate faces"
+  }
+]
