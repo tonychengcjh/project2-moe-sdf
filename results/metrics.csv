@@ -1,0 +1,2 @@
+run_id,dataset,shape_id,data_version,model,config_path,seed,parameters,test_mae,test_mse,train_seconds,query_ms,query_batch_size,device,git_commit,best_epoch,val_mae,test_mae_uniform,test_mae_near
+20261122-231630_mlp_100028,Thingi10K,100028,thingi10k_100028_seed42_5115a703c3,mlp,results/runs/20261122-231630_mlp_100028/config.json,42,8641,0.00338316,3.4927e-05,6.5,0.2306,8192,NVIDIA GeForce RTX 4060,642d4bd,96,0.00341744,0.0026825,0.00408382
