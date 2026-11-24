@@ -1,0 +1,47 @@
+[
+  {
+    "label": "MoE",
+    "experts": 64,
+    "run_id": "20261123-212206_moe_100028"
+  },
+  {
+    "label": "MoE modulated",
+    "experts": 64,
+    "run_id": "20261123-212223_moe_100028"
+  },
+  {
+    "label": "MLP matched",
+    "experts": 64,
+    "run_id": "20261123-212239_mlp_100028"
+  },
+  {
+    "label": "MoE",
+    "experts": 128,
+    "run_id": "20261123-212246_moe_100028"
+  },
+  {
+    "label": "MoE modulated",
+    "experts": 128,
+    "run_id": "20261123-212301_moe_100028"
+  },
+  {
+    "label": "MLP matched",
+    "experts": 128,
+    "run_id": "20261123-212318_mlp_100028"
+  },
+  {
+    "label": "MoE",
+    "experts": 256,
+    "run_id": "20261123-212325_moe_100028"
+  },
+  {
+    "label": "MoE modulated",
+    "experts": 256,
+    "run_id": "20261123-212353_moe_100028"
+  },
+  {
+    "label": "MLP matched",
+    "experts": 256,
+    "run_id": "20261123-212422_mlp_100028"
+  }
+]
