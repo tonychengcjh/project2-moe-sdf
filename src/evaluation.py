@@ -1,0 +1,173 @@
+"""Geometry checks for trained SDF models, run on saved checkpoints after training.
+
+region_check      sign errors and connected components of the predicted solid on a 2D window
+                  (default: the two U-shaped components of Thingi10K 100028 on z = 0.001)
+zoom_figure       ground truth vs prediction on that window
+update_metrics    add columns to an existing row of results/metrics.csv
+
+Ground truth uses the float64 distance query of src/preprocessing.py (SDFQuery) applied to the
+normalized_mesh.npz of the dataset the model was trained on.
+
+Command line (from the project root):
+    python -m src.evaluation <run_id> [<run_id> ...]
+"""
+import argparse
+import csv
+import json
+from pathlib import Path
+
+import numpy as np
+import torch
+from scipy import ndimage
+
+from src.models import build_model
+from src.train import load_dataset, predict, resolve_device
+
+# Section 16 of the handoff: the two U-shaped components of shape 100028.
+U_WINDOW = {'axis': 'z', 'level': 0.001, 'xlim': (0.30, 0.85), 'ylim': (-0.15, 0.15), 'step': 0.0025}
+
+
+# ---------------------------------------------------------------- loading
+def load_triangles(project_root, data_version):
+    path = Path(project_root) / 'data' / 'processed' / data_version / 'normalized_mesh.npz'
+    with np.load(path, allow_pickle=False) as archive:
+        return archive['triangles'].astype(np.float64)
+
+
+def load_run(project_root, run_id, device='auto', data=None):
+    """Rebuild a model from checkpoints/<run_id>/best.pt. Returns (model, checkpoint, data, device)."""
+    project_root = Path(project_root)
+    device = resolve_device(device)
+    ckpt = torch.load(project_root / 'checkpoints' / run_id / 'best.pt', map_location=device, weights_only=False)
+    if data is None:
+        data, _, version = load_dataset(project_root)
+        if ckpt.get('data_version') and version != ckpt['data_version']:
+            data, _, _ = load_dataset(project_root, Path('data/processed') / ckpt['data_version'] / 'samples.npz')
+    model = build_model(ckpt['config'], data).to(device)
+    model.load_state_dict(ckpt['model_state'])
+    model.eval()
+    return model, ckpt, data, device
+
+
+# ---------------------------------------------------------------- region check
+def window_points(window=U_WINDOW):
+    """Grid on a planar window. Returns (points [N, 3] float32, xs, ys)."""
+    step = window['step']
+    xs = np.arange(window['xlim'][0], window['xlim'][1] + step / 2, step)
+    ys = np.arange(window['ylim'][0], window['ylim'][1] + step / 2, step)
+    a, b = np.meshgrid(xs, ys, indexing='xy')
+    c = np.full_like(a, window['level'])
+    order = {'z': (a, b, c), 'y': (a, c, b), 'x': (c, a, b)}[window['axis']]
+    return np.stack(order, -1).reshape(-1, 3).astype(np.float32), xs, ys
+
+
+def ground_truth_sdf(triangles, points):
+    from src.preprocessing import SDFQuery  # needs Open3D; imported only when ground truth is required
+    return SDFQuery(triangles)(points)
+
+
+def region_check(pred, truth):
+    """Compare predicted and true SDF on a 2D grid (arrays of shape [ny, nx]).
+
+    sign_error          fraction of grid points with the wrong inside/outside sign
+    pred_components     4-connected components of the predicted solid (truth: true_components)
+    fill_error          fraction of true-outside points inside the bounding box of the true solid
+                        (notches and gaps between parts) that are predicted inside
+    iou                 inside-region IoU on the window
+    """
+    pred_in, true_in = pred < 0, truth < 0
+    rows, cols = np.nonzero(true_in)
+    box = np.zeros_like(true_in)
+    box[rows.min():rows.max() + 1, cols.min():cols.max() + 1] = True
+    holes = box & ~true_in
+    union = (pred_in | true_in).sum()
+    return {'sign_error': float((pred_in != true_in).mean()),
+            'pred_components': int(ndimage.label(pred_in)[1]),
+            'true_components': int(ndimage.label(true_in)[1]),
+            'fill_error': float(pred_in[holes].mean()) if holes.any() else 0.0,
+            'iou': float((pred_in & true_in).sum() / union) if union else 1.0}
+
+
+def evaluate_window(model, device, triangles, window=U_WINDOW, truth=None):
+    points, xs, ys = window_points(window)
+    if truth is None:
+        truth = ground_truth_sdf(triangles, points)
+    pred = predict(model, points, device).reshape(len(ys), len(xs))
+    truth = truth.reshape(len(ys), len(xs))
+    return region_check(pred, truth), pred, truth, xs, ys
+
+
+def zoom_figure(panels, xs, ys, window=U_WINDOW, path=None):
+    """panels: list of (title, sdf grid [ny, nx]); the first one is usually the ground truth."""
+    import matplotlib.pyplot as plt
+    extent = [xs[0], xs[-1], ys[0], ys[-1]]
+    lim = max(np.abs(p).max() for _, p in panels)
+    fig, axes = plt.subplots(len(panels), 1, figsize=(6.4, 2.9 * len(panels)), squeeze=False)
+    for ax, (title, grid) in zip(axes[:, 0], panels):
+        ax.imshow(grid, origin='lower', extent=extent, cmap='RdBu_r', vmin=-lim, vmax=lim)
+        if grid.min() < 0 < grid.max():
+            ax.contour(xs, ys, grid, levels=[0], colors='k', linewidths=1)
+        ax.set_title(title, fontsize=10)
+        ax.set_aspect('equal')
+    fig.tight_layout()
+    if path is not None:
+        fig.savefig(path, dpi=120, bbox_inches='tight')
+    return fig
+
+
+# ---------------------------------------------------------------- metrics file
+def update_metrics(path, run_id, values):
+    """Set columns of the row with this run_id in metrics.csv (new columns are appended)."""
+    path = Path(path)
+    with path.open(newline='', encoding='utf-8') as handle:
+        reader = csv.DictReader(handle)
+        fields, rows = list(reader.fieldnames), list(reader)
+    matches = [r for r in rows if r['run_id'] == run_id]
+    if len(matches) != 1:
+        raise KeyError(f'Expected exactly one row for run {run_id!r}, found {len(matches)}.')
+    matches[0].update({k: str(v) for k, v in values.items()})
+    fields += [k for k in values if k not in fields]
+    with path.open('w', newline='', encoding='utf-8') as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields, restval='')
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def u_region_for_run(project_root, run_id, device='auto', truth_cache=None):
+    """Region check for one run: writes results/runs/<run_id>/u_region.json, u_region.png
+    and the u_* columns of its metrics.csv row. Returns the check dict."""
+    project_root = Path(project_root)
+    model, ckpt, _, device = load_run(project_root, run_id, device)
+    triangles = load_triangles(project_root, ckpt['data_version'])
+    truth = None if truth_cache is None else truth_cache.get(ckpt['data_version'])
+    check, pred, truth, xs, ys = evaluate_window(model, device, triangles, truth=truth)
+    if truth_cache is not None:
+        truth_cache[ckpt['data_version']] = truth.reshape(-1, 1)
+    run_dir = project_root / 'results' / 'runs' / run_id
+    run_dir.mkdir(parents=True, exist_ok=True)
+    (run_dir / 'u_region.json').write_text(json.dumps({'window': U_WINDOW, **check}, indent=2))
+    name = ckpt['config'].get('model', 'mlp').upper()
+    title = f"{name} ({ckpt['parameters']:,} parameters, best epoch {ckpt['epoch']}): SDF at z = {U_WINDOW['level']}"
+    fig = zoom_figure([(f"Ground truth: SDF at z = {U_WINDOW['level']}", truth), (title, pred)], xs, ys,
+                      path=run_dir / 'u_region.png')
+    import matplotlib.pyplot as plt
+    plt.close(fig)
+    update_metrics(project_root / 'results' / 'metrics.csv', run_id,
+                   {'u_sign_error': f"{check['sign_error']:.4f}", 'u_components': check['pred_components'],
+                    'u_fill_error': f"{check['fill_error']:.4f}", 'u_iou': f"{check['iou']:.4f}"})
+    return check
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('run_ids', nargs='+')
+    ap.add_argument('--device', default='auto')
+    args = ap.parse_args()
+    cache = {}
+    for run_id in args.run_ids:
+        check = u_region_for_run(Path.cwd(), run_id, args.device, cache)
+        print(run_id, json.dumps(check))
+
+
+if __name__ == '__main__':
+    main()

@@ -61,10 +61,13 @@ def device_description(device):
 
 
 def git_commit(project_root):
+    """Short commit hash; '-dirty' if tracked code differs from it (results/ and docs/ are ignored,
+    since earlier runs in the same session append to results/metrics.csv)."""
     try:
         commit = subprocess.check_output(['git', 'rev-parse', '--short', 'HEAD'], cwd=project_root,
                                          stderr=subprocess.DEVNULL, text=True).strip()
-        dirty = subprocess.check_output(['git', 'status', '--porcelain', '--untracked-files=no'],
+        dirty = subprocess.check_output(['git', 'status', '--porcelain', '--untracked-files=no', '--', '.',
+                                         ':(exclude)results', ':(exclude)docs'],
                                         cwd=project_root, stderr=subprocess.DEVNULL, text=True).strip()
         return commit + ('-dirty' if dirty else '')
     except Exception:
