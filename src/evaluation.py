@@ -3,13 +3,17 @@
 region_check      sign errors and connected components of the predicted solid on a 2D window
                   (default: the two U-shaped components of Thingi10K 100028 on z = 0.001)
 zoom_figure       ground truth vs prediction on that window
+ReconstructionReference / reconstruction_for_run
+                  Marching Cubes on a shared grid, Chamfer distance with its two-sample floor,
+                  volume IoU and 3D connected components
 update_metrics    add columns to an existing row of results/metrics.csv
 
 Ground truth uses the float64 distance query of src/preprocessing.py (SDFQuery) applied to the
 normalized_mesh.npz of the dataset the model was trained on.
 
 Command line (from the project root):
-    python -m src.evaluation <run_id> [<run_id> ...]
+    python -m src.evaluation <run_id> [<run_id> ...]                    U-region check
+    python -m src.evaluation --reconstruction <run_id> [<run_id> ...]   reconstruction metrics
 """
 import argparse
 import csv
@@ -158,15 +162,116 @@ def u_region_for_run(project_root, run_id, device='auto', truth_cache=None):
     return check
 
 
+# ---------------------------------------------------------------- surface reconstruction
+# Shared grid: the mesh bounding box plus a margin, with the same step on every axis.
+RECONSTRUCTION = {'padding': 0.05, 'step': 0.005, 'surface_samples': 30000, 'seed': 0}
+
+
+def chamfer_distance(a, b):
+    """Unsquared symmetric Chamfer distance: mean_a min_b |a - b| + mean_b min_a |b - a|."""
+    from scipy.spatial import cKDTree
+    return float(cKDTree(b).query(a)[0].mean() + cKDTree(a).query(b)[0].mean())
+
+
+def reconstruction_grid(triangles, padding, step):
+    """Points [N, 3] (x-major order) and per-axis coordinates of the shared evaluation grid."""
+    vertices = np.asarray(triangles).reshape(-1, 3)
+    lo, hi = vertices.min(0) - padding, vertices.max(0) + padding
+    axes = [np.arange(lo[i], hi[i] + step / 2, step) for i in range(3)]
+    mesh = np.meshgrid(*axes, indexing='ij')
+    return np.stack(mesh, -1).reshape(-1, 3).astype(np.float32), axes
+
+
+def marching_cubes(values, axes):
+    """Triangles [F, 3, 3] of the zero level set of values [nx, ny, nz], or None without a zero crossing."""
+    from skimage import measure
+    if not values.min() < 0 < values.max():
+        return None
+    spacing = tuple(float(a[1] - a[0]) for a in axes)
+    vertices, faces, _, _ = measure.marching_cubes(values, level=0.0, spacing=spacing)
+    vertices = vertices + np.array([a[0] for a in axes])
+    return vertices[faces]
+
+
+class ReconstructionReference:
+    """Ground truth on the shared grid and the reference Chamfer values for one mesh.
+
+    chamfer_floor       Chamfer between two independent area-weighted samples of the true surface,
+                        each with surface_samples points: the value a perfect surface would get
+    chamfer_truth_grid  Chamfer of the Marching Cubes surface of the true SDF on the same grid
+                        (grid discretization reference)
+    """
+
+    def __init__(self, triangles, config=RECONSTRUCTION, truth_fn=None):
+        from src.data_utils import sample_surface
+        self.config = dict(config)
+        n, seed = int(config['surface_samples']), int(config['seed'])
+        self.points, self.axes = reconstruction_grid(triangles, config['padding'], config['step'])
+        self.shape = tuple(len(a) for a in self.axes)
+        truth_fn = truth_fn or (lambda p: ground_truth_sdf(triangles, p))
+        self.truth = np.asarray(truth_fn(self.points)).reshape(self.shape)
+        self.inside = self.truth < 0
+        self.components = int(ndimage.label(self.inside)[1])
+        self.surface = sample_surface(np.asarray(triangles, dtype=np.float64), n, seed)[0]
+        other = sample_surface(np.asarray(triangles, dtype=np.float64), n, seed + 1)[0]
+        self.chamfer_floor = chamfer_distance(self.surface, other)
+        self.chamfer_truth_grid = self.chamfer_to_truth(marching_cubes(self.truth, self.axes))
+
+    def chamfer_to_truth(self, triangles):
+        from src.data_utils import sample_surface
+        samples = sample_surface(triangles, int(self.config['surface_samples']), int(self.config['seed']) + 2)[0]
+        return chamfer_distance(samples, self.surface)
+
+    def evaluate(self, values):
+        """Metrics for a predicted SDF on the grid (array with self.shape entries)."""
+        values = np.asarray(values).reshape(self.shape)
+        inside = values < 0
+        union = (inside | self.inside).sum()
+        out = {'volume_iou': float((inside & self.inside).sum() / union) if union else 1.0,
+               'components': int(ndimage.label(inside)[1]), 'true_components': self.components,
+               'chamfer_floor': self.chamfer_floor, 'chamfer_truth_grid': self.chamfer_truth_grid,
+               'grid_shape': list(self.shape), **{k: self.config[k] for k in ('padding', 'step', 'surface_samples')}}
+        triangles = marching_cubes(values, self.axes)
+        if triangles is None:
+            out.update({'chamfer': float('nan'), 'status': 'failed: no zero crossing'})
+        else:
+            out.update({'chamfer': self.chamfer_to_truth(triangles), 'status': 'ok', 'faces': len(triangles)})
+        return out
+
+
+def reconstruction_for_run(project_root, run_id, device='auto', reference_cache=None):
+    """Reconstruction metrics for one run: writes results/runs/<run_id>/reconstruction.json and the
+    recon_* / chamfer columns of its metrics.csv row. Returns the metrics dict."""
+    project_root = Path(project_root)
+    model, ckpt, _, device = load_run(project_root, run_id, device)
+    cache = {} if reference_cache is None else reference_cache
+    if ckpt['data_version'] not in cache:
+        cache[ckpt['data_version']] = ReconstructionReference(load_triangles(project_root, ckpt['data_version']))
+    reference = cache[ckpt['data_version']]
+    metrics = reference.evaluate(predict(model, reference.points, device))
+    run_dir = project_root / 'results' / 'runs' / run_id
+    run_dir.mkdir(parents=True, exist_ok=True)
+    (run_dir / 'reconstruction.json').write_text(json.dumps(metrics, indent=2))
+    update_metrics(project_root / 'results' / 'metrics.csv', run_id,
+                   {'recon_iou': f"{metrics['volume_iou']:.4f}", 'recon_components': metrics['components'],
+                    'chamfer': f"{metrics['chamfer']:.6g}", 'chamfer_floor': f"{metrics['chamfer_floor']:.6g}"})
+    return metrics
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('run_ids', nargs='+')
     ap.add_argument('--device', default='auto')
+    ap.add_argument('--reconstruction', action='store_true',
+                    help='Compute Marching Cubes / Chamfer / IoU metrics instead of the U-region check')
     args = ap.parse_args()
     cache = {}
     for run_id in args.run_ids:
-        check = u_region_for_run(Path.cwd(), run_id, args.device, cache)
-        print(run_id, json.dumps(check))
+        if args.reconstruction:
+            result = reconstruction_for_run(Path.cwd(), run_id, args.device, cache)
+        else:
+            result = u_region_for_run(Path.cwd(), run_id, args.device, cache)
+        print(run_id, json.dumps(result))
 
 
 if __name__ == '__main__':
