@@ -1,0 +1,2 @@
+shape_id,data_version,genus,faces,grid_shape,grid_points,true_components,chamfer_floor,chamfer_truth_grid,truth_seconds,name
+509312,thingi10k_509312_seed42_206717ff18,29,19120,341x341x341,39651821,1,0.0177692,0.0178143,33.7,Catalan Wireframe Polyhedra
