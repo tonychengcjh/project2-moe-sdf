@@ -8,7 +8,7 @@ import pandas as pd
 
 from src.data_utils import sphere_dataset
 from src.models import build_model, count_parameters
-from src.run_sweep import OUT_DIR, RUN_FIELDS, model_configs, write_summary
+from src.run_sweep import OUT_DIR, RUN_FIELDS, VARIANTS, model_configs, write_summary
 
 
 class ModelConfigTests(unittest.TestCase):
@@ -17,6 +17,7 @@ class ModelConfigTests(unittest.TestCase):
         self.assertEqual(list(configs), ['mlp_64', 'mlp_128', 'mlp_256', 'moe_k64', 'moe_mod_k64', 'mlp_matched_k64',
                                          'moe_k128', 'moe_mod_k128', 'mlp_matched_k128', 'moe_k256', 'moe_mod_k256',
                                          'mlp_matched_k256'])
+        self.assertEqual(list(configs), VARIANTS)
         self.assertEqual([configs[f'mlp_matched_k{k}'][1]['hidden_dim'] for k in (64, 128, 256)], [67, 74, 87])
         self.assertTrue(configs['moe_mod_k256'][1]['distance_modulation'])
         self.assertFalse(configs['moe_k256'][1]['distance_modulation'])
@@ -42,7 +43,10 @@ class SummaryTests(unittest.TestCase):
                         writer.writerow({'shape_id': shape, 'variant': variant, 'label': variant, 'seed': seed,
                                          'status': 'ok', 'parameters': 1, 'test_mae': mae, 'volume_iou': mae / 10})
                 writer.writerow({'shape_id': '1', 'variant': 'moe_mod_k64', 'seed': 44, 'status': 'failed: x'})
-            summary = write_summary(tmp).set_index(['shape_id', 'variant'])
+            summary = write_summary(tmp)
+            self.assertEqual(list(summary['variant'].astype(str))[:2], ['moe_mod_k64', 'mlp_matched_k64'])
+            self.assertEqual(list(dict.fromkeys(summary['shape_id'].astype(str))), ['1', '2', 'all'])
+            summary = summary.set_index(['shape_id', 'variant'])
             self.assertEqual(summary.loc[('1', 'moe_mod_k64'), 'test_mae_mean'], 2.0)
             self.assertAlmostEqual(summary.loc[('1', 'moe_mod_k64'), 'test_mae_std'], np.sqrt(2.0))
             self.assertEqual(summary.loc[('1', 'moe_mod_k64'), 'n'], 2)       # the failed run is excluded
@@ -51,6 +55,8 @@ class SummaryTests(unittest.TestCase):
             comparisons = pd.read_csv(out / 'comparisons.csv').set_index(['reference', 'metric'])
             mae = comparisons.loc[('mlp_matched_k64', 'test_mae')]
             self.assertEqual((mae['shapes'], mae['shapes_moe_better']), (2, 1))
+            # shape 1: better by 2 with standard error 1 (not more than 2 SE); shape 2: worse by 1 with SE 0
+            self.assertEqual((mae['shapes_moe_better_2se'], mae['shapes_moe_worse_2se']), (0, 1))
             self.assertAlmostEqual(mae['mean_relative_difference'], ((2 - 4) / 4 + (6 - 5) / 5) / 2)
             iou = comparisons.loc[('mlp_matched_k64', 'volume_iou')]
             self.assertEqual(iou['shapes_moe_better'], 1)

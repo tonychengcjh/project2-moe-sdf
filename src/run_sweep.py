@@ -20,7 +20,9 @@ Outputs (results/multi_shape/)
   shapes.csv       per shape: faces, genus, grid size, Chamfer floor and grid reference
   summary.csv      per shape and model: mean and sample standard deviation over seeds;
                    shape "all": mean and standard deviation over shapes of the per-shape means
-  comparisons.csv  modulated MoE against the matched MLP and the larger MLPs: shapes won, mean relative difference
+  comparisons.csv  modulated MoE against the matched MLP, the larger MLPs and the MoE without modulation:
+                   shapes where its seed mean is better, better or worse by more than two standard errors
+                   of the difference of the seed means, and the mean relative difference
 
 Command line (from the project root):
     python -m src.run_sweep [--shapes 100028 789077 ...] [--seeds 42 43 44] [--models mlp_64 moe_mod_k256 ...]
@@ -46,6 +48,7 @@ U_SHAPE = '100028'
 SEEDS = (42, 43, 44)
 MLP_WIDTHS = (64, 128, 256)
 EXPERT_COUNTS = (64, 128, 256)
+VARIANTS = [f'mlp_{w}' for w in MLP_WIDTHS] + [f'{v}_k{k}' for k in EXPERT_COUNTS for v in ('moe', 'moe_mod', 'mlp_matched')]
 TRAINING = {'learning_rate': 1e-3, 'batch_size': 512, 'epochs': 100, 'loss': 'l1', 'eikonal_weight': 0.0,
             'device': 'auto'}
 MOE_BASE = {'model': 'moe', 'experts': 64, 'expert_feature_dim': 16, 'query_key_dim': 16, 'query_hidden_dim': 32,
@@ -223,7 +226,10 @@ def write_summary(root):
     runs = runs[runs['status'] == 'ok']
     if runs.empty:
         return None
-    order = list(dict.fromkeys(runs['variant']))
+    order = [v for v in VARIANTS if v in set(runs['variant'])]
+    order += [v for v in dict.fromkeys(runs['variant']) if v not in order]
+    shape_order = [s for s in default_shapes(root) if s in set(runs['shape_id'])]
+    shape_order += [s for s in dict.fromkeys(runs['shape_id']) if s not in shape_order]
     metrics = [m for m in SUMMARY_METRICS if m in runs and runs[m].notna().any()]
     group = runs.groupby(['shape_id', 'variant'], sort=False)
     per_shape = group[metrics].agg(['mean', 'std'])
@@ -243,32 +249,38 @@ def write_summary(root):
     overall.insert(0, 'shape_id', 'all')
     summary = pd.concat([per_shape, overall], ignore_index=True)
     summary['variant'] = pd.Categorical(summary['variant'], order, ordered=True)
-    shape_order = list(dict.fromkeys(runs['shape_id'])) + ['all']
-    summary['shape_id'] = pd.Categorical(summary['shape_id'], shape_order, ordered=True)
+    summary['shape_id'] = pd.Categorical(summary['shape_id'], shape_order + ['all'], ordered=True)
     summary = summary.sort_values(['shape_id', 'variant']).rename(columns={'n_seeds': 'n'})
     summary.to_csv(out / 'summary.csv', index=False, float_format='%.6g')
 
+    # Per shape: difference of the seed means, and its standard error sqrt(s_a^2 / n_a + s_b^2 / n_b).
     rows = []
-    table = means.set_index(['shape_id', 'variant'])
+    table = per_shape.set_index(['shape_id', 'variant'])
     for k in EXPERT_COUNTS:
         moe = f'moe_mod_k{k}'
         for ref in [f'mlp_matched_k{k}', 'mlp_128', 'mlp_256', f'moe_k{k}']:
+            if moe not in order or ref not in order:
+                continue
             for metric, larger_better in COMPARED.items():
-                column = f'{metric}_mean'
-                if column not in table:
+                if f'{metric}_mean' not in table:
                     continue
-                a = table.xs(moe, level='variant')[column] if moe in order else None
-                b = table.xs(ref, level='variant')[column] if ref in order else None
-                if a is None or b is None:
-                    continue
-                pair = pd.concat([a, b], axis=1, keys=['moe', 'ref']).dropna()
+                columns = [f'{metric}_mean', f'{metric}_std', 'n_seeds']
+                a, b = (table.xs(v, level='variant')[columns].add_suffix(s) for v, s in ((moe, '_moe'), (ref, '_ref')))
+                pair = pd.concat([a, b], axis=1, join='inner').dropna(subset=[f'{metric}_mean_moe', f'{metric}_mean_ref'])
                 if pair.empty:
                     continue
-                better = (pair['moe'] > pair['ref']) if larger_better else (pair['moe'] < pair['ref'])
+                gain = pair[f'{metric}_mean_moe'] - pair[f'{metric}_mean_ref']
+                gain = gain if larger_better else -gain              # > 0: the modulated MoE is better
+                se = np.sqrt(pair[f'{metric}_std_moe'] ** 2 / pair['n_seeds_moe']
+                             + pair[f'{metric}_std_ref'] ** 2 / pair['n_seeds_ref'])
                 rows.append({'model': moe, 'reference': ref, 'metric': metric, 'shapes': len(pair),
-                             'shapes_moe_better': int(better.sum()),
-                             'mean_relative_difference': float(((pair['moe'] - pair['ref']) / pair['ref']).mean()),
-                             'moe_mean': float(pair['moe'].mean()), 'reference_mean': float(pair['ref'].mean())})
+                             'shapes_moe_better': int((gain > 0).sum()),
+                             'shapes_moe_better_2se': int((gain > 2 * se).sum()),
+                             'shapes_moe_worse_2se': int((gain < -2 * se).sum()),
+                             'mean_relative_difference': float(((pair[f'{metric}_mean_moe'] - pair[f'{metric}_mean_ref'])
+                                                                / pair[f'{metric}_mean_ref']).mean()),
+                             'moe_mean': float(pair[f'{metric}_mean_moe'].mean()),
+                             'reference_mean': float(pair[f'{metric}_mean_ref'].mean())})
     pd.DataFrame(rows).to_csv(out / 'comparisons.csv', index=False, float_format='%.6g')
     return summary
 
