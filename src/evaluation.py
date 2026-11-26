@@ -193,6 +193,56 @@ def marching_cubes(values, axes):
     return vertices[faces]
 
 
+def banded_truth(triangles, points, band, ray_samples=5, tile=0.08, block=1 << 20):
+    """Ground-truth SDF on a large point set, equal to SDFQuery wherever the reconstruction metrics use it.
+
+    Sign at every point: Open3D ray parity with ray_samples rays, as in SDFQuery.
+    Distance: Open3D's float32 distance d0 at every point. Points with d0 < band get the float64
+    point_triangle_distances of SDFQuery instead, evaluated per tile of points against the triangles
+    whose bounding box lies within 2 * band of the tile. The nearest triangle of every such point is
+    among them, so the minimum, and the value, are those of SDFQuery.
+
+    Volume IoU and components use only the sign. Marching Cubes interpolates only along grid edges
+    whose end points have different signs, and both end points then lie within one grid step of the
+    surface; band = 2 * step therefore covers every value the metrics use. SDFQuery on the full
+    grid costs points x triangles distance pairs, which is too slow for meshes with 10^4 faces.
+    """
+    import open3d as o3d
+    from src.preprocessing import point_triangle_distances, to_legacy_mesh
+    triangles = np.asarray(triangles, dtype=np.float64)
+    points = np.ascontiguousarray(points, dtype=np.float32)
+    scene = o3d.t.geometry.RaycastingScene()
+    scene.add_triangles(o3d.t.geometry.TriangleMesh.from_legacy(to_legacy_mesh(triangles)))
+    occupancy = np.empty(len(points), dtype=np.float32)
+    unsigned = np.empty(len(points), dtype=np.float64)
+    for start in range(0, len(points), block):
+        query = o3d.core.Tensor(points[start:start + block])
+        occupancy[start:start + block] = scene.compute_occupancy(query, nsamples=ray_samples).numpy()
+        unsigned[start:start + block] = scene.compute_distance(query).numpy()
+    near = np.flatnonzero(unsigned < band)
+    if len(near):
+        low, high = triangles.min(axis=1), triangles.max(axis=1)
+        tiles = np.unique(np.floor(points[near] / tile).astype(np.int64), axis=0, return_inverse=True)[1].ravel()
+        order = np.argsort(tiles, kind='stable')
+        for group in np.split(near[order], np.flatnonzero(np.diff(tiles[order])) + 1):
+            p = points[group].astype(np.float64)
+            box_low, box_high = p.min(axis=0) - 2 * band, p.max(axis=0) + 2 * band
+            candidates = triangles[np.all(high >= box_low, axis=1) & np.all(low <= box_high, axis=1)]
+            if not len(candidates):
+                candidates = triangles
+            chunk = max(1, 250000 // len(candidates))
+            unsigned[group] = np.concatenate([point_triangle_distances(p[i:i + chunk], candidates)
+                                              for i in range(0, len(p), chunk)])
+    return (unsigned * (1 - 2 * occupancy)).astype(np.float32)[:, None]
+
+
+def reconstruction_reference(triangles, config=RECONSTRUCTION):
+    """ReconstructionReference whose grid ground truth comes from banded_truth (band = 2 grid steps)."""
+    triangles = np.asarray(triangles, dtype=np.float64)
+    return ReconstructionReference(triangles, config,
+                                   truth_fn=lambda p: banded_truth(triangles, p, 2 * float(config['step'])))
+
+
 class ReconstructionReference:
     """Ground truth on the shared grid and the reference Chamfer values for one mesh.
 

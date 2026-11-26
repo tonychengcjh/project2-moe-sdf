@@ -4,8 +4,8 @@ from pathlib import Path
 
 import numpy as np
 
-from src.evaluation import (U_WINDOW, ReconstructionReference, chamfer_distance, marching_cubes, region_check,
-                            update_metrics, window_points)
+from src.evaluation import (U_WINDOW, ReconstructionReference, banded_truth, chamfer_distance, marching_cubes,
+                            reconstruction_grid, region_check, update_metrics, window_points)
 from src.train import append_metrics
 
 
@@ -93,6 +93,19 @@ class ReconstructionTests(unittest.TestCase):
         self.assertEqual(empty['status'], 'failed: no zero crossing')
         self.assertTrue(np.isnan(empty['chamfer']))
         self.assertIsNone(marching_cubes(np.ones((4, 4, 4)), [np.arange(4.0)] * 3))
+
+    def test_banded_truth_matches_sdf_query(self):
+        import open3d as o3d
+        from src.preprocessing import SDFQuery, triangles_of
+        torus = triangles_of(o3d.geometry.TriangleMesh.create_torus(torus_radius=0.5, tube_radius=0.2))
+        points, _ = reconstruction_grid(torus, 0.1, 0.05)
+        band = 0.1
+        banded, exact = banded_truth(torus, points, band, tile=0.15), SDFQuery(torus)(points)
+        np.testing.assert_array_equal(banded < 0, exact < 0)
+        near = np.abs(exact[:, 0]) < band / 2
+        self.assertGreater(near.sum(), 1000)
+        np.testing.assert_array_equal(banded[near], exact[near])
+        np.testing.assert_allclose(banded, exact, atol=1e-5)
 
 
 if __name__ == '__main__':
