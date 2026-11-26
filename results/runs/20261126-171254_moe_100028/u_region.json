@@ -1,0 +1,20 @@
+{
+  "window": {
+    "axis": "z",
+    "level": 0.001,
+    "xlim": [
+      0.3,
+      0.85
+    ],
+    "ylim": [
+      -0.15,
+      0.15
+    ],
+    "step": 0.0025
+  },
+  "sign_error": 0.18376276130286825,
+  "pred_components": 1,
+  "true_components": 2,
+  "fill_error": 0.4631597282703362,
+  "iou": 0.5777262180974478
+}

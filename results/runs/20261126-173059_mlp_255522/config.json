@@ -1,0 +1,33 @@
+{
+  "config": {
+    "model": "mlp",
+    "hidden_dim": 87,
+    "hidden_layers": 3,
+    "skip": false,
+    "activation": "softplus",
+    "learning_rate": 0.001,
+    "batch_size": 512,
+    "epochs": 100,
+    "loss": "l1",
+    "eikonal_weight": 0.0,
+    "device": "cuda",
+    "seed": 42
+  },
+  "run_id": "20261126-173059_mlp_255522",
+  "dataset": "Thingi10K",
+  "shape_id": "255522",
+  "data_version": "thingi10k_255522_seed42_4c3e259812",
+  "normalization": {
+    "center": [
+      0.0,
+      -3.814697265625e-06,
+      28.57499885559082
+    ],
+    "scale": 0.006999125389671509
+  },
+  "parameters": 15748,
+  "device": "NVIDIA GeForce RTX 4060",
+  "git_commit": "fe86bbc",
+  "torch": "2.11.0+cu128",
+  "python": "3.13.7"
+}

@@ -1,0 +1,18 @@
+{
+  "volume_iou": 0.7500127975206647,
+  "components": 1,
+  "true_components": 4,
+  "chamfer_floor": 0.01524513467974483,
+  "chamfer_truth_grid": 0.015216362577877514,
+  "grid_shape": [
+    341,
+    341,
+    125
+  ],
+  "padding": 0.05,
+  "step": 0.005,
+  "surface_samples": 30000,
+  "chamfer": 0.03610909653400699,
+  "status": "ok",
+  "faces": 570304
+}

@@ -1,0 +1,42 @@
+{
+  "config": {
+    "model": "moe",
+    "experts": 256,
+    "expert_feature_dim": 16,
+    "query_key_dim": 16,
+    "query_hidden_dim": 32,
+    "query_hidden_layers": 2,
+    "residual_hidden_dim": 64,
+    "residual_hidden_layers": 2,
+    "activation": "softplus",
+    "attention": "softmax",
+    "temperature": 1.0,
+    "distance_modulation": false,
+    "per_expert_sigma": false,
+    "anchor_sampling": "fps",
+    "learning_rate": 0.001,
+    "batch_size": 512,
+    "epochs": 100,
+    "loss": "l1",
+    "eikonal_weight": 0.0,
+    "device": "cuda",
+    "seed": 43
+  },
+  "run_id": "20261126-174255_moe_1336194",
+  "dataset": "Thingi10K",
+  "shape_id": "1336194",
+  "data_version": "thingi10k_1336194_seed42_871f9b6d12",
+  "normalization": {
+    "center": [
+      0.0,
+      0.0,
+      6.199999809265137
+    ],
+    "scale": 0.013114754098360656
+  },
+  "parameters": 15601,
+  "device": "NVIDIA GeForce RTX 4060",
+  "git_commit": "fe86bbc",
+  "torch": "2.11.0+cu128",
+  "python": "3.13.7"
+}
