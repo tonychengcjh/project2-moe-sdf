@@ -1,0 +1,126 @@
+{
+  "thingi10k": "1.5.0",
+  "revision": "v1.5.0",
+  "corrupt_file_ids": [
+    49911,
+    74463,
+    77942,
+    286163
+  ],
+  "selection": {
+    "profile": "smooth_genus0",
+    "min_genus": 0,
+    "min_faces": 10000,
+    "max_faces": 20000,
+    "genus_strata": [
+      "0-0"
+    ],
+    "max_p95_dihedral": 0.35,
+    "max_dihedral": 1.2,
+    "max_thin_fraction": 0.01,
+    "thin": {
+      "threshold": 0.04,
+      "samples": 20000,
+      "seed": 0
+    },
+    "per_stratum": 2,
+    "max_attempts_per_stratum": 6,
+    "ranking": "one file per thing (most faces); 95th percentile dihedral angle ascending within a stratum"
+  },
+  "preprocess_config": {
+    "seed": 42,
+    "train_count": 32768,
+    "val_count": 8192,
+    "test_count": 8192,
+    "surface_count": 4096,
+    "near_fraction": 0.5,
+    "near_sigmas": [
+      0.005,
+      0.03
+    ],
+    "half_extent": 0.8,
+    "query_half_extent": 1.0,
+    "chunk_size": 8192,
+    "ray_samples": 5
+  },
+  "filter_counts": {
+    "files with metadata": 9995,
+    "closed": 8860,
+    "edge and vertex manifold": 7344,
+    "oriented": 7344,
+    "no self-intersections": 5051,
+    "no degenerate or duplicated faces": 5050,
+    "one connected component": 4347,
+    "raw file is STL": 4344,
+    "genus >= 0": 4344,
+    "faces <= 20000": 3738,
+    "faces >= 10000": 404,
+    "dihedral angle p95 <= 0.35, max <= 1.2": 5,
+    "one file per thing": 5,
+    "stratum genus 0-0": 4
+  },
+  "accepted": [
+    101636,
+    278455
+  ],
+  "records": [
+    {
+      "stratum": "0-0",
+      "rank": 1,
+      "file_id": 101636,
+      "thing_id": 35437,
+      "name": "Spherical Harmonic Christmas Sphere",
+      "category": "art",
+      "license": "Attribution - Non-Commercial - Share Alike",
+      "genus": 0,
+      "faces": 17940,
+      "vertices": 8972,
+      "accepted": true,
+      "stage": "exported",
+      "reason": "",
+      "input_triangles": 17940,
+      "extent_x": 1.591391924171527,
+      "extent_y": 1.591391924171527,
+      "extent_z": 1.6,
+      "self_intersection_pairs": 0,
+      "winding_probes": 36392,
+      "winding_mismatches": 0,
+      "max_surface_distance": 4.0529890554807935e-08,
+      "train_negative_fraction": 0.366943359375,
+      "seconds": 886.7,
+      "dataset_dir": "data/processed/thingi10k_101636_seed42_97811d2863",
+      "p95_dihedral": 0.06424056285,
+      "max_dihedral": 0.1525766597,
+      "thin_fraction": 0.0
+    },
+    {
+      "stratum": "0-0",
+      "rank": 2,
+      "file_id": 278455,
+      "thing_id": 140964,
+      "name": "Balloons",
+      "category": "models",
+      "license": "Creative Commons - Attribution",
+      "genus": 0,
+      "faces": 18540,
+      "vertices": 9272,
+      "accepted": true,
+      "stage": "exported",
+      "reason": "",
+      "input_triangles": 18540,
+      "extent_x": 1.116112749794445,
+      "extent_y": 1.116112823027143,
+      "extent_z": 1.6,
+      "self_intersection_pairs": 0,
+      "winding_probes": 37592,
+      "winding_mismatches": 0,
+      "max_surface_distance": 3.2081594270039204e-08,
+      "train_negative_fraction": 0.301727294921875,
+      "seconds": 928.1,
+      "dataset_dir": "data/processed/thingi10k_278455_seed42_a3209752d1",
+      "p95_dihedral": 0.10149688,
+      "max_dihedral": 0.3910274039,
+      "thin_fraction": 0.0026
+    }
+  ]
+}
