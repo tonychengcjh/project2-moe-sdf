@@ -219,8 +219,10 @@ def plot_dynamics(root):
             axes[1, col].plot(run['epoch'], run['attended_distance'], color=color, linewidth=1.5, label=name)
         nearest = part['nearest_distance'].iloc[0]
         axes[1, col].axhline(nearest, color='#666666', linewidth=1, linestyle='--')
-        axes[1, col].annotate('nearest anchor', (part['epoch'].max(), nearest), textcoords='offset points',
-                              xytext=(-4, 4), ha='right', fontsize=8, color='#666666')
+        axes[1, col].annotate('distance to the nearest anchor', (part['epoch'].max(), nearest),
+                              textcoords='offset points', xytext=(-4, -4), ha='right', va='top', fontsize=8,
+                              color='#666666')
+        axes[1, col].set_ylim(bottom=0)
         axes[0, col].set_title(f'Shape {shape_id}', fontsize=10, color='#191919')
         axes[0, col].set_yscale('log')
         axes[1, col].set_xlabel('Epoch', color='#666666')
