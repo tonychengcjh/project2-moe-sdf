@@ -146,6 +146,65 @@ class MoETests(unittest.TestCase):
         after = evaluate(model, self.data['x_val'], self.data['sdf_val'], 'cpu')['mae']
         self.assertLess(after, 0.5 * before)
 
+    def test_diagnostic_options(self):
+        x = torch.as_tensor(self.data['x_test'][:32])
+        torch.manual_seed(5)
+        base = build_model(MOE_CONFIG, self.data)
+        torch.manual_seed(5)
+        explicit = build_model(dict(MOE_CONFIG, key_init_scale=1.0, residual=True), self.data)
+        torch.manual_seed(5)
+        scaled = build_model(dict(MOE_CONFIG, key_init_scale=10.0), self.data)
+        torch.manual_seed(5)
+        planar = build_model(dict(MOE_CONFIG, residual=False), self.data)
+        for name, value in base.state_dict().items():
+            self.assertTrue(torch.equal(value, explicit.state_dict()[name]), name)
+            self.assertTrue(torch.equal(value, planar.state_dict()[name]), name)   # same initialization
+        self.assertTrue(torch.allclose(scaled.keys, 10 * base.keys))
+        self.assertTrue(torch.equal(base(x), explicit(x)))
+        with torch.no_grad():
+            rel = x[:, None, :] - planar.anchors[None]
+            expected = (planar.attention(x) * (rel * planar.normals[None]).sum(-1)).sum(1, keepdim=True)
+            torch.testing.assert_close(planar(x), expected)
+        n_residual = sum(p.numel() for m in [base.res_x, base.res_n, base.res_e, *base.res_hidden, base.res_out]
+                         for p in m.parameters()) + base.latents.numel()
+        self.assertEqual(count_parameters(planar), count_parameters(base) - n_residual)
+
+
+class EpochCallbackTests(unittest.TestCase):
+    def test_callback_sees_every_epoch_and_changes_nothing(self):
+        from src.attention_diagnostics import attention_statistics
+        data = sphere_dataset(seed=3)
+        config = dict(MOE_CONFIG, learning_rate=3e-3, batch_size=256, epochs=4, loss='l1', device='cpu')
+        histories, seen = [], []
+
+        def callback(epoch, model):
+            stats = attention_statistics(model, data['x_val'][:64], data['sdf_val'][:64])
+            seen.append((epoch, stats['effective_experts']))
+
+        for cb in (None, callback):
+            torch.manual_seed(0)
+            model = build_model(config, data)
+            history, _, _ = train_model(model, data, config, 'cpu', verbose=False, epoch_callback=cb)
+            histories.append(history['val_mae'])
+        self.assertEqual(histories[0], histories[1])
+        self.assertEqual([e for e, _ in seen], [1, 2, 3, 4])
+        self.assertTrue(all(1 <= eff <= MOE_CONFIG['experts'] for _, eff in seen))
+
+    def test_attention_statistics_limits(self):
+        from src.attention_diagnostics import attention_statistics
+        data = sphere_dataset(seed=3)
+        x = data['x_test'][:128]
+        local = build_model(dict(MOE_CONFIG, distance_modulation=True, sigma_init=1e-3), data)
+        stats = attention_statistics(local, x)
+        self.assertAlmostEqual(stats['effective_experts'], 1.0, places=3)   # all weight on the nearest anchor
+        self.assertAlmostEqual(stats['near8_mass'], 1.0, places=5)
+        self.assertAlmostEqual(stats['attended_distance'], stats['nearest_distance'], places=5)
+        uniform = build_model(dict(MOE_CONFIG, temperature=1e6), data)
+        stats = attention_statistics(uniform, x, data['sdf_test'][:128])
+        self.assertAlmostEqual(stats['effective_experts'], MOE_CONFIG['experts'], places=2)
+        self.assertAlmostEqual(stats['near8_mass'], 8 / MOE_CONFIG['experts'], places=4)
+        self.assertGreater(stats['logit_grad'], 0)
+
 
 class TrainingTests(unittest.TestCase):
     config = {'model': 'mlp', 'seed': 0, 'hidden_dim': 32, 'hidden_layers': 3, 'activation': 'softplus',

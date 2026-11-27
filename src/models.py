@@ -129,6 +129,10 @@ class MoESDF(nn.Module):
     sigma      learned Gaussian width (positive through exp), used only with distance_modulation;
                one value shared by all experts, or one per expert with per_expert_sigma
 
+    Diagnostic options (defaults reproduce the model above exactly): key_init_scale multiplies the
+    initial keys; residual=False drops r, so every expert is its tangent plane (the residual
+    parameters are kept, frozen and unused, so that the random initialization is unchanged).
+
     Every query evaluates all K experts (brute force). Activations are [B, K, residual_hidden_dim].
     The first residual layer is linear in its concatenated input, so it is computed as
     W_x x + (b + W_n n_j + W_e e_j - W_x p_j): a [B, H] term plus a per-expert [K, H] term,
@@ -163,7 +167,8 @@ class MoESDF(nn.Module):
         self.register_buffer('anchors', anchors)
         self.register_buffer('normals', normals / normals.norm(dim=1, keepdim=True))
         self.latents = nn.Parameter(torch.randn(k, d_e) / math.sqrt(d_e))
-        self.keys = nn.Parameter(torch.randn(k, d_k) / math.sqrt(d_k))
+        self.keys = nn.Parameter(torch.randn(k, d_k) / math.sqrt(d_k) * float(config.get('key_init_scale', 1.0)))
+        self.use_residual = bool(config.get('residual', True))
 
         query, width = [], 3
         for _ in range(l_q):
@@ -186,15 +191,23 @@ class MoESDF(nn.Module):
                 sigma = float(d.min(dim=1).values.mean()) if k > 1 else 1.0
             count = k if config.get('per_expert_sigma', False) else 1
             self.log_sigma = nn.Parameter(torch.full((count,), math.log(float(sigma))))
+        if not self.use_residual:
+            for module in [self.res_x, self.res_n, self.res_e, *self.res_hidden, self.res_out]:
+                module.requires_grad_(False)
+            self.latents.requires_grad_(False)
 
     def sigma(self):
         return self.log_sigma.exp() if self.modulated else None
 
-    def attention_logits(self, x):
+    def query(self, x):
+        """Query vectors q(x), shape [B, query_key_dim]."""
         h = x
         for layer in self.query_hidden:
             h = self.act(layer(h))
-        logits = self.query_out(h) @ self.keys.T / self.temperature              # [B, K]
+        return self.query_out(h)
+
+    def attention_logits(self, x):
+        logits = self.query(x) @ self.keys.T / self.temperature                  # [B, K]
         if self.modulated:
             dist2 = (x[:, None, :] - self.anchors[None, :, :]).pow(2).sum(-1)    # [B, K]
             logits = logits - dist2 / (2 * self.log_sigma.exp() ** 2)
@@ -206,6 +219,8 @@ class MoESDF(nn.Module):
 
     def expert_values(self, x):
         """Per-expert predictions r_j(x) + n_j^T (x - p_j), shape [B, K]."""
+        if not self.use_residual:
+            return x @ self.normals.T - (self.normals * self.anchors).sum(1)
         per_expert = self.res_n(self.normals) + self.res_e(self.latents) - self.anchors @ self.res_x.weight.T  # [K, H]
         h =self.act(self.res_x(x)[:, None, :] + per_expert[None, :, :])        # [B, K, H]
         for layer in self.res_hidden:

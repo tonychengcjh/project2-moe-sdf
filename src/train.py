@@ -141,9 +141,12 @@ def query_time_ms(model, device, batch_size=8192, repeats=20):
 
 
 # ---------------------------------------------------------------- training
-def train_model(model, data, config, device, checkpoint_path=None, checkpoint_extra=None, verbose=True):
+def train_model(model, data, config, device, checkpoint_path=None, checkpoint_extra=None, verbose=True,
+                epoch_callback=None):
     """Train with shuffled mini-batches; keep the weights with the lowest validation MAE.
 
+    epoch_callback(epoch, model), if given, is called after each epoch's validation (for diagnostics;
+    it must not change the model or draw random numbers). Its time is included in train_seconds.
     Returns (history, best_state, train_seconds). The model is left holding the best weights.
     """
     x_train = torch.as_tensor(data['x_train'], device=device)
@@ -189,6 +192,8 @@ def train_model(model, data, config, device, checkpoint_path=None, checkpoint_ex
                 Path(checkpoint_path).parent.mkdir(parents=True, exist_ok=True)
                 torch.save({'model_state': best['state'], 'config': config, 'epoch': epoch,
                             'val_mae': val['mae'], **(checkpoint_extra or {})}, checkpoint_path)
+        if epoch_callback is not None:
+            epoch_callback(epoch, model)
 
         if verbose and (epoch == 1 or epoch % max(1, epochs // 10) == 0 or epoch == epochs):
             print(f'epoch {epoch:4d}  train {total / count:.5f}  val MAE {val["mae"]:.5f}  '
@@ -219,8 +224,10 @@ def append_metrics(row, path):
 
 
 def run_experiment(project_root, config, samples_path=None, data=None, metadata=None,
-                   data_version=None, verbose=True):
-    """Full protocol for one model on one shape. Returns a dict with model, history and metrics."""
+                   data_version=None, verbose=True, epoch_callback=None):
+    """Full protocol for one model on one shape. Returns a dict with model, history and metrics.
+
+    epoch_callback is passed to train_model."""
     project_root = Path(project_root)
     config = dict(config)
     config.setdefault('seed', 42)
@@ -244,7 +251,7 @@ def run_experiment(project_root, config, samples_path=None, data=None, metadata=
     if verbose:
         print(f"run {run_id} | {provenance['device']} | {n_params} parameters | commit {commit}")
 
-    history, _, train_seconds = train_model(model, data, config, device, ckpt, provenance, verbose)
+    history, _, train_seconds = train_model(model, data, config, device, ckpt, provenance, verbose, epoch_callback)
     test = evaluate(model, data['x_test'], data['sdf_test'], device, data.get('region_test'))
     batch = int(config.get('query_batch_size', 8192))
     q_ms = query_time_ms(model, device, batch)
