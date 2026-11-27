@@ -14,7 +14,11 @@ shape keeps one sampled dataset (preprocessing seed 42). Adam 1e-3, batch 512, 1
 Reconstruction grid of handoff section 24 (bounding box + 0.05, step 0.005, 30,000 surface samples).
 The grid ground truth comes from banded_truth, which equals SDFQuery wherever the metrics use it.
 
-Outputs (results/multi_shape/)
+Options --epochs (overrides the 100 epochs of every model) and --out_dir (default results/multi_shape)
+run a separate sweep, e.g. the 300-epoch comparison in results/epochs300/; the accepted batch shapes
+are always read from results/multi_shape/batch_preprocess*.json.
+
+Outputs (results/multi_shape/ or --out_dir)
   runs.csv         one row per finished run; an interrupted sweep resumes and skips the
                    (shape, model, seed) combinations already present
   shapes.csv       per shape: faces, genus, grid size, Chamfer floor and grid reference
@@ -26,7 +30,8 @@ Outputs (results/multi_shape/)
 
 Command line (from the project root):
     python -m src.run_sweep [--shapes 100028 789077 ...] [--seeds 42 43 44] [--models mlp_64 moe_mod_k256 ...]
-    python -m src.run_sweep --summary_only
+    python -m src.run_sweep --summary_only [--out_dir results/epochs300]
+    python -m src.run_sweep --epochs 300 --out_dir results/epochs300 --models moe_mod_k256 mlp_matched_k256 mlp_256
 """
 import argparse
 import csv
@@ -43,7 +48,8 @@ from src.evaluation import (RECONSTRUCTION, load_triangles, reconstruction_for_r
 from src.models import build_model, count_parameters, matched_mlp_config
 from src.train import load_dataset, run_experiment
 
-OUT_DIR = Path('results') / 'multi_shape'
+MULTI_SHAPE_DIR = Path('results') / 'multi_shape'
+OUT_DIR = MULTI_SHAPE_DIR     # default output directory
 U_SHAPE = '100028'
 SEEDS = (42, 43, 44)
 MLP_WIDTHS = (64, 128, 256)
@@ -72,8 +78,10 @@ COMPARED = {'test_mae': False, 'test_mse': False, 'test_mae_near': False, 'chamf
 
 
 # ---------------------------------------------------------------- configurations
-def model_configs(data):
-    """{variant: (label, config without seed)} in sweep order."""
+def model_configs(data, epochs=None):
+    """{variant: (label, config without seed)} in sweep order; epochs overrides the training length."""
+    if epochs is not None:
+        return {v: (label, dict(config, epochs=int(epochs))) for v, (label, config) in model_configs(data).items()}
     configs = {f'mlp_{w}': (f'MLP {w} units', {'model': 'mlp', 'hidden_dim': w, 'hidden_layers': 3, 'skip': False,
                                                'activation': 'softplus', **TRAINING}) for w in MLP_WIDTHS}
     for k in EXPERT_COUNTS:
@@ -87,9 +95,13 @@ def model_configs(data):
 
 
 def default_shapes(root):
-    path = Path(root) / OUT_DIR / 'batch_preprocess.json'
-    accepted = json.loads(path.read_text())['accepted'] if path.exists() else []
-    return [U_SHAPE] + [str(s) for s in accepted]
+    """100028, then the accepted shapes of the genus-stratified and the smooth genus-0 batches."""
+    shapes = [U_SHAPE]
+    for name in ('batch_preprocess.json', 'batch_preprocess_smooth.json'):
+        path = Path(root) / MULTI_SHAPE_DIR / name
+        if path.exists():
+            shapes += [str(s) for s in json.loads(path.read_text())['accepted']]
+    return shapes
 
 
 def dataset_version(root, shape_id):
@@ -164,20 +176,23 @@ def append_row(path, row, fields):
 
 
 # ---------------------------------------------------------------- sweep
-def run_sweep(root, shapes, seeds=SEEDS, variants=None):
+def run_sweep(root, shapes, seeds=SEEDS, variants=None, out_dir=OUT_DIR, epochs=None):
     root = Path(root)
-    out = root / OUT_DIR
+    out = root / out_dir
     out.mkdir(parents=True, exist_ok=True)
     runs_path, shapes_path = out / 'runs.csv', out / 'shapes.csv'
     done = {(r['shape_id'], r['variant'], r['seed']) for r in read_rows(runs_path) if r['status'] == 'ok'}
     known_shapes = {r['shape_id'] for r in read_rows(shapes_path)}
-    batch = {str(r['file_id']): r for r in json.loads((out / 'batch_preprocess.json').read_text())['records']} \
-        if (out / 'batch_preprocess.json').exists() else {}
+    batch = {}
+    for name in ('batch_preprocess.json', 'batch_preprocess_smooth.json'):
+        path = root / MULTI_SHAPE_DIR / name
+        if path.exists():
+            batch.update({str(r['file_id']): r for r in json.loads(path.read_text())['records']})
     t0 = time.perf_counter()
     for shape_id in shapes:
         version = dataset_version(root, shape_id)
         data, metadata, _ = load_dataset(root, Path('data') / 'processed' / version / 'samples.npz')
-        configs = model_configs(data)
+        configs = model_configs(data, epochs)
         unknown = set(variants or ()) - set(configs)
         if unknown:
             raise ValueError(f'Unknown model variants {sorted(unknown)}; choose from {list(configs)}.')
@@ -215,13 +230,13 @@ def run_sweep(root, shapes, seeds=SEEDS, variants=None):
                   f"IoU {row.get('volume_iou', '')} train {row.get('train_seconds', '')}s "
                   f"eval {row.get('eval_seconds', '')}s", flush=True)
         del reference
-    write_summary(root)
+    write_summary(root, out_dir)
 
 
 # ---------------------------------------------------------------- summary
-def write_summary(root):
+def write_summary(root, out_dir=OUT_DIR):
     import pandas as pd
-    out = Path(root) / OUT_DIR
+    out = Path(root) / out_dir
     runs = pd.read_csv(out / 'runs.csv', dtype={'shape_id': str, 'run_id': str})
     runs = runs[runs['status'] == 'ok']
     if runs.empty:
@@ -291,11 +306,14 @@ def main():
     ap.add_argument('--seeds', nargs='+', type=int, default=list(SEEDS))
     ap.add_argument('--models', nargs='+', default=None, help='Variants to run (default: all 12)')
     ap.add_argument('--summary_only', action='store_true')
+    ap.add_argument('--epochs', type=int, default=None, help='Override the 100 training epochs of every model')
+    ap.add_argument('--out_dir', default=str(OUT_DIR), help='Output directory relative to the project root')
     args = ap.parse_args()
     if args.summary_only:
-        write_summary(Path.cwd())
+        write_summary(Path.cwd(), args.out_dir)
     else:
-        run_sweep(Path.cwd(), args.shapes or default_shapes(Path.cwd()), args.seeds, args.models)
+        run_sweep(Path.cwd(), args.shapes or default_shapes(Path.cwd()), args.seeds, args.models, args.out_dir,
+                  args.epochs)
 
 
 if __name__ == '__main__':

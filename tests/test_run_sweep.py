@@ -26,6 +26,11 @@ class ModelConfigTests(unittest.TestCase):
         for _, config in configs.values():
             self.assertEqual((config['epochs'], config['batch_size'], config['learning_rate']), (100, 512, 1e-3))
             self.assertNotIn('seed', config)
+        longer = model_configs(sphere_dataset(), epochs=300)
+        self.assertEqual(list(longer), VARIANTS)
+        for variant, (label, config) in longer.items():
+            self.assertEqual(config, dict(configs[variant][1], epochs=300))
+            self.assertEqual(label, configs[variant][0])
 
 
 class SummaryTests(unittest.TestCase):

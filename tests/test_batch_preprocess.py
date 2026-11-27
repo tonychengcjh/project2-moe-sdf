@@ -8,7 +8,7 @@ import numpy as np
 import open3d as o3d
 import polars as pl
 
-from src.batch_preprocess import candidate_table, export_and_verify, prepare_shape
+from src.batch_preprocess import PROFILES, candidate_table, export_and_verify, prepare_shape, thin_fraction
 from src.preprocessing import PreprocessConfig, triangles_of
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -54,6 +54,31 @@ class CandidateTableTests(unittest.TestCase):
         self.assertEqual(counts['files with metadata'], 11)
         self.assertEqual(counts['one file per thing'], 4)
 
+    def test_smooth_genus0_profile(self):
+        smooth = dict(p95_dihedral_angle=0.1, max_dihedral_angle=0.5)
+        rows = [
+            metadata_row(1, 10, 2, 15000, **smooth),                                   # accepted
+            metadata_row(2, 11, 2, 12000, p95_dihedral_angle=0.05, max_dihedral_angle=0.2),   # smoother: ranked first
+            metadata_row(3, 12, 2, 15000, p95_dihedral_angle=1.57, max_dihedral_angle=1.57),  # sharp edges
+            metadata_row(4, 13, 2, 15000, p95_dihedral_angle=0.1, max_dihedral_angle=2.0),    # one sharp crease
+            metadata_row(5, 14, 2, 8000, **smooth),                                    # too few faces
+            metadata_row(6, 15, -2, 15000, **smooth),                                  # genus 2
+        ]
+        profile = PROFILES['smooth_genus0']
+        ranked, counts = candidate_table(pl.DataFrame(rows), min_genus=profile['min_genus'],
+                                         max_faces=profile['max_faces'], strata=profile['strata'],
+                                         min_faces=profile['min_faces'], max_p95_dihedral=profile['max_p95_dihedral'],
+                                         max_dihedral=profile['max_dihedral'], rank_by=profile['rank_by'])
+        self.assertEqual([(c['file_id'], c['rank'], c['genus']) for c in ranked], [(2, 1, 0), (1, 2, 0)])
+
+    def test_thin_fraction(self):
+        from src.preprocessing import validate_and_orient
+        box = triangles_of(o3d.geometry.TriangleMesh.create_box())
+        cube, _, _, _ = validate_and_orient(box)
+        slab, _, _, _ = validate_and_orient(box * [1, 1, 0.01])
+        self.assertEqual(thin_fraction(cube), 0.0)       # thickness 1.6 everywhere
+        self.assertGreater(thin_fraction(slab), 0.95)    # 0.016 thick; only the narrow side faces are thicker
+
 
 class PrepareShapeTests(unittest.TestCase):
     def setUp(self):
@@ -87,6 +112,14 @@ class PrepareShapeTests(unittest.TestCase):
         self.assertEqual(result['stage'], 'geometry checks')
         self.assertIn('self-intersections', result['reason'])
         self.assertNotIn('payload', result)
+
+    def test_thin_shape_rejected_before_sampling(self):
+        source = self.root / 'data' / '125.stl'
+        write_ascii_stl(source, self.box * [1, 1, 0.01])
+        result = prepare_shape(self.root, source, self.config, max_thin_fraction=0.01)
+        self.assertFalse(result['accepted'])
+        self.assertEqual(result['stage'], 'thin parts')
+        self.assertGreater(result['thin_fraction'], 0.95)
 
 
 if __name__ == '__main__':
