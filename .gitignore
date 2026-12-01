@@ -29,6 +29,7 @@ env/
 # Datasets: keep only documentation
 /data/*
 !/data/README.md
+/moe-sdf-local/
 
 # Checkpoints and experiment logs
 /checkpoints/

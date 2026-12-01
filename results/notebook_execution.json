@@ -9,8 +9,8 @@
   {
     "notebook": "02_baseline.ipynb",
     "status": "passed",
-    "code_cells": 6,
-    "seconds": 0.77
+    "code_cells": 8,
+    "seconds": 3.6
   },
   {
     "notebook": "03_moe_sdf.ipynb",

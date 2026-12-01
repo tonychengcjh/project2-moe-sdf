@@ -9,7 +9,8 @@ import torch
 from src.data_utils import sphere_dataset
 from src.models import (MLPSDF, MoESDF, build_model, count_parameters, farthest_point_sampling,
                         matched_mlp_config, mlp_parameter_count)
-from src.train import append_metrics, evaluate, load_dataset, run_experiment, train_model
+from src.train import (append_metrics, dataset_path_for_shape, discover_datasets, evaluate, load_dataset,
+                       run_experiment, train_model)
 
 
 class ModelTests(unittest.TestCase):
@@ -262,6 +263,25 @@ class TrainingTests(unittest.TestCase):
             lines = path.read_text().splitlines()
             self.assertEqual(len(lines), 3)
             self.assertIn('val_mae', lines[0])
+            self.assertNotIn(b'\r\n', path.read_bytes())
+
+    def test_dataset_discovery_and_shape_selection(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            processed = root / 'moe-sdf-local' / 'data' / 'processed'
+            for shape_id in ('100028', '789077'):
+                folder = processed / f'thingi10k_{shape_id}_seed42_test'
+                folder.mkdir(parents=True)
+                np.savez(folder / 'samples.npz', **sphere_dataset(seed=int(shape_id) % 10))
+                (folder / 'metadata.json').write_text(
+                    json.dumps({'dataset': 'Thingi10K', 'shape_id': shape_id}))
+
+            records = discover_datasets(root)
+            self.assertEqual([record['shape_id'] for record in records], ['100028', '789077'])
+            selected = dataset_path_for_shape(root, '789077')
+            self.assertEqual(selected.parent.name, 'thingi10k_789077_seed42_test')
+            with self.assertRaises(FileNotFoundError):
+                dataset_path_for_shape(root, 'missing')
 
 
 if __name__ == '__main__':

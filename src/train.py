@@ -20,6 +20,7 @@ import argparse
 import copy
 import csv
 import json
+import os
 import platform
 import subprocess
 import time
@@ -92,6 +93,63 @@ def load_dataset(project_root, samples_path=None):
     metadata_path = samples_path.parent / 'metadata.json'
     metadata = json.loads(metadata_path.read_text()) if metadata_path.exists() else {}
     return data, metadata, samples_path.parent.name
+
+
+def discover_datasets(project_root, processed_roots=None):
+    """Return available processed datasets, including the transferred local-data bundle.
+
+    By default this scans ``data/processed`` and, when present, the handoff bundle at
+    ``moe-sdf-local/data/processed``. Set ``MOE_SDF_PROCESSED_ROOT`` or pass one or more
+    ``processed_roots`` to add another location. Duplicate data versions are reported once,
+    preferring the first root.
+    """
+    project_root = Path(project_root).resolve()
+    if processed_roots is None:
+        processed_roots = [project_root / 'data' / 'processed',
+                           project_root / 'moe-sdf-local' / 'data' / 'processed']
+        configured = os.environ.get('MOE_SDF_PROCESSED_ROOT')
+        if configured:
+            processed_roots.insert(0, Path(configured).expanduser())
+    elif isinstance(processed_roots, (str, os.PathLike)):
+        processed_roots = [processed_roots]
+
+    records = {}
+    for root in processed_roots:
+        root = Path(root).expanduser()
+        if not root.is_absolute():
+            root = project_root / root
+        if not root.exists():
+            continue
+        for samples_path in sorted(root.glob('*/samples.npz')):
+            version = samples_path.parent.name
+            if version in records:
+                continue
+            metadata_path = samples_path.parent / 'metadata.json'
+            metadata = json.loads(metadata_path.read_text()) if metadata_path.exists() else {}
+            records[version] = {
+                'shape_id': str(metadata.get('shape_id', '')),
+                'dataset': metadata.get('dataset', ''),
+                'data_version': version,
+                'samples_path': samples_path.resolve(),
+                'metadata_path': metadata_path.resolve() if metadata_path.exists() else None,
+            }
+
+    def order(record):
+        shape = record['shape_id']
+        return (0, int(shape)) if shape.isdigit() else (1, shape, record['data_version'])
+
+    return sorted(records.values(), key=order)
+
+
+def dataset_path_for_shape(project_root, shape_id, processed_roots=None):
+    """Resolve one unambiguous processed dataset by its shape id."""
+    matches = [record for record in discover_datasets(project_root, processed_roots)
+               if record['shape_id'] == str(shape_id)]
+    if len(matches) != 1:
+        versions = [record['data_version'] for record in matches]
+        raise FileNotFoundError(
+            f'Expected one processed dataset for shape {shape_id}, found {len(matches)}: {versions}.')
+    return matches[0]['samples_path']
 
 
 # ---------------------------------------------------------------- evaluation
@@ -218,7 +276,7 @@ def append_metrics(row, path):
     for r in rows + [row]:
         fields += [k for k in r if k not in fields]
     with path.open('w', newline='', encoding='utf-8') as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows + [row])
 
@@ -292,12 +350,30 @@ def main():
     ap.add_argument('--seed', type=int, default=42)
     ap.add_argument('--device', default='auto')
     ap.add_argument('--samples_path', default=None, help='Defaults to data/processed/latest_dataset.json')
+    ap.add_argument('--shape_id', default=None,
+                    help='Select a processed shape from the discovered local datasets.')
+    ap.add_argument('--processed_root', action='append', default=None,
+                    help='Directory containing processed dataset folders; may be repeated.')
+    ap.add_argument('--list_datasets', action='store_true',
+                    help='List discovered processed datasets and exit.')
     args = ap.parse_args()
+    if args.list_datasets:
+        records = discover_datasets(Path.cwd(), args.processed_root)
+        printable = [{**record, 'samples_path': str(record['samples_path']),
+                      'metadata_path': str(record['metadata_path']) if record['metadata_path'] else None}
+                     for record in records]
+        print(json.dumps(printable, indent=2))
+        return
+    if args.samples_path and args.shape_id:
+        ap.error('Choose either --samples_path or --shape_id, not both.')
+    samples_path = args.samples_path
+    if args.shape_id:
+        samples_path = dataset_path_for_shape(Path.cwd(), args.shape_id, args.processed_root)
     config = {'model': args.model, 'seed': args.seed, 'hidden_dim': args.hidden_dim,
               'hidden_layers': args.hidden_layers, 'activation': args.activation, 'skip': args.skip,
               'learning_rate': args.learning_rate, 'batch_size': args.batch_size, 'epochs': args.epochs,
               'loss': 'l1', 'eikonal_weight': args.eikonal_weight, 'device': args.device}
-    run_experiment(Path.cwd(), config, args.samples_path)
+    run_experiment(Path.cwd(), config, samples_path)
 
 
 if __name__ == '__main__':
