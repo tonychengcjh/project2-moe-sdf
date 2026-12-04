@@ -38,8 +38,8 @@ import torch
 
 from src.evaluation import load_run, load_triangles, reconstruction_for_run, reconstruction_reference, u_region_for_run
 from src.models import build_model
-from src.run_sweep import MOE_BASE, MULTI_SHAPE_DIR, U_SHAPE, dataset_version
-from src.train import load_dataset, run_experiment, set_seed
+from src.run_sweep import MOE_BASE, MULTI_SHAPE_DIR, U_SHAPE
+from src.train import dataset_path_for_shape, load_dataset, run_experiment, set_seed
 
 OUT_DIR = Path('results') / 'attention_diagnostics'
 SHAPES = ('100028', '509312', '789077')
@@ -109,8 +109,8 @@ def append_rows(path, rows, fields):
 
 
 def load_shape(root, shape_id):
-    version = dataset_version(root, shape_id)
-    data, metadata, _ = load_dataset(root, Path('data') / 'processed' / version / 'samples.npz')
+    samples_path = dataset_path_for_shape(root, shape_id)
+    data, metadata, version = load_dataset(root, samples_path)
     return version, data, metadata
 
 

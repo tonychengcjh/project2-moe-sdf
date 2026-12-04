@@ -4,8 +4,8 @@ from pathlib import Path
 
 import numpy as np
 
-from src.evaluation import (U_WINDOW, ReconstructionReference, banded_truth, chamfer_distance, marching_cubes,
-                            reconstruction_grid, region_check, update_metrics, window_points)
+from src.evaluation import (U_WINDOW, ReconstructionReference, banded_truth, chamfer_distance, load_triangles,
+                            marching_cubes, reconstruction_grid, region_check, update_metrics, window_points)
 from src.train import append_metrics
 
 
@@ -74,6 +74,19 @@ class ReconstructionTests(unittest.TestCase):
         a = np.zeros((1, 3))
         self.assertEqual(chamfer_distance(a, a), 0.0)
         self.assertAlmostEqual(chamfer_distance(a, np.array([[1.0, 0, 0]])), 2.0)
+
+    def test_load_triangles_from_discovered_local_bundle(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root / 'moe-sdf-local' / 'data' / 'processed' / 'thingi10k_1_seed42_test'
+            folder.mkdir(parents=True)
+            np.savez(folder / 'samples.npz', x_train=np.zeros((1, 3)), sdf_train=np.zeros((1, 1)),
+                     x_val=np.zeros((1, 3)), sdf_val=np.zeros((1, 1)), x_test=np.zeros((1, 3)),
+                     sdf_test=np.zeros((1, 1)))
+            (folder / 'metadata.json').write_text('{"dataset": "Thingi10K", "shape_id": "1"}')
+            triangles = box_triangles()
+            np.savez(folder / 'normalized_mesh.npz', triangles=triangles)
+            np.testing.assert_array_equal(load_triangles(root, folder.name), triangles)
 
     def test_exact_sdf_and_failures(self):
         reference = ReconstructionReference(box_triangles(), self.config, truth_fn=box_sdf)

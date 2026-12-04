@@ -25,7 +25,7 @@ import torch
 from scipy import ndimage
 
 from src.models import build_model
-from src.train import load_dataset, predict, resolve_device
+from src.train import dataset_record_for_version, load_dataset, predict, resolve_device
 
 # Section 16 of the handoff: the two U-shaped components of shape 100028.
 U_WINDOW = {'axis': 'z', 'level': 0.001, 'xlim': (0.30, 0.85), 'ylim': (-0.15, 0.15), 'step': 0.0025}
@@ -33,7 +33,8 @@ U_WINDOW = {'axis': 'z', 'level': 0.001, 'xlim': (0.30, 0.85), 'ylim': (-0.15, 0
 
 # ---------------------------------------------------------------- loading
 def load_triangles(project_root, data_version):
-    path = Path(project_root) / 'data' / 'processed' / data_version / 'normalized_mesh.npz'
+    record = dataset_record_for_version(project_root, data_version)
+    path = record['samples_path'].parent / 'normalized_mesh.npz'
     with np.load(path, allow_pickle=False) as archive:
         return archive['triangles'].astype(np.float64)
 
@@ -46,7 +47,8 @@ def load_run(project_root, run_id, device='auto', data=None):
     if data is None:
         data, _, version = load_dataset(project_root)
         if ckpt.get('data_version') and version != ckpt['data_version']:
-            data, _, _ = load_dataset(project_root, Path('data/processed') / ckpt['data_version'] / 'samples.npz')
+            record = dataset_record_for_version(project_root, ckpt['data_version'])
+            data, _, _ = load_dataset(project_root, record['samples_path'])
     model = build_model(ckpt['config'], data).to(device)
     model.load_state_dict(ckpt['model_state'])
     model.eval()

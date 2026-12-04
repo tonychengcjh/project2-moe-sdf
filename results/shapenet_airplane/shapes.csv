@@ -1,0 +1,2 @@
+shape_id,data_version,genus,faces,grid_shape,grid_points,true_components,chamfer_floor,chamfer_truth_grid,truth_seconds,name
+a1017765200c668c6ecd5ddc73f570a8,shapenet_a1017765200c668c6ecd5ddc73f570a8_seed42_c3be98d46d,,33144,341x261x111,9879111,3,0.0082353,0.00826218,25.7,

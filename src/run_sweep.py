@@ -46,7 +46,7 @@ import torch
 from src.evaluation import (RECONSTRUCTION, load_triangles, reconstruction_for_run, reconstruction_reference,
                             u_region_for_run)
 from src.models import build_model, count_parameters, matched_mlp_config
-from src.train import load_dataset, run_experiment
+from src.train import dataset_path_for_shape, load_dataset, run_experiment
 
 MULTI_SHAPE_DIR = Path('results') / 'multi_shape'
 OUT_DIR = MULTI_SHAPE_DIR     # default output directory
@@ -78,10 +78,16 @@ COMPARED = {'test_mae': False, 'test_mse': False, 'test_mae_near': False, 'chamf
 
 
 # ---------------------------------------------------------------- configurations
-def model_configs(data, epochs=None):
-    """{variant: (label, config without seed)} in sweep order; epochs overrides the training length."""
-    if epochs is not None:
-        return {v: (label, dict(config, epochs=int(epochs))) for v, (label, config) in model_configs(data).items()}
+def model_configs(data, epochs=None, eikonal_weight=None):
+    """{variant: (label, config without seed)} in sweep order, with optional training overrides."""
+    if epochs is not None or eikonal_weight is not None:
+        overrides = {}
+        if epochs is not None:
+            overrides['epochs'] = int(epochs)
+        if eikonal_weight is not None:
+            overrides['eikonal_weight'] = float(eikonal_weight)
+        return {v: (label, dict(config, **overrides))
+                for v, (label, config) in model_configs(data).items()}
     configs = {f'mlp_{w}': (f'MLP {w} units', {'model': 'mlp', 'hidden_dim': w, 'hidden_layers': 3, 'skip': False,
                                                'activation': 'softplus', **TRAINING}) for w in MLP_WIDTHS}
     for k in EXPERT_COUNTS:
@@ -102,14 +108,6 @@ def default_shapes(root):
         if path.exists():
             shapes += [str(s) for s in json.loads(path.read_text())['accepted']]
     return shapes
-
-
-def dataset_version(root, shape_id):
-    matches = [p.name for p in sorted((Path(root) / 'data' / 'processed').glob(f'thingi10k_{shape_id}_seed42_*'))
-               if (p / 'samples.npz').exists()]
-    if len(matches) != 1:
-        raise FileNotFoundError(f'Expected one processed dataset for shape {shape_id}, found {matches}.')
-    return matches[0]
 
 
 # ---------------------------------------------------------------- per-run evaluation
@@ -176,7 +174,7 @@ def append_row(path, row, fields):
 
 
 # ---------------------------------------------------------------- sweep
-def run_sweep(root, shapes, seeds=SEEDS, variants=None, out_dir=OUT_DIR, epochs=None):
+def run_sweep(root, shapes, seeds=SEEDS, variants=None, out_dir=OUT_DIR, epochs=None, eikonal_weight=None):
     root = Path(root)
     out = root / out_dir
     out.mkdir(parents=True, exist_ok=True)
@@ -190,9 +188,9 @@ def run_sweep(root, shapes, seeds=SEEDS, variants=None, out_dir=OUT_DIR, epochs=
             batch.update({str(r['file_id']): r for r in json.loads(path.read_text())['records']})
     t0 = time.perf_counter()
     for shape_id in shapes:
-        version = dataset_version(root, shape_id)
-        data, metadata, _ = load_dataset(root, Path('data') / 'processed' / version / 'samples.npz')
-        configs = model_configs(data, epochs)
+        samples_path = dataset_path_for_shape(root, shape_id)
+        data, metadata, version = load_dataset(root, samples_path)
+        configs = model_configs(data, epochs, eikonal_weight)
         unknown = set(variants or ()) - set(configs)
         if unknown:
             raise ValueError(f'Unknown model variants {sorted(unknown)}; choose from {list(configs)}.')
@@ -307,13 +305,15 @@ def main():
     ap.add_argument('--models', nargs='+', default=None, help='Variants to run (default: all 12)')
     ap.add_argument('--summary_only', action='store_true')
     ap.add_argument('--epochs', type=int, default=None, help='Override the 100 training epochs of every model')
+    ap.add_argument('--eikonal_weight', type=float, default=None,
+                    help='Override the Eikonal loss weight of every model')
     ap.add_argument('--out_dir', default=str(OUT_DIR), help='Output directory relative to the project root')
     args = ap.parse_args()
     if args.summary_only:
         write_summary(Path.cwd(), args.out_dir)
     else:
         run_sweep(Path.cwd(), args.shapes or default_shapes(Path.cwd()), args.seeds, args.models, args.out_dir,
-                  args.epochs)
+                  args.epochs, args.eikonal_weight)
 
 
 if __name__ == '__main__':

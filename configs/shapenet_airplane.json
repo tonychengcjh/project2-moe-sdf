@@ -1,0 +1,38 @@
+{
+  "dataset": "ShapeNetCore",
+  "synset_id": "02691156",
+  "category": "airplane",
+  "reported_model": {
+    "model_id": "a1017765200c668c6ecd5ddc73f570a8",
+    "selection_reason": "Complex propeller aircraft with landing gear and mounted equipment",
+    "source_obj_vertices": 128527,
+    "source_obj_faces": 490614,
+    "representation": "solid-binvox",
+    "preprocessing_seed": 42,
+    "data_version": "shapenet_a1017765200c668c6ecd5ddc73f570a8_seed42_c3be98d46d"
+  },
+  "additional_candidates": [
+    {
+      "model_id": "bce1b10c92fb9fc81b7a4091d85f2e8d",
+      "source_obj_faces": 638284,
+      "description": "Four-engine passenger aircraft"
+    },
+    {
+      "model_id": "d199612c22fe9313f4fb6842b3610149",
+      "source_obj_faces": 356490,
+      "description": "Three-engine passenger aircraft"
+    }
+  ],
+  "formal_experiment": {
+    "models": ["moe_mod_k256", "mlp_matched_k256"],
+    "seeds": [42, 43, 44],
+    "epochs": 100,
+    "eikonal_weight": 0.0,
+    "results_dir": "results/shapenet_airplane"
+  },
+  "eikonal_ablation": {
+    "weight": 0.1,
+    "seed": 42,
+    "results_dir": "results/shapenet_airplane_eikonal"
+  }
+}

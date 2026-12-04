@@ -27,6 +27,98 @@ def read_stl(path):
     return triangles
 
 
+def read_obj(path):
+    """Read OBJ geometry as float64 triangles, triangulating polygon faces by a fan.
+
+    Texture coordinates, normals, materials and object/group records are intentionally
+    ignored because the SDF pipeline only needs geometry. Positive and negative OBJ
+    vertex indices are supported.
+    """
+    vertices, faces = [], []
+    with Path(path).open(encoding='utf-8', errors='replace') as handle:
+        for line_number, line in enumerate(handle, start=1):
+            fields = line.split()
+            if not fields or fields[0].startswith('#'):
+                continue
+            if fields[0] == 'v':
+                if len(fields) < 4:
+                    raise ValueError(f'Invalid OBJ vertex at line {line_number}: {path}')
+                vertices.append([float(value) for value in fields[1:4]])
+            elif fields[0] == 'f':
+                if len(fields) < 4:
+                    raise ValueError(f'Invalid OBJ face at line {line_number}: {path}')
+                indices = []
+                for token in fields[1:]:
+                    value = token.split('/', 1)[0]
+                    if not value:
+                        raise ValueError(f'Missing OBJ vertex index at line {line_number}: {path}')
+                    index = int(value)
+                    index = index - 1 if index > 0 else len(vertices) + index
+                    if index < 0 or index >= len(vertices):
+                        raise ValueError(f'OBJ vertex index out of range at line {line_number}: {path}')
+                    indices.append(index)
+                faces.extend((indices[0], indices[i], indices[i + 1]) for i in range(1, len(indices) - 1))
+    vertices = np.asarray(vertices, dtype=float)
+    if not len(vertices) or not faces or not np.isfinite(vertices).all():
+        raise ValueError(f'Empty OBJ geometry or nonfinite coordinates: {path}')
+    triangles = vertices[np.asarray(faces, dtype=np.int64)]
+    if not np.isfinite(triangles).all():
+        raise ValueError(f'Nonfinite OBJ triangles: {path}')
+    return triangles
+
+
+def read_binvox(path):
+    """Convert a BINVOX solid occupancy grid to a watertight triangle surface.
+
+    ShapeNetCore provides ``model_normalized.solid.binvox`` beside each OBJ. The
+    voxel surface is a documented fallback for ShapeNet OBJs that fail the strict
+    closed-manifold checks used by this project.
+    """
+    from skimage.measure import marching_cubes
+
+    with Path(path).open('rb') as handle:
+        if handle.readline().strip() != b'#binvox 1':
+            raise ValueError(f'Unsupported BINVOX header: {path}')
+        dimensions = None
+        while True:
+            line = handle.readline()
+            if not line:
+                raise ValueError(f'Truncated BINVOX header: {path}')
+            fields = line.split()
+            if not fields:
+                continue
+            if fields[0] == b'dim' and len(fields) == 4:
+                dimensions = tuple(int(value) for value in fields[1:])
+            elif fields[0] == b'data':
+                break
+        if dimensions is None or min(dimensions) <= 0:
+            raise ValueError(f'Missing or invalid BINVOX dimensions: {path}')
+        encoded = np.frombuffer(handle.read(), dtype=np.uint8)
+    if len(encoded) % 2:
+        raise ValueError(f'Malformed BINVOX run-length data: {path}')
+    values, counts = encoded[0::2], encoded[1::2].astype(np.int64)
+    total = int(np.prod(dimensions))
+    if int(counts.sum()) != total or not np.isin(values, (0, 1)).all():
+        raise ValueError(f'Invalid BINVOX occupancy data: {path}')
+    occupancy = np.repeat(values, counts).reshape(dimensions).astype(np.float32)
+    if not occupancy.any() or occupancy.all():
+        raise ValueError(f'BINVOX needs both occupied and empty voxels: {path}')
+    occupancy = np.pad(occupancy, 1)
+    vertices, faces, _, _ = marching_cubes(occupancy, level=0.5, allow_degenerate=False)
+    return vertices[np.asarray(faces, dtype=np.int64)].astype(float)
+
+
+def read_mesh(path):
+    """Read an STL, OBJ or BINVOX source into float64 triangles."""
+    path = Path(path)
+    readers = {'.stl': read_stl, '.obj': read_obj, '.binvox': read_binvox}
+    try:
+        reader = readers[path.suffix.lower()]
+    except KeyError as error:
+        raise ValueError(f'Unsupported mesh format {path.suffix!r}: {path}') from error
+    return reader(path)
+
+
 def inspect_triangles(triangles):
     """Check exact-coordinate connectivity; do not repair or modify the mesh."""
     vertices, inverse = np.unique(triangles.reshape(-1, 3), axis=0, return_inverse=True)

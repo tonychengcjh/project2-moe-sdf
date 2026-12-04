@@ -152,6 +152,17 @@ def dataset_path_for_shape(project_root, shape_id, processed_roots=None):
     return matches[0]['samples_path']
 
 
+def dataset_record_for_version(project_root, data_version, processed_roots=None):
+    """Resolve one discovered dataset by its version folder name."""
+    matches = [record for record in discover_datasets(project_root, processed_roots)
+               if record['data_version'] == str(data_version)]
+    if len(matches) != 1:
+        roots = [str(record['samples_path'].parent) for record in matches]
+        raise FileNotFoundError(
+            f'Expected one processed dataset version {data_version}, found {len(matches)}: {roots}.')
+    return matches[0]
+
+
 # ---------------------------------------------------------------- evaluation
 @torch.no_grad()
 def predict(model, x, device, batch_size=8192):

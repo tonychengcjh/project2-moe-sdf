@@ -31,6 +31,9 @@ class ModelConfigTests(unittest.TestCase):
         for variant, (label, config) in longer.items():
             self.assertEqual(config, dict(configs[variant][1], epochs=300))
             self.assertEqual(label, configs[variant][0])
+        eikonal = model_configs(sphere_dataset(), eikonal_weight=0.1)
+        for label, config in eikonal.values():
+            self.assertEqual(config['eikonal_weight'], 0.1)
 
 
 class SummaryTests(unittest.TestCase):

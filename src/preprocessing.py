@@ -11,13 +11,14 @@ import importlib.metadata
 import json
 from pathlib import Path
 import platform
+import re
 import subprocess
 import tempfile
 
 import numpy as np
 import open3d as o3d
 
-from src.data_utils import inspect_triangles, normalize_triangles, read_stl, sample_surface
+from src.data_utils import inspect_triangles, normalize_triangles, read_mesh, sample_surface
 
 
 class MeshValidationError(ValueError):
@@ -37,9 +38,11 @@ class PreprocessConfig:
     query_half_extent: float = 1.0
     chunk_size: int = 8192
     ray_samples: int = 5
+    validation_face_count: int = 512
 
     def validate(self):
-        for key in ('train_count', 'val_count', 'test_count', 'surface_count', 'chunk_size'):
+        for key in ('train_count', 'val_count', 'test_count', 'surface_count', 'chunk_size',
+                    'validation_face_count'):
             value = getattr(self, key)
             if type(value) is not int or value <= 0:
                 raise ValueError(f'{key} must be a positive integer.')
@@ -212,7 +215,7 @@ def audit_file(path):
     path = Path(path)
     report = {'file': path.name, 'source_sha256': file_sha256(path), 'accepted': False}
     try:
-        triangles = read_stl(path)
+        triangles = read_mesh(path)
         basic, _ = inspect_triangles(triangles)
         report.update(basic)
         mesh = to_legacy_mesh(triangles)
@@ -228,13 +231,28 @@ def audit_file(path):
     return report
 
 
-def validate_query_backend(triangles, query, seed=42):
-    """Verify outward offsets, surface zeros, far-field signs and winding parity."""
-    cross = np.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0])
+def validate_query_backend(triangles, query, seed=42, face_probe_count=512):
+    """Verify signs and distances with deterministic face probes and winding parity.
+
+    Topology and self-intersections are still checked on the complete mesh by
+    ``validate_and_orient``. Sampling face probes here avoids an O(F^2) distance
+    pass on complex meshes while retaining an explicit, reproducible sign check.
+    """
+    if type(face_probe_count) is not int or face_probe_count <= 0:
+        raise ValueError('face_probe_count must be a positive integer.')
+    triangles = np.asarray(triangles)
+    rng = np.random.default_rng(seed)
+    if len(triangles) > face_probe_count:
+        face_ids = np.sort(rng.choice(len(triangles), face_probe_count, replace=False))
+        probe_triangles = triangles[face_ids]
+    else:
+        probe_triangles = triangles
+    cross = np.cross(probe_triangles[:, 1] - probe_triangles[:, 0],
+                     probe_triangles[:, 2] - probe_triangles[:, 0])
     normals = cross / np.linalg.norm(cross, axis=1, keepdims=True)
-    centers = triangles.mean(axis=1)
+    centers = probe_triangles.mean(axis=1)
     # Conservative offset per face, relative to its minimum altitude.
-    edge_lengths = np.linalg.norm(triangles - triangles[:, [1, 2, 0]], axis=2)
+    edge_lengths = np.linalg.norm(probe_triangles - probe_triangles[:, [1, 2, 0]], axis=2)
     min_altitude = np.linalg.norm(cross, axis=1) / edge_lengths.max(axis=1)
     epsilon = np.minimum(1e-4, min_altitude * 0.01)[:, None]
     inside = query(centers - epsilon * normals)[:, 0]
@@ -247,15 +265,16 @@ def validate_query_backend(triangles, query, seed=42):
     far = np.array([[2, 2, 2], [-2, -2, -2], [2, -2, 2]], dtype=np.float32)
     if not (query(far) > 0).all():
         raise MeshValidationError('Far-field exterior probes must have positive SDF.')
-    rng = np.random.default_rng(seed)
-    probes = np.concatenate([rng.uniform(-1, 1, (512, 3)), centers - epsilon * normals, centers + epsilon * normals])
-    distances = query(probes)[:, 0]
+    random_probes = rng.uniform(-1, 1, (512, 3))
+    probes = np.concatenate([random_probes, centers - epsilon * normals, centers + epsilon * normals])
+    distances = np.concatenate([query(random_probes)[:, 0], inside, outside])
     mask = np.abs(distances) > 2e-6
     winding_inside = np.abs(winding_numbers(probes[mask], triangles)) > 0.5
     mismatch = int(np.count_nonzero(winding_inside != (distances[mask] < 0)))
     if mismatch:
         raise MeshValidationError(f'Ray casting disagrees with winding containment on {mismatch} probes.')
-    return {'face_probe_count': int(len(centers)), 'all_offset_signs_passed': True,
+    return {'face_probe_count': int(len(centers)), 'total_face_count': int(len(triangles)),
+            'face_probes_exhaustive': bool(len(centers) == len(triangles)), 'all_offset_signs_passed': True,
             'max_surface_distance': surface_error, 'winding_probe_count': int(mask.sum()),
             'winding_sign_mismatches': mismatch, 'far_field_signs_passed': True}
 
@@ -264,7 +283,7 @@ def mesh_dataset(triangles, config=PreprocessConfig()):
     """Build independent query splits; SDF is computed at stored float32 points."""
     config.validate()
     query = SDFQuery(triangles, config.ray_samples)
-    validation = validate_query_backend(triangles, query, config.seed)
+    validation = validate_query_backend(triangles, query, config.seed, config.validation_face_count)
     streams = np.random.SeedSequence(config.seed).spawn(4)
     arrays = {}
     summary = {}
@@ -330,18 +349,27 @@ def array_checksums(arrays):
             for key, value in sorted(arrays.items())}
 
 
-def build_metadata(source, root, config, transform, quality, diagnostics, arrays):
+def build_metadata(source, root, config, transform, quality, diagnostics, arrays, source_info=None):
     root, source = Path(root), Path(source)
+    source_info = dict(source_info or {})
     try:
         commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
         dirty = bool(subprocess.check_output(['git', 'status', '--porcelain'], cwd=root, text=True).strip())
     except (OSError, subprocess.CalledProcessError):
         commit, dirty = None, None
-    return {
-        'schema_version': 1, 'dataset': 'Thingi10K', 'shape_id': source.stem,
-        'source_path': str(source.relative_to(root)), 'source_sha256': file_sha256(source),
-        'source_url': f'https://huggingface.co/datasets/Thingi10K/Thingi10K/blob/main/raw_meshes/{source.name}',
-        'license_note': 'Source object license applies; raw meshes are not redistributed in Git.',
+    try:
+        source_path = str(source.relative_to(root))
+    except ValueError:
+        source_path = str(source)
+    metadata = {
+        'schema_version': 1, 'dataset': source_info.pop('dataset', 'Thingi10K'),
+        'shape_id': source_info.pop('shape_id', source.stem),
+        'source_path': source_info.pop('source_path', source_path), 'source_sha256': file_sha256(source),
+        'source_url': source_info.pop(
+            'source_url', f'https://huggingface.co/datasets/Thingi10K/Thingi10K/blob/main/raw_meshes/{source.name}'),
+        'license_note': source_info.pop(
+            'license_note', 'Source object license applies; raw meshes are not redistributed in Git.'),
+        'source_format': source.suffix.lower().lstrip('.'),
         'config': asdict(config), 'normalization': transform,
         'sign_convention': 'negative_inside', 'distance_units': 'normalized coordinates',
         'inverse_transform': 'x_original = x_normalized / scale + center; sdf_original = sdf_normalized / scale',
@@ -355,6 +383,8 @@ def build_metadata(source, root, config, transform, quality, diagnostics, arrays
         'git_commit': commit, 'working_tree_dirty': dirty,
         'source_code_sha256': {name: file_sha256(root / 'src' / name) for name in ('data_utils.py', 'preprocessing.py')},
     }
+    metadata.update(source_info)
+    return metadata
 
 
 def export_dataset(root, arrays, metadata, triangles):
@@ -362,7 +392,15 @@ def export_dataset(root, arrays, metadata, triangles):
     root = Path(root)
     identity = {k: metadata[k] for k in ('source_sha256', 'config', 'source_code_sha256', 'software')}
     fingerprint = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()[:10]
-    folder = root / 'data' / 'processed' / f"thingi10k_{metadata['shape_id']}_seed{metadata['config']['seed']}_{fingerprint}"
+    dataset = metadata.get('dataset', 'Thingi10K')
+    dataset_name = str(dataset).lower()
+    if dataset_name == 'thingi10k':
+        prefix = 'thingi10k'
+    elif dataset_name.startswith('shapenet'):
+        prefix = 'shapenet'
+    else:
+        prefix = re.sub(r'[^a-z0-9]+', '-', dataset_name).strip('-')
+    folder = root / 'data' / 'processed' / f"{prefix}_{metadata['shape_id']}_seed{metadata['config']['seed']}_{fingerprint}"
     folder.parent.mkdir(parents=True, exist_ok=True)
     if folder.exists():
         existing = json.loads((folder / 'metadata.json').read_text())
@@ -386,7 +424,7 @@ def export_dataset(root, arrays, metadata, triangles):
             shutil.rmtree(staging, ignore_errors=True)
             raise
     pointer = {'dataset_dir': str(folder.relative_to(root)), 'samples_path': str((folder / 'samples.npz').relative_to(root)),
-               'dataset': 'Thingi10K', 'shape_id': metadata['shape_id']}
+               'dataset': dataset, 'shape_id': metadata['shape_id']}
     pointer_path = folder.parent / 'latest_dataset.json'
     temporary = pointer_path.with_suffix('.json.tmp')
     temporary.write_text(json.dumps(pointer, indent=2) + '\n')

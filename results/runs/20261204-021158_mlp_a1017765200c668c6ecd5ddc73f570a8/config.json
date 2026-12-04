@@ -1,0 +1,33 @@
+{
+  "config": {
+    "model": "mlp",
+    "hidden_dim": 87,
+    "hidden_layers": 3,
+    "skip": false,
+    "activation": "softplus",
+    "learning_rate": 0.001,
+    "batch_size": 512,
+    "epochs": 100,
+    "loss": "l1",
+    "eikonal_weight": 0.0,
+    "device": "cpu",
+    "seed": 43
+  },
+  "run_id": "20261204-021158_mlp_a1017765200c668c6ecd5ddc73f570a8",
+  "dataset": "ShapeNetCore",
+  "shape_id": "a1017765200c668c6ecd5ddc73f570a8",
+  "data_version": "shapenet_a1017765200c668c6ecd5ddc73f570a8_seed42_c3be98d46d",
+  "normalization": {
+    "center": [
+      64.5,
+      48.5,
+      18.5
+    ],
+    "scale": 0.0125
+  },
+  "parameters": 15748,
+  "device": "arm",
+  "git_commit": "c8d6e9e-dirty",
+  "torch": "2.15.0",
+  "python": "3.12.5"
+}

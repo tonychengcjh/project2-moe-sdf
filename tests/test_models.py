@@ -9,8 +9,8 @@ import torch
 from src.data_utils import sphere_dataset
 from src.models import (MLPSDF, MoESDF, build_model, count_parameters, farthest_point_sampling,
                         matched_mlp_config, mlp_parameter_count)
-from src.train import (append_metrics, dataset_path_for_shape, discover_datasets, evaluate, load_dataset,
-                       run_experiment, train_model)
+from src.train import (append_metrics, dataset_path_for_shape, dataset_record_for_version, discover_datasets,
+                       evaluate, load_dataset, run_experiment, train_model)
 
 
 class ModelTests(unittest.TestCase):
@@ -278,6 +278,8 @@ class TrainingTests(unittest.TestCase):
 
             records = discover_datasets(root)
             self.assertEqual([record['shape_id'] for record in records], ['100028', '789077'])
+            record = dataset_record_for_version(root, 'thingi10k_789077_seed42_test')
+            self.assertEqual(record['shape_id'], '789077')
             selected = dataset_path_for_shape(root, '789077')
             self.assertEqual(selected.parent.name, 'thingi10k_789077_seed42_test')
             with self.assertRaises(FileNotFoundError):

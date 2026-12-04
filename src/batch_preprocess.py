@@ -190,21 +190,21 @@ def download_raw(root, file_id, revision):
     return target
 
 
-def prepare_shape(root, source, config=None, max_thin_fraction=None):
-    """Notebook 01 steps for one STL, without the export. Runs in a worker process.
+def prepare_shape(root, source, config=None, max_thin_fraction=None, source_info=None):
+    """Notebook 01 steps for one supported mesh, without the export. Runs in a worker process.
 
     With max_thin_fraction, a mesh whose thin_fraction exceeds it is rejected before sampling.
     Returns a dict with accepted, stage, reason and summary values; accepted shapes also carry
     'payload' = (arrays, metadata, triangles) for export_dataset.
     """
-    from src.data_utils import read_stl
+    from src.data_utils import read_mesh
     from src.preprocessing import (MeshValidationError, PreprocessConfig, SDFQuery, build_metadata, mesh_dataset,
                                    validate_and_orient, validate_dataset)
     config = config or PreprocessConfig(seed=SEED)
     root, source = Path(root), Path(source)
     out, stage, start = {'accepted': False}, 'read', time.perf_counter()
     try:
-        raw = read_stl(source)
+        raw = read_mesh(source)
         out['input_triangles'] = int(len(raw))
         stage = 'geometry checks'
         triangles, _, transform, quality = validate_and_orient(raw, half_extent=config.half_extent)
@@ -227,7 +227,7 @@ def prepare_shape(root, source, config=None, max_thin_fraction=None):
         surface = float(np.abs(SDFQuery(triangles, config.ray_samples)(arrays['surface_points'])).max())
         if not surface < 2e-6:
             raise MeshValidationError(f'Surface samples have distance {surface:.3g} from the mesh.')
-        metadata = build_metadata(source, root, config, transform, quality, diagnostics, arrays)
+        metadata = build_metadata(source, root, config, transform, quality, diagnostics, arrays, source_info)
     except Exception as error:  # every failure is recorded; the batch continues with the next candidate
         out.update({'stage': stage, 'reason': f'{type(error).__name__}: {error}',
                     'seconds': round(time.perf_counter() - start, 1)})

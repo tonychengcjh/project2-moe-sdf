@@ -6,7 +6,7 @@ This project compares an attention-based mixture of local geometry experts with 
 
 ## Current status
 
-The preprocessing pipeline, MLP baseline, shared trainer, and core MoE model are implemented. The local handoff bundle contains processed Thingi10K data for 11 shapes. A fresh 100-epoch baseline verification on shape `100028` completed on 2026-11-30 with 8,641 parameters, validation MAE `0.00330753`, test MAE `0.00326154`, and test MSE `3.31897e-05`.
+The preprocessing pipeline, ShapeNet ZIP adapter, MLP baseline, shared trainer, and core MoE model are implemented. The local handoff bundle contains processed Thingi10K data for 11 shapes. A fresh 100-epoch baseline verification on shape `100028` completed on 2026-11-30 with 8,641 parameters, validation MAE `0.00330753`, test MAE `0.00326154`, and test MSE `3.31897e-05`. A full-size complex-airplane ShapeNet experiment was added on 2026-12-04; its three-seed, parameter-matched MoE/MLP comparison is under `results/shapenet_airplane/`.
 
 The repository also contains the team's larger 300-epoch, three-seed experiment tables under `results/epochs300/`. Those results use a different, larger MLP configuration and should not be mixed with the small reproducibility run above.
 
@@ -46,6 +46,65 @@ The canonical settings are also recorded in `configs/baseline_mlp.json`. Trainin
 
 For a bundle in another location, either repeat `--processed_root /path/to/processed` on the command line or set `MOE_SDF_PROCESSED_ROOT` to the directory containing the processed dataset folders.
 
+## ShapeNet ZIP quick start
+
+Place the downloaded category archives at `moe-sdf-local/data/Shapenet/<synset_id>.zip`. The adapter extracts only the requested model, not the whole category. For example, prepare Lamp model `f672eccfe1739e962dcf15e1dea29cf0` from category `03636649`:
+
+```bash
+python -m src.shapenet_preprocess \
+  --synset_id 03636649 \
+  --model_id f672eccfe1739e962dcf15e1dea29cf0
+```
+
+The command performs this sequence:
+
+1. Locate `03636649.zip` and safely extract the selected model's normalized OBJ and solid BINVOX.
+2. In `auto` mode, validate the original OBJ first. If it is not a closed, valid solid, use the supplied solid occupancy grid and create a watertight marching-cubes surface.
+3. Run the existing normalization, topology checks, deterministic sign validation, SDF sampling, dataset validation, metadata generation, and atomic export.
+4. Write `data/processed/shapenet_<model_id>_seed42_<fingerprint>/`; the existing trainer discovers it automatically.
+
+Complex ShapeNet meshes take longer than the existing STL inputs. A quick end-to-end smoke test uses smaller splits:
+
+```bash
+python -m src.shapenet_preprocess \
+  --synset_id 03636649 \
+  --model_id f672eccfe1739e962dcf15e1dea29cf0 \
+  --train_count 64 --val_count 32 --test_count 32 --surface_count 32
+```
+
+Use the first command, with the default split sizes, for an actual experiment. To inspect the files without generating SDF samples, add `--extract_only`. To require the untouched source mesh instead of allowing the solid-voxel fallback, add `--representation obj`.
+
+After preprocessing, pass the long ShapeNet model ID to the unchanged baseline command:
+
+```bash
+python -m src.train --model mlp \
+  --shape_id f672eccfe1739e962dcf15e1dea29cf0 \
+  --hidden_dim 64 --hidden_layers 3 --activation softplus \
+  --epochs 100 --batch_size 512 --learning_rate 0.001 --seed 42
+```
+
+The committed ShapeNet selection manifest is `configs/shapenet_airplane.json`. The reported complex-airplane experiment uses model `a1017765200c668c6ecd5ddc73f570a8` from Airplane synset `02691156`. Its original 490,614-face OBJ is retained as provenance, while the formal SDF dataset uses the supplied solid BINVOX representation because it gives a validated watertight surface:
+
+```bash
+python -m src.shapenet_preprocess \
+  --synset_id 02691156 \
+  --model_id a1017765200c668c6ecd5ddc73f570a8 \
+  --representation solid-binvox
+```
+
+The ShapeNet archives, extracted meshes, and generated arrays remain ignored by Git. Commit the code, model-ID manifest, and documentation only; the ShapeNet license does not permit treating the raw archive as ordinary repository source.
+
+## ShapeNet airplane result
+
+`results/shapenet_airplane/` compares the distance-modulated MoE at `K=256` with its parameter-matched MLP on the full default dataset using seeds 42, 43 and 44. The MoE has 15,602 parameters and the MLP has 15,748.
+
+| Model | Test MAE | Chamfer / floor | Volume IoU |
+|---|---:|---:|---:|
+| Modulated MoE, K=256 | 0.004421 ± 0.000116 | 2.187 ± 0.059 | 0.788 ± 0.006 |
+| Parameter-matched MLP | 0.005577 ± 0.000393 | 2.480 ± 0.186 | 0.758 ± 0.015 |
+
+The MoE is better in all three metrics for every seed. The seed-42 Eikonal ablation in `results/shapenet_airplane_eikonal/` uses weight `0.1`; it does not improve this model and increases the MoE test MAE from `0.004511` to `0.006416`. The standard reported configuration therefore keeps `eikonal_weight=0.0`. Training and reconstruction timing was measured on a CPU-only Apple Silicon machine and is not comparable with the earlier RTX 4060 timing.
+
 ## Data protocol
 
 Each shape has independent training, validation, and test query splits plus surface points and outward normals. The default preprocessing export contains:
@@ -55,7 +114,7 @@ Each shape has independent training, validation, and test query splits plus surf
 - Uniform queries in `[-1, 1]^3` and near-surface samples at Gaussian scales `0.005` and `0.03`.
 - Negative SDF values inside the normalized mesh and positive values outside.
 
-See `data/README.md` and notebook 01 for mesh checks, normalization, sign validation, and export provenance.
+See `data/README.md` and notebook 01 for mesh checks, normalization, sign validation, and export provenance. Full topology and self-intersection checks use the entire mesh. Query-backend sign checks use up to 512 deterministic face probes so validation remains practical on complex ShapeNet models; the recorded metadata states the total face count and whether the probes were exhaustive.
 
 ## Notebooks
 
@@ -74,8 +133,9 @@ Notebook 02 defaults to `RUN_TRAINING = False` so “Run All” does not silentl
 ## Source layout
 
 ```text
-src/data_utils.py        STL parsing and sampling helpers
+src/data_utils.py        STL, OBJ and BINVOX parsing plus sampling helpers
 src/preprocessing.py     geometry validation, SDF labeling, and export
+src/shapenet_preprocess.py selective ShapeNet ZIP extraction and pipeline adapter
 src/models.py            MLPSDF, MoESDF, model registry, parameter matching
 src/train.py             dataset discovery, shared training/evaluation, CLI
 configs/                 canonical experiment configurations
@@ -92,11 +152,11 @@ data/                    local raw and processed data, ignored by Git
 python -m unittest discover -s tests -v
 ```
 
-The current suite contains 42 tests covering preprocessing, deterministic sampling, dataset discovery, MLP/MoE construction and gradients, checkpoint round-trips, training improvement, metrics, reconstruction, and sweep summaries.
+The current suite contains 46 tests covering preprocessing, ShapeNet extraction and fallback, deterministic sampling, dataset discovery across both processed roots, MLP/MoE construction and gradients, checkpoint round-trips, training improvement, metrics, reconstruction, and sweep summaries.
 
 ## Remaining project work
 
-The baseline portion is reproducible on the 11 local Thingi10K shapes. Remaining work is the broader project scope: any required ShapeNet experiments, unfinished attention/sampling/efficient-query ablations, final reconstruction analysis, and the report. Source-data licenses still apply; do not commit raw or processed datasets directly to ordinary Git history.
+The role-1 data/baseline pipeline and role-2 core MoE comparison are now exercised on both the 11-shape Thingi10K suite and a formally processed complex ShapeNet airplane. Remaining team work is concentrated in the broader attention-kernel, sampling and efficient-query ablations and the final report integration. Source-data licenses still apply; do not commit raw or processed datasets directly to ordinary Git history.
 
 ## Collaboration
 
