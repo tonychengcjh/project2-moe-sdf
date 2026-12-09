@@ -52,12 +52,16 @@ def resolve_device(name='auto'):
         return 'cuda' if torch.cuda.is_available() else 'cpu'
     if name == 'cuda' and not torch.cuda.is_available():
         raise RuntimeError('CUDA requested but torch.cuda.is_available() is False.')
+    if name == 'mps' and not torch.backends.mps.is_available():
+        raise RuntimeError('MPS requested but torch.backends.mps.is_available() is False.')
     return name
 
 
 def device_description(device):
     if device == 'cuda':
         return torch.cuda.get_device_name(0)
+    if device == 'mps':
+        return f'{platform.machine()} (Apple MPS)'
     return platform.processor() or platform.machine() or 'cpu'
 
 
@@ -190,6 +194,14 @@ def evaluate(model, x, y, device, regions=None):
     return out
 
 
+def synchronize(device):
+    """Wait for queued GPU work (CUDA and Apple MPS run asynchronously)."""
+    if str(device).startswith('cuda'):
+        torch.cuda.synchronize()
+    elif str(device).startswith('mps'):
+        torch.mps.synchronize()
+
+
 @torch.no_grad()
 def query_time_ms(model, device, batch_size=8192, repeats=20):
     """Median wall time (ms) for one forward pass on a batch of uniform random queries."""
@@ -199,12 +211,10 @@ def query_time_ms(model, device, batch_size=8192, repeats=20):
         model(x)
     times = []
     for _ in range(repeats):
-        if device == 'cuda':
-            torch.cuda.synchronize()
+        synchronize(device)
         t0 = time.perf_counter()
         model(x)
-        if device == 'cuda':
-            torch.cuda.synchronize()
+        synchronize(device)
         times.append((time.perf_counter() - t0) * 1e3)
     return float(np.median(times))
 

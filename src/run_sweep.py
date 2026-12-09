@@ -147,7 +147,7 @@ def run_one(root, shape_id, version, data, metadata, variant, label, config, see
         check = u_region_for_run(root, run_id, truth_cache=u_cache)
         out.update({'u_sign_error': check['sign_error'], 'u_components': check['pred_components'],
                     'u_fill_error': check['fill_error'], 'u_iou': check['iou']})
-    if config['model'] == 'moe':
+    if config['model'].startswith('moe'):
         out.update(attention_statistics(result['model'], data['x_test'], result['device']))
     out['eval_seconds'] = round(time.perf_counter() - start, 1)
     del result
@@ -174,7 +174,9 @@ def append_row(path, row, fields):
 
 
 # ---------------------------------------------------------------- sweep
-def run_sweep(root, shapes, seeds=SEEDS, variants=None, out_dir=OUT_DIR, epochs=None, eikonal_weight=None):
+def run_sweep(root, shapes, seeds=SEEDS, variants=None, out_dir=OUT_DIR, epochs=None, eikonal_weight=None,
+              configs_fn=None):
+    """configs_fn(data, epochs, eikonal_weight) replaces model_configs (e.g. src/efficient_sweep.py)."""
     root = Path(root)
     out = root / out_dir
     out.mkdir(parents=True, exist_ok=True)
@@ -190,7 +192,7 @@ def run_sweep(root, shapes, seeds=SEEDS, variants=None, out_dir=OUT_DIR, epochs=
     for shape_id in shapes:
         samples_path = dataset_path_for_shape(root, shape_id)
         data, metadata, version = load_dataset(root, samples_path)
-        configs = model_configs(data, epochs, eikonal_weight)
+        configs = (configs_fn or model_configs)(data, epochs, eikonal_weight)
         unknown = set(variants or ()) - set(configs)
         if unknown:
             raise ValueError(f'Unknown model variants {sorted(unknown)}; choose from {list(configs)}.')
