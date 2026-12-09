@@ -2,6 +2,7 @@
 
 MLPSDF          per-shape coordinate MLP baseline (notebook 02)
 MoESDF          attention-weighted mixture of local planar experts with a shared residual MLP (notebook 03)
+moe_sep / moe_favor  separable-residual MoE with softmax / FAVOR+ linear attention (src/efficient.py, notebook 05)
 build_model     config-driven constructor shared by notebooks and src/train.py
 count_parameters / mlp_parameter_count / matched_mlp_config
                 parameter accounting for fair, budget-matched comparisons
@@ -244,4 +245,10 @@ def build_model(config, data=None):
         anchors, normals = select_anchors(data, int(config.get('experts', 64)),
                                           config.get('anchor_sampling', 'fps'), int(config.get('seed', 42)))
         return MoESDF(config, anchors, normals)
+    if name in ('moe_sep', 'moe_favor'):          # src/efficient.py: separable residual, softmax / FAVOR+
+        from src.efficient import SeparableMoESDF
+        anchors, normals = select_anchors(data, int(config.get('experts', 64)),
+                                          config.get('anchor_sampling', 'fps'), int(config.get('seed', 42)))
+        attention = 'favor' if name == 'moe_favor' else 'softmax'
+        return SeparableMoESDF(dict(config, attention=attention), anchors, normals)
     raise ValueError(f'Unknown model {name!r}.')

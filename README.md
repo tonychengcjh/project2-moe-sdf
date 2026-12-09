@@ -6,7 +6,7 @@ This project compares an attention-based mixture of local geometry experts with 
 
 ## Current status
 
-The preprocessing pipeline, ShapeNet ZIP adapter, MLP baseline, shared trainer, and core MoE model are implemented. The local handoff bundle contains processed Thingi10K data for 11 shapes. A fresh 100-epoch baseline verification on shape `100028` completed on 2026-11-30 with 8,641 parameters, validation MAE `0.00330753`, test MAE `0.00326154`, and test MSE `3.31897e-05`. A full-size complex-airplane ShapeNet experiment was added on 2026-12-04; its three-seed, parameter-matched MoE/MLP comparison is under `results/shapenet_airplane/`.
+The preprocessing pipeline, ShapeNet ZIP adapter, MLP baseline, shared trainer, and core MoE model are implemented. The local handoff bundle contains processed Thingi10K data for 11 shapes. A fresh 100-epoch baseline verification on shape `100028` completed on 2026-11-30 with 8,641 parameters, validation MAE `0.00330753`, test MAE `0.00326154`, and test MSE `3.31897e-05`. A full-size complex-airplane ShapeNet experiment was added on 2026-12-04; its three-seed, parameter-matched MoE/MLP comparison is under `results/shapenet_airplane/`. The efficient-query study (role 4) was added on 2026-12-09 under `results/efficient_attention/`.
 
 The repository also contains the team's larger 300-epoch, three-seed experiment tables under `results/epochs300/`. Those results use a different, larger MLP configuration and should not be mixed with the small reproducibility run above.
 
@@ -105,6 +105,20 @@ The ShapeNet archives, extracted meshes, and generated arrays remain ignored by 
 
 The MoE is better in all three metrics for every seed. The seed-42 Eikonal ablation in `results/shapenet_airplane_eikonal/` uses weight `0.1`; it does not improve this model and increases the MoE test MAE from `0.004511` to `0.006416`. The standard reported configuration therefore keeps `eikonal_weight=0.0`. Training and reconstruction timing was measured on a CPU-only Apple Silicon machine and is not comparable with the earlier RTX 4060 timing.
 
+## Efficient queries (role 4)
+
+`results/efficient_attention/` and notebook 05 answer where the MoE query time goes and what each speed-up costs. Apple M2, batch 8,192, K=256, accuracy as the mean over the 12 shapes (top-k rows: 11 shapes, whose brute-force mean is 0.00263).
+
+| Model | Test MAE | Query ms CPU / MPS |
+|---|---:|---:|
+| Parameter-matched MLP | 0.00412 | 4.5 / 2.0 |
+| Modulated MoE, brute force | 0.00278 | 666 / 105 |
+| Same checkpoints, top-32 experts per query (no retraining) | 0.00266 | 101 / 30 |
+| Separable-residual MoE `moe_sep`, softmax | 0.00342 | 20 / 8.7 |
+| Separable-residual MoE `moe_favor`, FAVOR+ r=128 | 0.00497 | 8.0 / 4.0 (flat in K) |
+
+The attention itself is only 2-8% of the brute-force query time. The cost is the residual MLP evaluated for all K experts. Top-32 routing keeps the full accuracy. A separable residual `r_j(x) = c_j^T h(x)` removes the `[B, K, H]` tensor and still beats the matched MLP on 10/12 shapes. FAVOR+ makes the query cost independent of K, but its random-feature estimate cannot reproduce the sharp, distance-modulated attention: on trained models the total variation to the softmax is about 0.9 even with r=4,096. Reproduce with `python -m src.efficient_sweep` and `python -m src.efficient_benchmark breakdown scaling topk favor_moe favor_sep tables`.
+
 ## Data protocol
 
 Each shape has independent training, validation, and test query splits plus surface points and outward normals. The default preprocessing export contains:
@@ -124,7 +138,7 @@ See `data/README.md` and notebook 01 for mesh checks, normalization, sign valida
 | [02 Baseline](notebooks/02_baseline.ipynb) | Dataset discovery, MLP training, metrics, curves, slices | Implemented |
 | [03 Core MoE](notebooks/03_moe_sdf.ipynb) | Core MoE and matched-MLP comparison | Implemented |
 | [04 Attention ablations](notebooks/04_attention_ablation.ipynb) | Kernel configurations and weight checks | Configuration scaffold |
-| [05 Efficient queries](notebooks/05_efficient_attention.ipynb) | Geometry-only cached aggregation check | Partial |
+| [05 Efficient queries](notebooks/05_efficient_attention.ipynb) | Query-time breakdown, top-k routing, separable residual, FAVOR+ linear attention | Implemented |
 | [06 Expert sampling](notebooks/06_expert_sampling.ipynb) | Random/FPS sampling and coverage | Partial |
 | [07 Results](notebooks/07_results_and_visualization.ipynb) | Results schema and reporting | Reporting scaffold |
 
@@ -137,6 +151,9 @@ src/data_utils.py        STL, OBJ and BINVOX parsing plus sampling helpers
 src/preprocessing.py     geometry validation, SDF labeling, and export
 src/shapenet_preprocess.py selective ShapeNet ZIP extraction and pipeline adapter
 src/models.py            MLPSDF, MoESDF, model registry, parameter matching
+src/efficient.py         top-k routing, separable-residual MoE, FAVOR+ linear attention with cached queries
+src/efficient_sweep.py   multi-shape training sweep of the efficient variants
+src/efficient_benchmark.py  timing breakdown, scaling in K, post hoc top-k / FAVOR+ analyses, merged tables
 src/train.py             dataset discovery, shared training/evaluation, CLI
 configs/                 canonical experiment configurations
 notebooks/               experiment notebooks
@@ -152,11 +169,11 @@ data/                    local raw and processed data, ignored by Git
 python -m unittest discover -s tests -v
 ```
 
-The current suite contains 46 tests covering preprocessing, ShapeNet extraction and fallback, deterministic sampling, dataset discovery across both processed roots, MLP/MoE construction and gradients, checkpoint round-trips, training improvement, metrics, reconstruction, and sweep summaries.
+The current suite contains 58 tests covering preprocessing, ShapeNet extraction and fallback, deterministic sampling, dataset discovery across both processed roots, MLP/MoE construction and gradients, checkpoint round-trips, training improvement, metrics, reconstruction, sweep summaries, and the efficient variants (exact top-k at k=K, cached FAVOR+ equal to its explicit weights, convergence for wide kernels, K-independent cache, numerical stability).
 
 ## Remaining project work
 
-The role-1 data/baseline pipeline and role-2 core MoE comparison are now exercised on both the 11-shape Thingi10K suite and a formally processed complex ShapeNet airplane. Remaining team work is concentrated in the broader attention-kernel, sampling and efficient-query ablations and the final report integration. Source-data licenses still apply; do not commit raw or processed datasets directly to ordinary Git history.
+The role-1 data/baseline pipeline and role-2 core MoE comparison are now exercised on both the 11-shape Thingi10K suite and a formally processed complex ShapeNet airplane. Remaining team work is concentrated in the broader attention-kernel and sampling ablations and the final report integration; the efficient-query study (role 4) is in notebook 05. Source-data licenses still apply; do not commit raw or processed datasets directly to ordinary Git history.
 
 ## Collaboration
 
