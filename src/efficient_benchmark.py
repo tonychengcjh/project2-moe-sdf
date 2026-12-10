@@ -5,6 +5,7 @@ Subcommands (outputs in results/efficient_attention/)
               (K = 64, 256; CPU and MPS)                                           -> breakdown.csv
   scaling     query time and cache cost against K for the brute-force MoE, top-k, the separable MoE
               (softmax) and FAVOR+ (r = 128, 512), with the matched MLP as reference -> scaling.csv
+  topk_recon  reconstruction metrics for further k (default 32) on the GPU    -> topk_reconstruction.csv
   topk        post hoc top-k on the trained moe_mod_k256 checkpoints (all shapes and seeds):
               test MAE and kept attention mass against k; reconstruction for seed 42 -> topk.csv,
               topk_reconstruction.csv
@@ -273,7 +274,30 @@ def tables():
     return write(overall, 'comparison.csv')
 
 
-COMMANDS = {'breakdown': breakdown, 'scaling': scaling, 'topk': topk, 'favor_moe': favor_moe,
+def topk_recon(ks=(32,), device=None):
+    """Add reconstruction rows for more k (seed 42 per shape) to topk_reconstruction.csv; GPU if available."""
+    device = device or ('mps' if torch.backends.mps.is_available() else 'cpu')
+    path = OUT / 'topk_reconstruction.csv'
+    old = pd.read_csv(path, dtype={'shape_id': str}) if path.exists() else pd.DataFrame()
+    rows = [] if old.empty else old[~old['k'].isin(ks)].to_dict('records')
+    runs = team_runs()
+    for run in runs[runs['seed'] == 42].itertuples():
+        model, ckpt, _, _ = load_run(Path('.'), run.run_id, device)
+        reference = reconstruction_reference(load_triangles(Path('.'), ckpt['data_version']))
+        for k in ks:
+            metrics = reference.evaluate(predict(TopKMoE(model, k), reference.points, device, batch_size=4096))
+            rows.append({'shape_id': run.shape_id, 'run_id': run.run_id, 'k': k,
+                         'chamfer_ratio': metrics['chamfer'] / metrics['chamfer_floor'],
+                         'volume_iou': metrics['volume_iou'], 'components': metrics['components'],
+                         'team_chamfer_ratio': run.chamfer_ratio, 'team_volume_iou': run.volume_iou})
+            print(run.shape_id, k, f"chamfer/floor {rows[-1]['chamfer_ratio']:.4f} (full {run.chamfer_ratio:.4f})",
+                  f"IoU {metrics['volume_iou']:.4f} (full {run.volume_iou:.4f})", flush=True)
+        del reference
+        write(pd.DataFrame(rows).sort_values(['shape_id', 'k']), 'topk_reconstruction.csv')
+    return pd.DataFrame(rows)
+
+
+COMMANDS = {'breakdown': breakdown, 'topk_recon': topk_recon, 'scaling': scaling, 'topk': topk, 'favor_moe': favor_moe,
             'favor_sep': favor_sep, 'tables': tables}
 
 
