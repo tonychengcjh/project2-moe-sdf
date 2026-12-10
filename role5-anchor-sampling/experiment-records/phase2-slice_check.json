@@ -1,0 +1,62 @@
+[
+  {
+    "shape": "101636",
+    "method": "random",
+    "seed": 42,
+    "mode": "auto",
+    "z": 6.661338147750939e-16,
+    "true_hole_pixels": 0,
+    "predicted_inside_hole_pixels": 0,
+    "fraction_filled": null
+  },
+  {
+    "shape": "101636",
+    "method": "fps",
+    "seed": 42,
+    "mode": "auto",
+    "z": 6.661338147750939e-16,
+    "true_hole_pixels": 0,
+    "predicted_inside_hole_pixels": 0,
+    "fraction_filled": null
+  },
+  {
+    "shape": "509312",
+    "method": "random",
+    "seed": 42,
+    "mode": "auto",
+    "z": 6.661338147750939e-16,
+    "true_hole_pixels": 0,
+    "predicted_inside_hole_pixels": 0,
+    "fraction_filled": null
+  },
+  {
+    "shape": "509312",
+    "method": "fps",
+    "seed": 42,
+    "mode": "auto",
+    "z": 6.661338147750939e-16,
+    "true_hole_pixels": 0,
+    "predicted_inside_hole_pixels": 0,
+    "fraction_filled": null
+  },
+  {
+    "shape": "48495",
+    "method": "random",
+    "seed": 42,
+    "mode": "auto",
+    "z": 0.0023746673874350463,
+    "true_hole_pixels": 11862,
+    "predicted_inside_hole_pixels": 11189,
+    "fraction_filled": 0.9432642050244479
+  },
+  {
+    "shape": "48495",
+    "method": "fps",
+    "seed": 42,
+    "mode": "auto",
+    "z": 0.0023746673874350463,
+    "true_hole_pixels": 11862,
+    "predicted_inside_hole_pixels": 11862,
+    "fraction_filled": 1.0
+  }
+]
