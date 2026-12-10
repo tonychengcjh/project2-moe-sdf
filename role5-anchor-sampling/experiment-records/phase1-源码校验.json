@@ -1,0 +1,20 @@
+{
+  "source_commit": "c8d6e9ed0253ce537087714d6c7163b1978822dc",
+  "source_sha256": {
+    "src/__init__.py": "0f427f5c1a9e81aa8f1ba9450bd7ddb0f16dece7658eb35f78bfdbd08ac2e7cf",
+    "src/attention_diagnostics.py": "b2e7a4ab9dc433b892cb54476da8c49ffda9e1c39c253cd67220395478ccb904",
+    "src/batch_preprocess.py": "a7b8ca3674499b1996996959bc4a57024635edf29986c3f1e6af4a1e5553d738",
+    "src/data_utils.py": "074147979890da7d3ce4da237ccab2590e6326654fe8102b92ac7de13bae50e2",
+    "src/evaluation.py": "914784e2a56ca8f32489b60df0931270a07f2c4f06ca5a88c87a3abd8c4cff9f",
+    "src/models.py": "fcd63e8ed687409c60b965d0c61fdaa701e28601b17c8d60c4645d4da31ac838",
+    "src/preprocessing.py": "cf69f9d64635ccf2ab58f647815e39f8afd415cada9077299cd0f2f52dc16a27",
+    "src/run_sweep.py": "29809233a1bc7c6de652b4ec8a843561be2f05d7b82bbcb4f9a5ae363a5ff82b",
+    "src/train.py": "579b49268592cd7d999a04e65f6b0b277c89543f157fb8aed62a1e9481c59765"
+  },
+  "experiment_code_sha256": {
+    "analyze.py": "7e7814805ae678b344f4881007102639b1f4b6316e4406fc2f8473a9f310126d",
+    "geometry.py": "3d4864bd49ce033600895e74f0e4e62c9cc5b760fb140d526c315c82d5824e49",
+    "train_pairs.py": "a243c411852a91631fc07ef43cb2a94d01eb3b39f9df8c70b6b768b9a53d0ebf",
+    "check_mlp_reference.py": "9e461c4c5e92ff952bb7d30431c6c45d5ac3d97526ba673b5c81dc4f287705a5"
+  }
+}
