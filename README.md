@@ -117,7 +117,7 @@ The MoE is better in all three metrics for every seed. The seed-42 Eikonal ablat
 | Separable-residual MoE `moe_sep`, softmax | 0.00342 | 20 / 8.7 |
 | Separable-residual MoE `moe_favor`, FAVOR+ r=128 | 0.00497 | 8.0 / 4.0 (flat in K) |
 
-The attention itself is only 2-8% of the brute-force query time. The cost is the residual MLP evaluated for all K experts. Top-32 routing keeps the full accuracy. A separable residual `r_j(x) = c_j^T h(x)` removes the `[B, K, H]` tensor and still beats the matched MLP on 10/12 shapes. FAVOR+ makes the query cost independent of K, but its random-feature estimate cannot reproduce the sharp, distance-modulated attention: on trained models the total variation to the softmax is about 0.9 even with r=4,096. Reproduce with `python -m src.efficient_sweep` and `python -m src.efficient_benchmark breakdown scaling topk favor_moe favor_sep tables`.
+The attention itself is only 2-8% of the brute-force query time. The cost is the residual MLP evaluated for all K experts. Top-32 routing keeps the full accuracy, including the reconstruction (Chamfer/floor 1.324 vs 1.323, IoU 0.826 vs 0.826). A separable residual `r_j(x) = c_j^T h(x)` removes the `[B, K, H]` tensor and still beats the matched MLP on 10/12 shapes. FAVOR+ makes the query cost independent of K, but its random-feature estimate cannot reproduce the sharp, distance-modulated attention: on trained models the total variation to the softmax is about 0.9 even with r=4,096. Reproduce with `python -m src.efficient_sweep` and `python -m src.efficient_benchmark breakdown scaling topk favor_moe favor_sep tables`.
 
 ## Data protocol
 
