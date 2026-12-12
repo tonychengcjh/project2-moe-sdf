@@ -1,0 +1,78 @@
+Reference 101636 (170, 170, 171) 1940647
+auto 101636_K128_s42_random IoU 0.99799 43.4s
+auto 101636_K128_s42_fps IoU 0.99875 43.8s
+auto 101636_K128_s43_fps IoU 0.99884 43.8s
+Reference 101636 (170, 170, 171) 1940647
+auto 101636_K128_s43_random IoU 0.99847 43.0s
+Reference 101636 (170, 170, 171) 1940647
+auto 101636_K128_s44_random IoU 0.99830 44.6s
+Reference 101636 (170, 170, 171) 1940647
+auto 101636_K128_s44_fps IoU 0.99901 45.3s
+Reference 509312 (171, 171, 171) 255194
+auto 509312_K128_s42_random IoU 0.80147 46.8s
+Reference 509312 (171, 171, 171) 255194
+auto 509312_K128_s42_fps IoU 0.82042 44.2s
+Reference 509312 (171, 171, 171) 255194
+auto 509312_K128_s43_fps IoU 0.81140 44.6s
+Reference 509312 (171, 171, 171) 255194
+auto 509312_K128_s43_random IoU 0.80104 43.1s
+Reference 509312 (171, 171, 171) 255194
+auto 509312_K128_s44_random IoU 0.78256 43.5s
+Reference 509312 (171, 171, 171) 255194
+auto 509312_K128_s44_fps IoU 0.80649 44.9s
+Reference 48495 (341, 314, 26) 198760
+auto 48495_K128_s42_random IoU 0.58958 28.3s
+Reference 48495 (341, 314, 26) 198760
+auto 48495_K128_s42_fps IoU 0.58884 27.6s
+Reference 48495 (341, 314, 26) 198760
+auto 48495_K128_s43_fps IoU 0.56677 27.6s
+Reference 48495 (341, 314, 26) 198760
+auto 48495_K128_s43_random IoU 0.57947 27.9s
+Reference 48495 (341, 314, 26) 198760
+auto 48495_K128_s44_random IoU 0.59028 27.5s
+Reference 48495 (341, 314, 26) 198760
+auto 48495_K128_s44_fps IoU 0.56644 28.2s
+Reference 101636 (170, 170, 171) 1940647
+shared 101636_K128_s42_random IoU 0.99807 43.1s
+Reference 101636 (170, 170, 171) 1940647
+shared 101636_K128_s42_fps IoU 0.99882 45.6s
+Reference 101636 (170, 170, 171) 1940647
+shared 101636_K128_s43_fps IoU 0.99898 46.7s
+Reference 101636 (170, 170, 171) 1940647
+shared 101636_K128_s43_random IoU 0.99819 46.1s
+Reference 101636 (170, 170, 171) 1940647
+shared 101636_K128_s44_random IoU 0.99842 43.4s
+Reference 101636 (170, 170, 171) 1940647
+shared 101636_K128_s44_fps IoU 0.99893 46.0s
+Reference 509312 (171, 171, 171) 255194
+shared 509312_K128_s42_random IoU 0.80717 47.3s
+Reference 509312 (171, 171, 171) 255194
+shared 509312_K128_s42_fps IoU 0.83047 44.3s
+Reference 509312 (171, 171, 171) 255194
+shared 509312_K128_s43_fps IoU 0.81974 44.4s
+Reference 509312 (171, 171, 171) 255194
+shared 509312_K128_s43_random IoU 0.79660 43.8s
+Reference 509312 (171, 171, 171) 255194
+shared 509312_K128_s44_random IoU 0.76174 44.5s
+Reference 509312 (171, 171, 171) 255194
+shared 509312_K128_s44_fps IoU 0.81006 46.9s
+Reference 48495 (341, 314, 26) 198760
+shared 48495_K128_s42_random IoU 0.59055 28.4s
+Reference 48495 (341, 314, 26) 198760
+shared 48495_K128_s42_fps IoU 0.58513 28.3s
+Reference 48495 (341, 314, 26) 198760
+shared 48495_K128_s43_fps IoU 0.60381 28.1s
+Reference 48495 (341, 314, 26) 198760
+shared 48495_K128_s43_random IoU 0.59051 27.8s
+Reference 48495 (341, 314, 26) 198760
+shared 48495_K128_s44_random IoU 0.56160 28.3s
+Traceback (most recent call last):
+  File "role5-anchor-sampling/第二阶段/代码/reconstruction.py", line 205, in <module>
+    run(args.reference_only, args.mode, args.shape)
+    ^^^^^^^^^^^^^^^^^
+  File "role5-anchor-sampling/第二阶段/代码/reconstruction.py", line 192, in follow_training
+    time.sleep(15)
+                   
+RuntimeError: Missing result after training stopped: shared 48495 44 fps
+Reference 48495 (341, 314, 26) 198760
+shared 48495_K128_s44_fps IoU 0.62941 15.4s

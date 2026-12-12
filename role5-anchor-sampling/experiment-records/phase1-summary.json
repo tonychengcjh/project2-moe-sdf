@@ -1,0 +1,128 @@
+{
+  "64": {
+    "random": {
+      "test_mae": 0.0026673185639083385,
+      "test_mse": 1.8093345109567355e-05,
+      "test_mae_near": 0.003020145076637467,
+      "test_mae_uniform": 0.002314491973568996,
+      "chamfer": 0.010406535019818284,
+      "volume_iou": 0.8789426478089423,
+      "u_iou": 0.701770893711741,
+      "best_epoch": 96.33333333333333
+    },
+    "fps": {
+      "test_mae": 0.003721545683220029,
+      "test_mse": 3.351201303303242e-05,
+      "test_mae_near": 0.00520164892077446,
+      "test_mae_uniform": 0.0022414423680553832,
+      "chamfer": 0.016235595394691042,
+      "volume_iou": 0.7948205922755102,
+      "u_iou": 0.5614868364141958,
+      "best_epoch": 95.66666666666667
+    },
+    "fps_mae_wins": 0,
+    "fps_mae_change_pct": 39.523854914688705,
+    "max_probe_reduction_pct": 41.87787040597022,
+    "max_probe_shape_wins": 11,
+    "geometry": {
+      "random": {
+        "mean_distance": 0.10865332175975687,
+        "p95_distance": 0.2110410599661189,
+        "max_probe_distance": 0.3098867022651848,
+        "plane_mae": 0.030323786636363637,
+        "sampling_ms": 0.012717242424242424
+      },
+      "fps": {
+        "mean_distance": 0.08825778961454141,
+        "p95_distance": 0.141732093736923,
+        "max_probe_distance": 0.1801127506852359,
+        "plane_mae": 0.02536458815151515,
+        "sampling_ms": 2.72205303030303
+      }
+    }
+  },
+  "128": {
+    "random": {
+      "test_mae": 0.0022767717794825635,
+      "test_mse": 1.1635567716439255e-05,
+      "test_mae_near": 0.002258866714934508,
+      "test_mae_uniform": 0.0022946768440306187,
+      "chamfer": 0.008691729672841054,
+      "volume_iou": 0.9156981244629162,
+      "u_iou": 0.864745358718194,
+      "best_epoch": 99.66666666666667
+    },
+    "fps": {
+      "test_mae": 0.003314168114836017,
+      "test_mse": 2.620845710528859e-05,
+      "test_mae_near": 0.004521226588015755,
+      "test_mae_uniform": 0.0021071095252409577,
+      "chamfer": 0.014947353550547828,
+      "volume_iou": 0.812545036502832,
+      "u_iou": 0.5765679568623918,
+      "best_epoch": 98.0
+    },
+    "fps_mae_wins": 0,
+    "fps_mae_change_pct": 45.56435320843708,
+    "max_probe_reduction_pct": 45.6555052253824,
+    "max_probe_shape_wins": 11,
+    "geometry": {
+      "random": {
+        "mean_distance": 0.07856280234998579,
+        "p95_distance": 0.1524652443730395,
+        "max_probe_distance": 0.23660619533061614,
+        "plane_mae": 0.020746512803030304,
+        "sampling_ms": 0.013804333333333333
+      },
+      "fps": {
+        "mean_distance": 0.06282543003050055,
+        "p95_distance": 0.09971304270736202,
+        "max_probe_distance": 0.1285824414578682,
+        "plane_mae": 0.01671769236060606,
+        "sampling_ms": 5.442376212121212
+      }
+    }
+  },
+  "256": {
+    "random": {
+      "test_mae": 0.0018035826506093144,
+      "test_mse": 7.229112270579208e-06,
+      "test_mae_near": 0.001710865763016045,
+      "test_mae_uniform": 0.0018962995382025838,
+      "chamfer": 0.007569742876315036,
+      "volume_iou": 0.9365914729943841,
+      "u_iou": 0.9137117513825238,
+      "best_epoch": 98.33333333333333
+    },
+    "fps": {
+      "test_mae": 0.001955349463969469,
+      "test_mse": 7.6034884841647e-06,
+      "test_mae_near": 0.001855435548350215,
+      "test_mae_uniform": 0.0020552634183938303,
+      "chamfer": 0.007819680652576733,
+      "volume_iou": 0.9311800932773876,
+      "u_iou": 0.9045910518565434,
+      "best_epoch": 93.66666666666667
+    },
+    "fps_mae_wins": 0,
+    "fps_mae_change_pct": 8.414741254518198,
+    "max_probe_reduction_pct": 44.42410169568678,
+    "max_probe_shape_wins": 11,
+    "geometry": {
+      "random": {
+        "mean_distance": 0.05636359703589545,
+        "p95_distance": 0.10687019201518339,
+        "max_probe_distance": 0.17228074278697386,
+        "plane_mae": 0.013670348251515151,
+        "sampling_ms": 0.016596
+      },
+      "fps": {
+        "mean_distance": 0.04563600759937992,
+        "p95_distance": 0.07208722340444938,
+        "max_probe_distance": 0.09574657040920403,
+        "plane_mae": 0.01125539169090909,
+        "sampling_ms": 10.886982272727273
+      }
+    }
+  }
+}

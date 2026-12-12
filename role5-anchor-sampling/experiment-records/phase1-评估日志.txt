@@ -1,0 +1,19 @@
+Matplotlib is building the font cache; this may take a moment.
+Verified 100028_K64_s42_random
+Verified 100028_K64_s42_fps
+Verified 100028_K64_s43_random
+Verified 100028_K64_s43_fps
+Verified 100028_K64_s44_random
+Verified 100028_K64_s44_fps
+Verified 100028_K128_s42_random
+Verified 100028_K128_s42_fps
+Verified 100028_K128_s43_random
+Verified 100028_K128_s43_fps
+Verified 100028_K128_s44_random
+Verified 100028_K128_s44_fps
+Verified 100028_K256_s42_random
+Verified 100028_K256_s42_fps
+Verified 100028_K256_s43_random
+Verified 100028_K256_s43_fps
+Verified 100028_K256_s44_random
+Verified 100028_K256_s44_fps
