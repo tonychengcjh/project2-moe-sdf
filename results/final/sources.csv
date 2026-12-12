@@ -4,6 +4,7 @@ main_100ep,multi_shape,e7cea39,1
 main_100ep,multi_shape,fe86bbc,80
 main_100ep,shapenet_airplane,c8d6e9e-dirty,6
 main_100ep,shapenet_airplane_mlp256,1134ecc,3
+main_100ep,shapenet_lamp,ecb5edc-dirty,9
 main_300ep,epochs300,2b9fddb,99
 expert_count,multi_shape,38e1d33,71
 expert_count,multi_shape,dcfabf3,1

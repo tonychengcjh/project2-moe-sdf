@@ -1,0 +1,11 @@
+model,reference,metric,shapes,shapes_moe_better,shapes_moe_better_2se,shapes_moe_worse_2se,mean_relative_difference,moe_mean,reference_mean
+moe_mod_k256,mlp_matched_k256,test_mae,1,1,1,0,-0.325997,0.00481652,0.00714614
+moe_mod_k256,mlp_matched_k256,test_mse,1,1,1,0,-0.614796,4.49716e-05,0.000116748
+moe_mod_k256,mlp_matched_k256,test_mae_near,1,1,1,0,-0.25717,0.00545936,0.0073494
+moe_mod_k256,mlp_matched_k256,chamfer_ratio,1,1,1,0,-0.280866,2.68755,3.7372
+moe_mod_k256,mlp_matched_k256,volume_iou,1,1,1,0,0.235561,0.654898,0.530041
+moe_mod_k256,mlp_256,test_mae,1,0,0,0,0.0439324,0.00481652,0.00461383
+moe_mod_k256,mlp_256,test_mse,1,0,0,0,0.178204,4.49716e-05,3.81696e-05
+moe_mod_k256,mlp_256,test_mae_near,1,0,0,1,0.221461,0.00545936,0.00446953
+moe_mod_k256,mlp_256,chamfer_ratio,1,0,0,1,0.451109,2.68755,1.85206
+moe_mod_k256,mlp_256,volume_iou,1,0,0,1,-0.112866,0.654898,0.738217

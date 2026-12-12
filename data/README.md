@@ -4,6 +4,17 @@ This folder contains raw meshes and processed SDF samples. Data files are
 ignored by Git; this README is tracked. Cloning the repository does not download
 the meshes, ShapeNet archives, extracted models, or generated datasets.
 
+## Final experiment data
+
+The local `data/manifest.json` lists the 13 full-size shapes used for the final comparison.
+Each entry identifies the raw source, versioned samples and normalized reconstruction mesh
+under `data/`. The 11 Thingi10K meshes are stored as STL files here. The two ShapeNet
+instances are the airplane `a1017765200c668c6ecd5ddc73f570a8` and the lamp
+`f672eccfe1739e962dcf15e1dea29cf0`. Their selected OBJ and solid BINVOX files are under
+`shapenet_raw/`. The small ZIPs under `Shapenet/` contain just the selected members for
+these instances and can be used with `--archive_dir data/Shapenet --representation solid-binvox`.
+The earlier 64-point lamp smoke test is archived under `data/smoke/`.
+
 The original development inputs are Thingi10K STL files 100026 through 100030, obtained
 from the [official raw mesh directory](https://huggingface.co/datasets/Thingi10K/Thingi10K/tree/main/raw_meshes).
 Notebook 01 audits all five and prepares **100028**; the other four fail the
@@ -41,6 +52,14 @@ processed datasets for 11 Thingi10K shapes: `48495`, `49208`, `66479`, `100028`,
 `101341`, `101636`, `255522`, `278455`, `509312`, `789077`, and `1336194`.
 `python -m src.train --list_datasets` discovers these folders together with
 `data/processed/` and de-duplicates shape 100028's identical data version.
+
+For ordinary handoff, use the much smaller `../moe-sdf-lite/` bundle instead. It contains
+five full-split processed datasets: ShapeNet airplane
+`a1017765200c668c6ecd5ddc73f570a8` and Thingi10K shapes `100028`, `101636`, `509312`,
+and `66479`. These cover complex, multipart, smooth, high-genus, and thin/sharp geometry.
+The trainer and sweep runner discover `moe-sdf-lite/data/processed/` automatically. The
+bundle contains no raw meshes, category archives, or checkpoints and remains excluded from
+Git because the source-dataset terms still apply.
 
 Run `notebooks/01_data_preparation.ipynb` from the project environment to generate:
 

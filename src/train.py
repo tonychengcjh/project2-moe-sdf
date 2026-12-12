@@ -102,15 +102,16 @@ def load_dataset(project_root, samples_path=None):
 def discover_datasets(project_root, processed_roots=None):
     """Return available processed datasets, including the transferred local-data bundle.
 
-    By default this scans ``data/processed`` and, when present, the handoff bundle at
-    ``moe-sdf-local/data/processed``. Set ``MOE_SDF_PROCESSED_ROOT`` or pass one or more
-    ``processed_roots`` to add another location. Duplicate data versions are reported once,
-    preferring the first root.
+    By default this scans ``data/processed`` and, when present, the full and lite handoff
+    bundles at ``moe-sdf-local/data/processed`` and ``moe-sdf-lite/data/processed``. Set
+    ``MOE_SDF_PROCESSED_ROOT`` or pass one or more ``processed_roots`` to add another
+    location. Duplicate data versions are reported once, preferring the first root.
     """
     project_root = Path(project_root).resolve()
     if processed_roots is None:
         processed_roots = [project_root / 'data' / 'processed',
-                           project_root / 'moe-sdf-local' / 'data' / 'processed']
+                           project_root / 'moe-sdf-local' / 'data' / 'processed',
+                           project_root / 'moe-sdf-lite' / 'data' / 'processed']
         configured = os.environ.get('MOE_SDF_PROCESSED_ROOT')
         if configured:
             processed_roots.insert(0, Path(configured).expanduser())

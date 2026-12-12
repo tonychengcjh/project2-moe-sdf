@@ -30,6 +30,7 @@ env/
 /data/*
 !/data/README.md
 /moe-sdf-local/
+/moe-sdf-lite/
 
 # Checkpoints and experiment logs
 /checkpoints/

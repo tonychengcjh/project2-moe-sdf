@@ -22,11 +22,19 @@ python -m pip install -r requirements.txt
 
 `requirements.txt` contains the direct dependencies, including PyTorch. `requirements-lock.txt` records the full tested macOS arm64 environment. CUDA users may need the platform-specific PyTorch installation command from pytorch.org.
 
-Raw meshes, processed arrays, checkpoints, and the transferred `moe-sdf-local/` bundle are intentionally excluded from Git.
+Raw meshes, processed arrays, checkpoints, and the transferred `moe-sdf-local/` and
+`moe-sdf-lite/` bundles are intentionally excluded from Git.
 
 ## Baseline quick start
 
-Place the transferred bundle at `moe-sdf-local/` in the repository root. The trainer scans both `data/processed/` and `moe-sdf-local/data/processed/` and removes duplicate data versions.
+Place either transferred bundle at `moe-sdf-local/` or `moe-sdf-lite/` in the repository
+root. The trainer scans `data/processed/` and both bundle locations and removes duplicate
+data versions. The lite bundle is the recommended handoff: it contains five representative,
+full-split processed datasets in about 5 MB instead of the 24 GB source collection.
+
+The lite selection covers a complex ShapeNet airplane, a disconnected fine-feature shape,
+a smooth genus-0 surface, a genus-29 structure, and a thin/sharp genus-17 CAD part. See
+`moe-sdf-lite/README.md` and `moe-sdf-lite/manifest.json` inside the transferred bundle.
 
 List the available datasets:
 
@@ -104,6 +112,41 @@ The ShapeNet archives, extracted meshes, and generated arrays remain ignored by 
 | Parameter-matched MLP | 0.005577 ± 0.000393 | 2.480 ± 0.186 | 0.758 ± 0.015 |
 
 The MoE is better in all three metrics for every seed. The seed-42 Eikonal ablation in `results/shapenet_airplane_eikonal/` uses weight `0.1`; it does not improve this model and increases the MoE test MAE from `0.004511` to `0.006416`. The standard reported configuration therefore keeps `eikonal_weight=0.0`. Training and reconstruction timing was measured on a CPU-only Apple Silicon machine and is not comparable with the earlier RTX 4060 timing.
+
+## Final three-model comparison
+
+The full comparison uses 11 Thingi10K shapes and two ShapeNet instances (airplane and lamp).
+Each shape has three training seeds for the modulated MoE (256 experts), its parameter-matched
+MLP and a wider MLP with 256 hidden units. The wider MLP has 132,865 parameters, compared
+with 15,602 for the MoE. On the airplane it achieves a three-seed mean test MAE of 0.00394,
+Chamfer/floor of 1.833, and volume IoU of 0.820. The corresponding MoE values are 0.00442,
+2.187, and 0.788.
+
+On the lamp, the three-seed means are:
+
+| Model | Test MAE | Chamfer / floor | Volume IoU |
+|---|---:|---:|---:|
+| Modulated MoE, K=256 | 0.004817 | 2.688 | 0.655 |
+| Parameter-matched MLP | 0.007146 | 3.737 | 0.530 |
+| MLP, 256 hidden units | 0.004614 | 1.852 | 0.738 |
+
+Across all 13 shapes, the MoE has lower three-seed mean test MAE on 12 shapes against
+the matched MLP and on 8 shapes against the wider MLP.
+
+Lamp runs use the same settings as the airplane:
+
+```bash
+python -m src.run_sweep --shapes f672eccfe1739e962dcf15e1dea29cf0 \
+  --models moe_mod_k256 mlp_matched_k256 mlp_256 --seeds 42 43 44 \
+  --out_dir results/shapenet_lamp
+python -m src.efficient_benchmark tables
+```
+
+The report’s 100-epoch comparison is in `results/final/main_100ep.md` (regenerate with
+`python -m src.final_tables`). The efficiency study’s per-shape and overall tables are in `results/efficient_attention/comparison_per_shape.csv`
+and `results/efficient_attention/comparison.csv`. The shape count in each row indicates the
+coverage of that model. The individual inputs for the two ShapeNet instances are in
+`results/shapenet_airplane/`, `results/shapenet_airplane_mlp256/` and `results/shapenet_lamp/`.
 
 ## Efficient queries (role 4)
 
