@@ -1,0 +1,42 @@
+{
+  "config": {
+    "model": "moe",
+    "experts": 256,
+    "expert_feature_dim": 16,
+    "query_key_dim": 16,
+    "query_hidden_dim": 32,
+    "query_hidden_layers": 2,
+    "residual_hidden_dim": 64,
+    "residual_hidden_layers": 2,
+    "activation": "softplus",
+    "attention": "softmax",
+    "temperature": 1.0,
+    "distance_modulation": true,
+    "per_expert_sigma": false,
+    "anchor_sampling": "fps",
+    "learning_rate": 0.001,
+    "batch_size": 512,
+    "epochs": 100,
+    "loss": "l1",
+    "eikonal_weight": 0.0,
+    "device": "cpu",
+    "seed": 44
+  },
+  "run_id": "20261212-161633_moe_f672eccfe1739e962dcf15e1dea29cf0",
+  "dataset": "ShapeNetCore",
+  "shape_id": "f672eccfe1739e962dcf15e1dea29cf0",
+  "data_version": "shapenet_f672eccfe1739e962dcf15e1dea29cf0_seed42_c67e8f5414",
+  "normalization": {
+    "center": [
+      53.0,
+      53.0,
+      63.0
+    ],
+    "scale": 0.0128
+  },
+  "parameters": 15602,
+  "device": "arm",
+  "git_commit": "ecb5edc-dirty",
+  "torch": "2.15.0",
+  "python": "3.12.5"
+}

@@ -236,7 +236,10 @@ def tables():
     """Per-shape seed means of the team's moe_mod_k256 / mlp_matched_k256 and the efficient variants,
     the post hoc top-16 / 32 / 64 MoE, and query times measured here (M2, batch 8,192)."""
     metrics = ['test_mae', 'test_mae_near', 'chamfer_ratio', 'volume_iou', 'sigma', 'effective_experts']
-    team = pd.concat([pd.read_csv(p, dtype={'shape_id': str}) for p in TEAM_RUNS])
+    # Include the additional airplane baseline and the three-model lamp sweep in the main table.
+    sources = [*TEAM_RUNS, Path('results/shapenet_airplane_mlp256/runs.csv'),
+               Path('results/shapenet_lamp/runs.csv')]
+    team = pd.concat([pd.read_csv(p, dtype={'shape_id': str}) for p in sources])
     team = team[team['variant'].isin(['moe_mod_k256', 'mlp_matched_k256', 'mlp_256']) & (team['status'] == 'ok')]
     ours = pd.read_csv(SWEEP_RUNS, dtype={'shape_id': str})
     ours = ours[ours['status'] == 'ok']

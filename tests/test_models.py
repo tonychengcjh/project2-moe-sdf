@@ -268,8 +268,11 @@ class TrainingTests(unittest.TestCase):
     def test_dataset_discovery_and_shape_selection(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            processed = root / 'moe-sdf-local' / 'data' / 'processed'
-            for shape_id in ('100028', '789077'):
+            roots = {
+                '100028': root / 'moe-sdf-local' / 'data' / 'processed',
+                '789077': root / 'moe-sdf-lite' / 'data' / 'processed',
+            }
+            for shape_id, processed in roots.items():
                 folder = processed / f'thingi10k_{shape_id}_seed42_test'
                 folder.mkdir(parents=True)
                 np.savez(folder / 'samples.npz', **sphere_dataset(seed=int(shape_id) % 10))

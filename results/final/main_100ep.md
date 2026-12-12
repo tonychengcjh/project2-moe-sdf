@@ -18,8 +18,9 @@ Mean ± sample standard deviation over seeds 42, 43, 44; 100 epochs, Adam 1e-3, 
 | Thingi10K | Snowflake ornament | 60 | 2.43 ± 0.04 | 3.50 ± 0.09 | 2.71 ± 0.12 | better | better |
 | Thingi10K | Star flake | 61 | 2.30 ± 0.07 | 3.35 ± 0.41 | 2.66 ± 0.08 | better | better |
 | ShapeNet | ShapeNet airplane |  | 4.42 ± 0.12 | 5.58 ± 0.39 | 3.94 ± 0.09 | better | worse |
+| ShapeNet | ShapeNet lamp |  | 4.82 ± 0.19 | 7.15 ± 0.71 | 4.61 ± 0.35 | better | tie |
 
-All 12 shapes, vs matched MLP: 10 better / 2 tie / 0 worse, mean relative difference -34.0%; vs MLP 256: 7 better / 1 tie / 4 worse, mean relative difference -13.0%.
+All 13 shapes, vs matched MLP: 11 better / 2 tie / 0 worse, mean relative difference -33.9%; vs MLP 256: 7 better / 2 tie / 4 worse, mean relative difference -11.7%.
 
 ### Near-surface MAE (×10⁻³)
 
@@ -37,8 +38,9 @@ All 12 shapes, vs matched MLP: 10 better / 2 tie / 0 worse, mean relative differ
 | Thingi10K | Snowflake ornament | 60 | 2.83 ± 0.04 | 3.27 ± 0.04 | 2.82 ± 0.02 | better | tie |
 | Thingi10K | Star flake | 61 | 2.68 ± 0.02 | 2.75 ± 0.04 | 2.56 ± 0.07 | better | worse |
 | ShapeNet | ShapeNet airplane |  | 5.21 ± 0.24 | 6.07 ± 0.47 | 4.07 ± 0.29 | better | worse |
+| ShapeNet | ShapeNet lamp |  | 5.46 ± 0.34 | 7.35 ± 0.81 | 4.47 ± 0.40 | better | worse |
 
-All 12 shapes, vs matched MLP: 10 better / 2 tie / 0 worse, mean relative difference -27.3%; vs MLP 256: 3 better / 3 tie / 6 worse, mean relative difference -1.6%.
+All 13 shapes, vs matched MLP: 11 better / 2 tie / 0 worse, mean relative difference -27.2%; vs MLP 256: 3 better / 3 tie / 7 worse, mean relative difference +0.2%.
 
 ### Chamfer / floor
 
@@ -56,8 +58,9 @@ All 12 shapes, vs matched MLP: 10 better / 2 tie / 0 worse, mean relative differ
 | Thingi10K | Snowflake ornament | 60 | 1.417 ± 0.021 | 1.899 ± 0.067 | 1.749 ± 0.018 | better | better |
 | Thingi10K | Star flake | 61 | 1.473 ± 0.035 | 1.823 ± 0.129 | 1.594 ± 0.010 | better | better |
 | ShapeNet | ShapeNet airplane |  | 2.187 ± 0.059 | 2.480 ± 0.186 | 1.833 ± 0.123 | better | worse |
+| ShapeNet | ShapeNet lamp |  | 2.688 ± 0.279 | 3.737 ± 0.849 | 1.852 ± 0.079 | better | worse |
 
-All 12 shapes, vs matched MLP: 10 better / 0 tie / 2 worse, mean relative difference -17.8%; vs MLP 256: 6 better / 1 tie / 5 worse, mean relative difference -2.5%.
+All 13 shapes, vs matched MLP: 11 better / 0 tie / 2 worse, mean relative difference -18.6%; vs MLP 256: 6 better / 1 tie / 6 worse, mean relative difference +1.2%.
 
 ### Volume IoU
 
@@ -75,5 +78,6 @@ All 12 shapes, vs matched MLP: 10 better / 0 tie / 2 worse, mean relative differ
 | Thingi10K | Snowflake ornament | 60 | 0.655 ± 0.018 | 0.554 ± 0.029 | 0.607 ± 0.028 | better | better |
 | Thingi10K | Star flake | 61 | 0.599 ± 0.028 | 0.547 ± 0.032 | 0.564 ± 0.002 | better | better |
 | ShapeNet | ShapeNet airplane |  | 0.788 ± 0.006 | 0.758 ± 0.015 | 0.820 ± 0.012 | better | worse |
+| ShapeNet | ShapeNet lamp |  | 0.655 ± 0.017 | 0.530 ± 0.083 | 0.738 ± 0.030 | better | worse |
 
-All 12 shapes, vs matched MLP: 10 better / 2 tie / 0 worse, mean relative difference +7.8%; vs MLP 256: 6 better / 3 tie / 3 worse, mean relative difference +1.1%.
+All 13 shapes, vs matched MLP: 11 better / 2 tie / 0 worse, mean relative difference +9.0%; vs MLP 256: 6 better / 3 tie / 4 worse, mean relative difference +0.1%.
