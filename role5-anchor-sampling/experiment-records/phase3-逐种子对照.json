@@ -1,0 +1,268 @@
+{
+  "shape": "48495",
+  "data_version": "thingi10k_48495_seed42_8116fda9ad",
+  "source_commit": "c8d6e9ed0253ce537087714d6c7163b1978822dc",
+  "grid_step": 0.005,
+  "grid_shape": [
+    341,
+    314,
+    26
+  ],
+  "slice_z": 0.0023746673874350463,
+  "true_hole_pixels": 11862,
+  "initial_sigma": 0.07758277007276526,
+  "runs": [
+    {
+      "method": "random",
+      "seed": 42,
+      "k": 128,
+      "parameters": 11506,
+      "best_epoch": 99,
+      "test_mae": 0.002470159437507391,
+      "near_mae": 0.0027324240654706955,
+      "volume_iou": 0.5905473380148414,
+      "filled_hole_pixels": 11686,
+      "hole_fill_rate": 0.9851627044343281,
+      "best_sigma": 0.09443585574626923,
+      "sha256": "8c46abc9bfee8d3d50536b0620623ec3155f76383b6077f744657dbc54a9365d"
+    },
+    {
+      "method": "random",
+      "seed": 42,
+      "k": 256,
+      "parameters": 15602,
+      "best_epoch": 90,
+      "test_mae": 0.0023577387910336256,
+      "near_mae": 0.0026560435071587563,
+      "volume_iou": 0.5765577620548189,
+      "filled_hole_pixels": 11198,
+      "hole_fill_rate": 0.9440229303658743,
+      "best_sigma": 0.08698530495166779,
+      "sha256": "0c1275b50c5b32fc74c8c2fec1107b1783ffade2d70b63426cf77f2b801ac688"
+    },
+    {
+      "method": "fps",
+      "seed": 42,
+      "k": 128,
+      "parameters": 11506,
+      "best_epoch": 98,
+      "test_mae": 0.002360383979976177,
+      "near_mae": 0.002718554111197591,
+      "volume_iou": 0.5851253267613058,
+      "filled_hole_pixels": 11135,
+      "hole_fill_rate": 0.9387118529758894,
+      "best_sigma": 0.09045413136482239,
+      "sha256": "611970aee7ce43f458e432400051f89ac6ba76f97cda5e0b245479a0464210fd"
+    },
+    {
+      "method": "fps",
+      "seed": 42,
+      "k": 256,
+      "parameters": 15602,
+      "best_epoch": 95,
+      "test_mae": 0.002455207984894514,
+      "near_mae": 0.002842869609594345,
+      "volume_iou": 0.5831323423550453,
+      "filled_hole_pixels": 11254,
+      "hole_fill_rate": 0.9487438880458607,
+      "best_sigma": 0.09342862665653229,
+      "sha256": "440677e4db296718c78431f51a04bfa26296db80c465110ce3443fb3a0ed2ee1"
+    },
+    {
+      "method": "fps",
+      "seed": 43,
+      "k": 128,
+      "parameters": 11506,
+      "best_epoch": 100,
+      "test_mae": 0.0023984129074960947,
+      "near_mae": 0.00268913758918643,
+      "volume_iou": 0.6038060188518027,
+      "filled_hole_pixels": 11862,
+      "hole_fill_rate": 1.0,
+      "best_sigma": 0.09681754559278488,
+      "sha256": "002f57924923f94ebf830a31aec864e71f11121e38c371e3af3d00f877b5b846"
+    },
+    {
+      "method": "fps",
+      "seed": 43,
+      "k": 256,
+      "parameters": 15602,
+      "best_epoch": 97,
+      "test_mae": 0.0022025308571755886,
+      "near_mae": 0.002701385645195842,
+      "volume_iou": 0.608221053661032,
+      "filled_hole_pixels": 11635,
+      "hole_fill_rate": 0.9808632608329119,
+      "best_sigma": 0.09560628235340118,
+      "sha256": "540947fff3dd7acba55e3d0aae781ceba58da2cca3ef99c992127e459f65bd2b"
+    },
+    {
+      "method": "random",
+      "seed": 43,
+      "k": 128,
+      "parameters": 11506,
+      "best_epoch": 98,
+      "test_mae": 0.002541533438488841,
+      "near_mae": 0.0027608624659478664,
+      "volume_iou": 0.5905119735178886,
+      "filled_hole_pixels": 11112,
+      "hole_fill_rate": 0.9367728882144664,
+      "best_sigma": 0.09648270905017853,
+      "sha256": "e2f9cb15f3d229e2029ac89c9d1ded00cc990c793e61c58800d151f1b1bd461e"
+    },
+    {
+      "method": "random",
+      "seed": 43,
+      "k": 256,
+      "parameters": 15602,
+      "best_epoch": 91,
+      "test_mae": 0.002297261729836464,
+      "near_mae": 0.0025441828183829784,
+      "volume_iou": 0.6357603919937802,
+      "filled_hole_pixels": 11142,
+      "hole_fill_rate": 0.9393019726858877,
+      "best_sigma": 0.08712812513113022,
+      "sha256": "7f0a11782bdd3b71d028af3d4c0ca0338db78581eb0f065037c8143237ab42fe"
+    },
+    {
+      "method": "random",
+      "seed": 44,
+      "k": 128,
+      "parameters": 11506,
+      "best_epoch": 95,
+      "test_mae": 0.0023412532173097134,
+      "near_mae": 0.002663051476702094,
+      "volume_iou": 0.561599509520079,
+      "filled_hole_pixels": 11198,
+      "hole_fill_rate": 0.9440229303658743,
+      "best_sigma": 0.09512750059366226,
+      "sha256": "1066fe78f6cd000e276871a20f3ea19e8668bc1043c9fde7a92a61ed1c7de908"
+    },
+    {
+      "method": "random",
+      "seed": 44,
+      "k": 256,
+      "parameters": 15602,
+      "best_epoch": 98,
+      "test_mae": 0.0023331178817898035,
+      "near_mae": 0.00266905315220356,
+      "volume_iou": 0.588172927926926,
+      "filled_hole_pixels": 11062,
+      "hole_fill_rate": 0.9325577474287641,
+      "best_sigma": 0.08437573164701462,
+      "sha256": "e069b970f074f6074f2d3c8c6b1400da7d600e62764575a748b47088c6b5084f"
+    },
+    {
+      "method": "fps",
+      "seed": 44,
+      "k": 128,
+      "parameters": 11506,
+      "best_epoch": 98,
+      "test_mae": 0.002496192930266261,
+      "near_mae": 0.002761542797088623,
+      "volume_iou": 0.6294053729465422,
+      "filled_hole_pixels": 11361,
+      "hole_fill_rate": 0.9577642893272635,
+      "best_sigma": 0.10095205157995224,
+      "sha256": "f4ed73dbd29d88d95a1fa2d91d0593c07c9172f698239c44bab58de74261dfc6"
+    },
+    {
+      "method": "fps",
+      "seed": 44,
+      "k": 256,
+      "parameters": 15602,
+      "best_epoch": 98,
+      "test_mae": 0.0023073574993759394,
+      "near_mae": 0.002623396459966898,
+      "volume_iou": 0.6155738252294634,
+      "filled_hole_pixels": 11103,
+      "hole_fill_rate": 0.93601416287304,
+      "best_sigma": 0.08890196681022644,
+      "sha256": "a3c515491d1d35f0dec49e15abec973f80ff8935bd2d8108d9a9890c73ff1e06"
+    }
+  ],
+  "means": [
+    {
+      "method": "random",
+      "k": 128,
+      "test_mae": 0.0024509820311019817,
+      "near_mae": 0.002718779336040219,
+      "volume_iou": 0.5808862736842697,
+      "hole_fill_rate": 0.9553195076715563
+    },
+    {
+      "method": "random",
+      "k": 256,
+      "test_mae": 0.002329372800886631,
+      "near_mae": 0.0026230931592484317,
+      "volume_iou": 0.6001636939918417,
+      "hole_fill_rate": 0.9386275501601753
+    },
+    {
+      "method": "fps",
+      "k": 128,
+      "test_mae": 0.0024183299392461777,
+      "near_mae": 0.0027230781658242145,
+      "volume_iou": 0.6061122395198836,
+      "hole_fill_rate": 0.9654920474343843
+    },
+    {
+      "method": "fps",
+      "k": 256,
+      "test_mae": 0.002321698780482014,
+      "near_mae": 0.002722550571585695,
+      "volume_iou": 0.6023090737485135,
+      "hole_fill_rate": 0.9552071039172708
+    }
+  ],
+  "delta_K256_minus_K128": [
+    {
+      "method": "random",
+      "seed": 42,
+      "test_mae": -0.00011242064647376537,
+      "near_mae": -7.638055831193924e-05,
+      "volume_iou": -0.013989575960022482,
+      "hole_fill_rate": -0.041139774068453816
+    },
+    {
+      "method": "random",
+      "seed": 43,
+      "test_mae": -0.00024427170865237713,
+      "near_mae": -0.000216679647564888,
+      "volume_iou": 0.04524841847589156,
+      "hole_fill_rate": 0.0025290844714213057
+    },
+    {
+      "method": "random",
+      "seed": 44,
+      "test_mae": -8.135335519909859e-06,
+      "near_mae": 6.0016755014657974e-06,
+      "volume_iou": 0.026573418406847016,
+      "hole_fill_rate": -0.011465182937110185
+    },
+    {
+      "method": "fps",
+      "seed": 42,
+      "test_mae": 9.482400491833687e-05,
+      "near_mae": 0.00012431549839675426,
+      "volume_iou": -0.0019929844062605007,
+      "hole_fill_rate": 0.010032035069971301
+    },
+    {
+      "method": "fps",
+      "seed": 43,
+      "test_mae": -0.0001958820503205061,
+      "near_mae": 1.2248056009411812e-05,
+      "volume_iou": 0.0044150348092292235,
+      "hole_fill_rate": -0.019136739167088135
+    },
+    {
+      "method": "fps",
+      "seed": 44,
+      "test_mae": -0.00018883543089032173,
+      "near_mae": -0.00013814633712172508,
+      "volume_iou": -0.01383154771707884,
+      "hole_fill_rate": -0.021750126454223584
+    }
+  ]
+}

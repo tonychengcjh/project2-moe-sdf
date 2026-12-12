@@ -1,0 +1,13 @@
+训练 48495_K256_s42_random IoU 0.57656 56.3s
+random s42   K256: IoU=0.57656  hole fill=94.40%
+训练 48495_K256_s42_fps IoU 0.58313 57.1s
+fps s42   K256: IoU=0.58313  hole fill=94.87%
+训练 48495_K256_s43_fps IoU 0.60822 55.0s
+fps s43   K256: IoU=0.60822  hole fill=98.09%
+训练 48495_K256_s43_random IoU 0.63576 56.1s
+random s43   K256: IoU=0.63576  hole fill=93.93%
+训练 48495_K256_s44_random IoU 0.58817 54.7s
+random s44   K256: IoU=0.58817  hole fill=93.26%
+训练 48495_K256_s44_fps IoU 0.61557 30.4s
+fps s44   K256: IoU=0.61557  hole fill=93.60%
+Verified 6 new checkpoints and all 6 shared-width baselines.

@@ -1,0 +1,63 @@
+{
+  "shape": "48495",
+  "experts": 128,
+  "sigma_init": 0.07758277007276526,
+  "dataset_version": "thingi10k_48495_seed42_8116fda9ad",
+  "z": 0.0023746673874350463,
+  "grid_step": 0.005,
+  "true_hole_pixels": 11862,
+  "seed42_default_replay": {
+    "random": 11189,
+    "fps": 11862
+  },
+  "shared_runs": [
+    {
+      "method": "random",
+      "seed": 42,
+      "misfilled_pixels": 11686,
+      "hole_fill_rate": 0.9851627044343281,
+      "volume_iou": 0.5905473380148414,
+      "sha256_checkpoint": "8c46abc9bfee8d3d50536b0620623ec3155f76383b6077f744657dbc54a9365d"
+    },
+    {
+      "method": "fps",
+      "seed": 42,
+      "misfilled_pixels": 11135,
+      "hole_fill_rate": 0.9387118529758894,
+      "volume_iou": 0.5851253267613058,
+      "sha256_checkpoint": "611970aee7ce43f458e432400051f89ac6ba76f97cda5e0b245479a0464210fd"
+    },
+    {
+      "method": "random",
+      "seed": 43,
+      "misfilled_pixels": 11112,
+      "hole_fill_rate": 0.9367728882144664,
+      "volume_iou": 0.5905119735178886,
+      "sha256_checkpoint": "e2f9cb15f3d229e2029ac89c9d1ded00cc990c793e61c58800d151f1b1bd461e"
+    },
+    {
+      "method": "fps",
+      "seed": 43,
+      "misfilled_pixels": 11862,
+      "hole_fill_rate": 1.0,
+      "volume_iou": 0.6038060188518027,
+      "sha256_checkpoint": "002f57924923f94ebf830a31aec864e71f11121e38c371e3af3d00f877b5b846"
+    },
+    {
+      "method": "random",
+      "seed": 44,
+      "misfilled_pixels": 11198,
+      "hole_fill_rate": 0.9440229303658743,
+      "volume_iou": 0.561599509520079,
+      "sha256_checkpoint": "1066fe78f6cd000e276871a20f3ea19e8668bc1043c9fde7a92a61ed1c7de908"
+    },
+    {
+      "method": "fps",
+      "seed": 44,
+      "misfilled_pixels": 11361,
+      "hole_fill_rate": 0.9577642893272635,
+      "volume_iou": 0.6294053729465422,
+      "sha256_checkpoint": "f4ed73dbd29d88d95a1fa2d91d0593c07c9172f698239c44bab58de74261dfc6"
+    }
+  ]
+}
