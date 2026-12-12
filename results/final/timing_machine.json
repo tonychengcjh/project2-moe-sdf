@@ -1,0 +1,14 @@
+{
+  "machine": "arm64",
+  "processor": "arm",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.16",
+  "torch": "2.15.0",
+  "devices": [
+    "cpu",
+    "mps"
+  ],
+  "data_version": "thingi10k_100028_seed42_5115a703c3",
+  "batch": 8192,
+  "date": "2026-12-12 16:01"
+}
