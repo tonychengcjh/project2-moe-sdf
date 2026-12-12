@@ -1,0 +1,14 @@
+table,source,git_commit,runs
+main_100ep,multi_shape,38e1d33,18
+main_100ep,multi_shape,e7cea39,1
+main_100ep,multi_shape,fe86bbc,80
+main_100ep,shapenet_airplane,c8d6e9e-dirty,6
+main_100ep,shapenet_airplane_mlp256,1134ecc,3
+main_300ep,epochs300,2b9fddb,99
+expert_count,multi_shape,38e1d33,71
+expert_count,multi_shape,dcfabf3,1
+expert_count,multi_shape,e7cea39,2
+expert_count,multi_shape,fe86bbc,322
+eikonal,shapenet_airplane,c8d6e9e-dirty,6
+eikonal,shapenet_airplane_eikonal,c8d6e9e-dirty,2
+eikonal,shapenet_airplane_eikonal_s43_44,ecb5edc,4
