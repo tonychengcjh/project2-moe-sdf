@@ -1,0 +1,2 @@
+shape_id,data_version,genus,faces,grid_shape,grid_points,true_components,chamfer_floor,chamfer_truth_grid,truth_seconds,name
+789077,thingi10k_789077_seed42_83556056b8,2,19852,341x173x92,5427356,2,0.010403,0.0103929,8.2,Cuckoo Clock

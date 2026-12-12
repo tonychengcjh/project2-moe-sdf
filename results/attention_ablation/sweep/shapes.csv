@@ -1,0 +1,5 @@
+shape_id,data_version,genus,faces,grid_shape,grid_points,true_components,chamfer_floor,chamfer_truth_grid,truth_seconds,name
+100028,thingi10k_100028_seed42_5115a703c3,,228,341x62x53,1120526,3,0.00617228,0.00625149,1.4,
+48495,thingi10k_48495_seed42_8116fda9ad,61.0,12896,341x314x26,2783924,1,0.00952867,0.00949893,18.5,Star Flake
+66479,thingi10k_66479_seed42_f0725f0ddc,17.0,17204,341x79x73,1966547,1,0.00934034,0.00933155,13.6,Fully printable PCB vise
+789077,thingi10k_789077_seed42_83556056b8,2.0,19852,341x173x92,5427356,2,0.010403,0.0103929,13.4,Cuckoo Clock
