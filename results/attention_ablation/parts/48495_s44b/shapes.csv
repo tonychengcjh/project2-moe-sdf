@@ -1,0 +1,2 @@
+shape_id,data_version,genus,faces,grid_shape,grid_points,true_components,chamfer_floor,chamfer_truth_grid,truth_seconds,name
+48495,thingi10k_48495_seed42_8116fda9ad,61,12896,341x314x26,2783924,1,0.00952867,0.00949893,12.7,Star Flake

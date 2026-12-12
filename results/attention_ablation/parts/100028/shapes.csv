@@ -1,0 +1,2 @@
+shape_id,data_version,genus,faces,grid_shape,grid_points,true_components,chamfer_floor,chamfer_truth_grid,truth_seconds,name
+100028,thingi10k_100028_seed42_5115a703c3,,228,341x62x53,1120526,3,0.00617228,0.00625149,1.4,

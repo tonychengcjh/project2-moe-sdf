@@ -1,0 +1,2 @@
+shape_id,data_version,genus,faces,grid_shape,grid_points,true_components,chamfer_floor,chamfer_truth_grid,truth_seconds,name
+66479,thingi10k_66479_seed42_f0725f0ddc,17,17204,341x79x73,1966547,1,0.00934034,0.00933155,13.9,Fully printable PCB vise

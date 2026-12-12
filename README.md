@@ -6,7 +6,7 @@ This project compares an attention-based mixture of local geometry experts with 
 
 ## Current status
 
-The preprocessing pipeline, ShapeNet ZIP adapter, MLP baseline, shared trainer, and core MoE model are implemented. The local handoff bundle contains processed Thingi10K data for 11 shapes. A fresh 100-epoch baseline verification on shape `100028` completed on 2026-11-30 with 8,641 parameters, validation MAE `0.00330753`, test MAE `0.00326154`, and test MSE `3.31897e-05`. A full-size complex-airplane ShapeNet experiment was added on 2026-12-04; its three-seed, parameter-matched MoE/MLP comparison is under `results/shapenet_airplane/`. The efficient-query study (role 4) was added on 2026-12-09 under `results/efficient_attention/`.
+The preprocessing pipeline, ShapeNet ZIP adapter, MLP baseline, shared trainer, and core MoE model are implemented. The local handoff bundle contains processed Thingi10K data for 11 shapes. A fresh 100-epoch baseline verification on shape `100028` completed on 2026-11-30 with 8,641 parameters, validation MAE `0.00330753`, test MAE `0.00326154`, and test MSE `3.31897e-05`. A full-size complex-airplane ShapeNet experiment was added on 2026-12-04; its three-seed, parameter-matched MoE/MLP comparison is under `results/shapenet_airplane/`. The efficient-query study (role 4) was added on 2026-12-09 under `results/efficient_attention/`. The attention-kernel and modulation ablation (role 3) was added on 2026-12-11 under `results/attention_ablation/`.
 
 The repository also contains the team's larger 300-epoch, three-seed experiment tables under `results/epochs300/`. Those results use a different, larger MLP configuration and should not be mixed with the small reproducibility run above.
 
@@ -119,6 +119,24 @@ The MoE is better in all three metrics for every seed. The seed-42 Eikonal ablat
 
 The attention itself is only 2-8% of the brute-force query time. The cost is the residual MLP evaluated for all K experts. Top-32 routing keeps the full accuracy, including the reconstruction (Chamfer/floor 1.324 vs 1.323, IoU 0.826 vs 0.826). A separable residual `r_j(x) = c_j^T h(x)` removes the `[B, K, H]` tensor and still beats the matched MLP on 10/12 shapes. FAVOR+ makes the query cost independent of K, but its random-feature estimate cannot reproduce the sharp, distance-modulated attention: on trained models the total variation to the softmax is about 0.9 even with r=4,096. Reproduce with `python -m src.efficient_sweep` and `python -m src.efficient_benchmark breakdown scaling topk favor_moe favor_sep tables`.
 
+## Attention kernels (role 3)
+
+`results/attention_ablation/`, notebook 04 and `docs/report_role3_attention_ablation.md` compare attention kernels and distance modulations for the K=256 MoE: a(x, j) = softmax(q·k/τ + log g(d)). Four shapes (100028, 789077, 66479, 48495) × three seeds, the team's `run_sweep` protocol, 120 runs. Ratios are against the shared-σ Gaussian reference (`moe_mod_k256`), averaged over shapes.
+
+| Variant | Test MAE | vs ref | Chamfer / floor | Effective experts | Top-8 MAE / full |
+|---|---:|---:|---:|---:|---:|
+| Softmax q·k, no modulation (`moe_k256`) | 0.00585 | 2.34 | 3.03 | 182 | 32.4 |
+| Gaussian distance only, no q·k | 0.00366 | 1.49 | 1.76 | 12.0 | 2.01 |
+| q·k × Gaussian, shared σ (reference) | 0.00250 | 1.00 | 1.39 | 4.7 | 1.18 |
+| q·k × Laplace / Cauchy | 0.00282 / 0.00306 | 1.13 / 1.23 | 1.51 / 1.46 | 32 / 68 | 26.5 / 32.4 |
+| q·k × compact Wendland | 0.00302 | 1.22 | **1.32** | 2.9 | **1.03** |
+| q·k × learned monotone g | 0.00242 | 0.97 | 1.35 | 4.0 | 1.10 |
+| q·k × Gaussian, σ per expert | 0.00234 | 0.94 | 1.34 | 4.6 | 1.16 |
+| q·k × Gaussian, τ = 0.25 / τ = 4 | **0.00233** / 0.00263 | **0.93** / 1.05 | 1.35 / 1.42 | 4.3 / 4.9 | 1.16 / 1.20 |
+| Parameter-matched MLP (`results/multi_shape`) | 0.00337 | – | 1.79 | – | – |
+
+Both terms are needed. The distance term removes far experts, and q·k ranks the nearby ones: among the 8 nearest experts it varies twice as much as log g. A free monotone kernel learns the Gaussian back. Heavy tails spread the attention and break top-k routing. The compact kernel is the best near the surface (Chamfer better on 4/4 shapes, top-8 lossless, about 30 of 256 experts nonzero near the surface) but worse far from it (uniform MAE +65%). Per-expert σ helps a little and shows no geometric pattern. τ = 0.25 gives the same gain for free and keeps FAVOR+ possible. `ownership_<shape>.png` shows which expert handles which region. Reproduce with `python -m src.attention_ablation sweep --device mps` and `python -m src.attention_ablation all`.
+
 ## Data protocol
 
 Each shape has independent training, validation, and test query splits plus surface points and outward normals. The default preprocessing export contains:
@@ -137,7 +155,7 @@ See `data/README.md` and notebook 01 for mesh checks, normalization, sign valida
 | [01 Data preprocessing](notebooks/01_data_preparation.ipynb) | Mesh audit, normalization, SDF sampling, plots, export | Implemented |
 | [02 Baseline](notebooks/02_baseline.ipynb) | Dataset discovery, MLP training, metrics, curves, slices | Implemented |
 | [03 Core MoE](notebooks/03_moe_sdf.ipynb) | Core MoE and matched-MLP comparison | Implemented |
-| [04 Attention ablations](notebooks/04_attention_ablation.ipynb) | Kernel configurations and weight checks | Configuration scaffold |
+| [04 Attention ablations](notebooks/04_attention_ablation.ipynb) | Kernel and modulation ablation, per-expert sigma, temperature, routing maps | Implemented |
 | [05 Efficient queries](notebooks/05_efficient_attention.ipynb) | Query-time breakdown, top-k routing, separable residual, FAVOR+ linear attention | Implemented |
 | [06 Expert sampling](notebooks/06_expert_sampling.ipynb) | Random/FPS sampling and coverage | Partial |
 | [07 Results](notebooks/07_results_and_visualization.ipynb) | Results schema and reporting | Reporting scaffold |
@@ -154,6 +172,8 @@ src/models.py            MLPSDF, MoESDF, model registry, parameter matching
 src/efficient.py         top-k routing, separable-residual MoE, FAVOR+ linear attention with cached queries
 src/efficient_sweep.py   multi-shape training sweep of the efficient variants
 src/efficient_benchmark.py  timing breakdown, scaling in K, post hoc top-k / FAVOR+ analyses, merged tables
+src/attention_kernels.py   attention kernels / distance modulations for the MoE (model 'moe_kernel')
+src/attention_ablation.py  kernel ablation sweep, attention statistics, routing maps and figures
 src/train.py             dataset discovery, shared training/evaluation, CLI
 configs/                 canonical experiment configurations
 notebooks/               experiment notebooks
@@ -169,11 +189,11 @@ data/                    local raw and processed data, ignored by Git
 python -m unittest discover -s tests -v
 ```
 
-The current suite contains 58 tests covering preprocessing, ShapeNet extraction and fallback, deterministic sampling, dataset discovery across both processed roots, MLP/MoE construction and gradients, checkpoint round-trips, training improvement, metrics, reconstruction, sweep summaries, and the efficient variants (exact top-k at k=K, cached FAVOR+ equal to its explicit weights, convergence for wide kernels, K-independent cache, numerical stability).
+The current suite contains 68 tests covering preprocessing, ShapeNet extraction and fallback, deterministic sampling, dataset discovery across both processed roots, MLP/MoE construction and gradients, checkpoint round-trips, training improvement, metrics, reconstruction, sweep summaries, and the efficient variants (exact top-k at k=K, cached FAVOR+ equal to its explicit weights, convergence for wide kernels, K-independent cache, numerical stability), and the attention kernels (exact reproduction of the team MoE, finite gradients on and far from anchors, compact support, top-k compatibility).
 
 ## Remaining project work
 
-The role-1 data/baseline pipeline and role-2 core MoE comparison are now exercised on both the 11-shape Thingi10K suite and a formally processed complex ShapeNet airplane. Remaining team work is concentrated in the broader attention-kernel and sampling ablations and the final report integration; the efficient-query study (role 4) is in notebook 05. Source-data licenses still apply; do not commit raw or processed datasets directly to ordinary Git history.
+The role-1 data/baseline pipeline and role-2 core MoE comparison are now exercised on both the 11-shape Thingi10K suite and a formally processed complex ShapeNet airplane. The attention-kernel ablation (role 3) is in notebook 04 and the efficient-query study (role 4) in notebook 05. Remaining team work is the anchor-sampling ablation (role 5, on its own branch), merging the role branches, and the final report integration. Source-data licenses still apply; do not commit raw or processed datasets directly to ordinary Git history.
 
 ## Collaboration
 
