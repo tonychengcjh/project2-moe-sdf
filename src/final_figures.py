@@ -60,7 +60,8 @@ def label(row):
 # ---------------------------------------------------------------- figure 1
 def shape_note(row):
     if row['genus'] == '':
-        return f"{row['components']} components"
+        n = int(row['components'])
+        return f"{n} component{'s' if n != 1 else ''}"
     return f"genus {row['genus']}"
 
 
@@ -70,9 +71,9 @@ def fig_shapes(table):
         for _, r in pd.read_csv(path, dtype={'shape_id': str}).iterrows():
             versions.setdefault(r['shape_id'], r['data_version'])
     n = len(table)
-    cols = 4
+    cols = 4 if n <= 12 else 5
     rows = int(np.ceil(n / cols))
-    fig = plt.figure(figsize=(7.0, 1.85 * rows))
+    fig = plt.figure(figsize=(7.0, 7.0 / cols * 1.32 * rows))
     light = np.array([0.35, -0.55, 0.75]) / np.linalg.norm([0.35, -0.55, 0.75])
     base = np.array([0.62, 0.66, 0.71])
     for i, (_, row) in enumerate(table.iterrows()):
