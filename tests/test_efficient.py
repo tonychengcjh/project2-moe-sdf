@@ -69,6 +69,7 @@ class SeparableTests(unittest.TestCase):
         torch.testing.assert_close(model(x).detach(), cached)
 
     def test_favor_approaches_softmax_for_wide_kernels(self):
+        torch.manual_seed(0)
         model = small('moe_sep', sigma_init=3.0, temperature=4.0)
         x = torch.rand(200, 3, dtype=torch.float64) * 2 - 1
         with torch.no_grad():
