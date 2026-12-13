@@ -1,0 +1,10 @@
+   cohort metric baseline  shapes  mean_fps  mean_baseline  fps_mean_reduction_pct  relative_reduction_median_pct  fps_wins  ties  fps_losses
+      all    mae   random      13  0.003339       0.003369                0.871923                      -1.151255         6     0           7
+      all    mae  poisson      13  0.003339       0.003285               -1.658996                      -0.367991         6     0           7
+      all    mae       d2      13  0.003339       0.003255               -2.590813                       0.389431         7     0           6
+ ShapeNet    mae   random       2  0.005071       0.004966               -2.102553                      -2.051295         0     0           2
+ ShapeNet    mae  poisson       2  0.005071       0.005157                1.679640                       1.612351         1     0           1
+ ShapeNet    mae       d2       2  0.005071       0.005006               -1.298098                      -1.452431         1     0           1
+Thingi10K    mae   random      11  0.003024       0.003078                1.744476                       9.163196         6     0           5
+Thingi10K    mae  poisson      11  0.003024       0.002944               -2.722284                      -0.367991         5     0           6
+Thingi10K    mae       d2      11  0.003024       0.002937               -2.991461                       1.618454         6     0           5

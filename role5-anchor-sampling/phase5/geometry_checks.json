@@ -1,0 +1,18 @@
+{
+  "shape_count": 13,
+  "row_count": 1560,
+  "phase4_rows": 660,
+  "phase4_scalar_checks": 3960,
+  "max_phase4_abs_error": 0.0,
+  "independent_brute_force_radii": 104,
+  "method_names": [
+    "random",
+    "fps",
+    "poisson",
+    "d2"
+  ],
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.1"
+}
