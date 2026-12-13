@@ -1,0 +1,51 @@
+{
+  "verified_cells": 195,
+  "training_device_info": {
+    "chip": "Apple M4",
+    "backend": "mps",
+    "os": "macOS-26.5.2-arm64-arm-64bit",
+    "architecture": "arm64",
+    "torch": "2.15.0",
+    "python": "3.12.13",
+    "numpy": "2.5.5"
+  },
+  "evaluation_device_info": {
+    "chip": "Apple M4",
+    "backend": "mps",
+    "os": "macOS-26.5.2-arm64-arm-64bit",
+    "architecture": "arm64",
+    "torch": "2.15.0",
+    "python": "3.12.13",
+    "numpy": "2.5.5"
+  },
+  "original_training_checks_sha256": "7751cf40c7e0f4b1179783c6ff6d26b1b3a4d1376c4e27ae06374e06285ff0f0",
+  "training_protocol_sha256": "f8ebabd15b8ebe53ecba94ee75cecd5e0dbb37050c5821b82b9d69b6077d5598",
+  "training_runner_sha256": "a1f8e5ed030748ed1a951506f8a78ab866ab62d7e00de657df1b89c10c64c6f3",
+  "sampler_sha256": "78d6aca9f4e5fbe6b381da12e0db8ea4bfd36e046b3a2f51343dc942bc7bf416",
+  "replay_script_sha256": "1b1c28b3d8152f0906def929246c31bfa59bcebab47c12c39d63bdad7b2f1075",
+  "table_sha256": "5c4e30d129a25b7e89666c52a52f255c72824dda0e0696b8757a469a690858af",
+  "max_test_difference": 0.0,
+  "max_validation_difference": 0.0,
+  "test_metrics": [
+    "mae",
+    "mse",
+    "mae_uniform",
+    "mae_near_small_sigma",
+    "mae_near_large_sigma",
+    "mae_near"
+  ],
+  "validation_metrics": [
+    "mae"
+  ],
+  "absolute_tolerance": 1e-06,
+  "verified_at": "2026-12-14T01:02:05+08:00",
+  "archive_manifest_sha256": "20231ab7c48e7a1407f2f079c93ec00e469789f5323bdda95681cc388a6af961",
+  "archive_files": {
+    "index.csv": "120f68edc3cf3772c8b17dfd0f6ae10164558937c6626cb52a53a0fb2fe25402",
+    "models_K128.zip": "44c0ff4d890497222abc62f03924196ff7cfc0e8b1375d7a284ee2af5ce9a84b",
+    "models_K256.zip": "081d66dfbc70445f43065ae8b7c369455ded4828d98b5f29dc2d27f08586253f",
+    "models_K32.zip": "59cede39efa73e54c42b3e8b0fbc42776a73dfa22f4a5357d23719009993885a",
+    "models_K512.zip": "268f672568be5dca184f78d956ccc3ad56fbea431d18ba88c3e552a983de4932",
+    "models_K64.zip": "eee54acf64742a3f600adafbd998f3d14f87e03b97420c6a7bc0ef6b208e9dc1"
+  }
+}

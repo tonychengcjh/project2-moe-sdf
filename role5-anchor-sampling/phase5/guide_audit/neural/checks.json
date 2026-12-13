@@ -1,0 +1,21 @@
+{
+  "cells": 455,
+  "training_seed": 42,
+  "epochs_per_model": 100,
+  "source_counts": {
+    "extension_training": 195,
+    "budget_sweep": 117,
+    "friend_mps_reverified": 87,
+    "phase5": 52,
+    "phase1_reverified": 4
+  },
+  "training_machine_counts": {
+    "Apple M4": 368,
+    "Apple M5": 87
+  },
+  "previous_260_sha256": "00fb0227a8d0e69782830ec7cf6a3509aa6f9e1ea5a20faa75d02e9161f88dfd",
+  "extension_195_sha256": "24600e53de9350b5e2f67df46469e7b45fb9a17a3e9d0b6f7d53b371238ac4c6",
+  "extension_max_test_delta": 0.0,
+  "extension_max_val_delta": 0.0,
+  "final_ledger_sha256": "ed6f1722c031e1e13b51eae9eb44b618b0e1df5605b50dcf5a87d1f34fdccdea"
+}

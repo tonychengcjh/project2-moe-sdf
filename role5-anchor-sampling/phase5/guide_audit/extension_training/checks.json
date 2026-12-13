@@ -1,0 +1,29 @@
+{
+  "cells": 195,
+  "methods": [
+    "kmedoids",
+    "curvature",
+    "dpp"
+  ],
+  "budgets": [
+    32,
+    64,
+    128,
+    256,
+    512
+  ],
+  "shapes": 13,
+  "epochs": 100,
+  "seed": 42,
+  "training_device": "Apple M4",
+  "backend": "mps",
+  "test_size": 8192,
+  "validation_size": 8192,
+  "max_test_difference": 0.0,
+  "max_validation_difference": 0.0,
+  "absolute_tolerance": 1e-06,
+  "protocol_sha256": "f8ebabd15b8ebe53ecba94ee75cecd5e0dbb37050c5821b82b9d69b6077d5598",
+  "csv_sha256": "24600e53de9350b5e2f67df46469e7b45fb9a17a3e9d0b6f7d53b371238ac4c6",
+  "runner_sha256": "a1f8e5ed030748ed1a951506f8a78ab866ab62d7e00de657df1b89c10c64c6f3",
+  "completed_at": "2026-12-14T01:01:32+08:00"
+}

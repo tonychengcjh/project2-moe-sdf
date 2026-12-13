@@ -1,0 +1,53 @@
+{
+  "rows": 150,
+  "inputs": {
+    "shape": "thingi10k_255522_seed42_4c3e259812",
+    "method": "curvature",
+    "budgets": [
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "seeds": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129
+    ],
+    "probe_seed": 20261201,
+    "samples_sha256": "aeede0444111a5c4263fd18d7fb9632f4a5c9f2cb63c567f1a370da0eaf87ad1",
+    "mesh_sha256": "bff16c9c7174357471c0bf410402cb49a42b69efd52549abe6da179f3b43a434",
+    "mesh_sampler_sha256": "074147979890da7d3ce4da237ccab2590e6326654fe8102b92ac7de13bae50e2",
+    "sampler_sha256": "78d6aca9f4e5fbe6b381da12e0db8ea4bfd36e046b3a2f51343dc942bc7bf416",
+    "measurement_sha256": "9c7d9e161c59b68d9591f6434e5e27dc1da0f97a19211a6c51083cb0c4f7c9ad"
+  },
+  "observations_sha256": "0e010bb3f01262c455776379951539dbbc3a8a84e5ced959bb7172407332788a"
+}

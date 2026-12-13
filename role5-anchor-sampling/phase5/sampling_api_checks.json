@@ -1,0 +1,31 @@
+{
+  "trained_cells": 455,
+  "shapes": 13,
+  "budgets": [
+    32,
+    64,
+    128,
+    256,
+    512
+  ],
+  "methods": [
+    "fps",
+    "random",
+    "poisson",
+    "d2",
+    "kmedoids",
+    "curvature",
+    "dpp"
+  ],
+  "training_seed": 42,
+  "all_saved_positions_exact": true,
+  "all_saved_normalized_normals_exact": true,
+  "all_input_dtypes_preserved": true,
+  "distinct_indices_checked": true,
+  "duplicate_coordinate_order_checked": true,
+  "min_and_max_k_checked": true,
+  "trained_models_instantiated": 455,
+  "finite_queries_per_model": 4,
+  "default_method_and_seed_checked": true,
+  "evaluator_device": "cpu"
+}

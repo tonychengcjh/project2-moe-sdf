@@ -1,0 +1,20 @@
+{
+  "medoids_seeds_tested": 16,
+  "strict_medoid_improvements": 16,
+  "curvature_weights_sum": 1.0,
+  "curvature_first_quarter_mass": 0.05,
+  "curvature_last_quarter_mass": 0.431118786787082,
+  "normal_sign_flip_invariant": true,
+  "planar_curvature_fallback_uniform": true,
+  "duplicate_and_boundary_cases": true,
+  "dpp": {
+    "n": 7,
+    "k": 3,
+    "subsets_enumerated": 35,
+    "max_exact_probability_delta": 2.7755575615628914e-17,
+    "trials": 8192,
+    "max_empirical_subset_delta": 0.0060418226047904075,
+    "max_empirical_marginal_delta": 0.008360866158308389,
+    "simultaneous_hoeffding_tolerance": 0.026306872075979756
+  }
+}

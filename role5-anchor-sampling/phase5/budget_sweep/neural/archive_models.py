@@ -1,4 +1,4 @@
-"""Package or verify the 260 published MoE-SDF fits using the released run ledger."""
+"""Package or verify a complete published MoE-SDF sampler sweep using its run ledger."""
 import argparse
 import csv
 import hashlib
@@ -16,7 +16,10 @@ import torch
 
 
 BUDGETS = (32, 64, 128, 256, 512)
-METHODS = ("fps", "random", "d2", "poisson")
+STUDIES = {
+    "original": ("fps", "random", "d2", "poisson"),
+    "extension": ("kmedoids", "curvature", "dpp"),
+}
 FILES = {"best.pt": "checkpoint_sha256", "history.json": "history_sha256", "metrics.json": "metrics_sha256"}
 METRICS = {"mae": "mae", "near_mae": "mae_near", "uniform_mae": "mae_uniform"}
 TOL = 1e-6
@@ -36,7 +39,7 @@ def csv_rows(path):
         return list(csv.DictReader(stream))
 
 
-def load_ledger(path):
+def load_ledger(path, methods):
     rows = csv_rows(path)
     shapes = {row["shape"] for row in rows}
     require(len(shapes) == 13 and all(re.fullmatch(r"[a-z0-9]+", shape) for shape in shapes), "Expected 13 shape identifiers")
@@ -45,7 +48,7 @@ def load_ledger(path):
         key = (row["shape"], int(row["k"]), row["method"])
         require(key not in ledger and (int(row["seed"]), int(row["epochs"])) == (42, 100), f"Invalid or duplicate {key}")
         ledger[key] = row
-    require(set(ledger) == set(itertools.product(shapes, BUDGETS, METHODS)), "Incomplete 260-fit grid")
+    require(set(ledger) == set(itertools.product(shapes, BUDGETS, methods)), "Incomplete shape, budget and method grid")
     return ledger
 
 
@@ -101,7 +104,7 @@ def verify(folder, ledger):
     require(all(digest((folder / name).read_bytes()) == hexdigest for name, hexdigest in sums.items()), "Archive checksum mismatch")
     index = csv_rows(folder / "index.csv")
     indexed = {(r["shape"], int(r["k"]), r["method"]): r for r in index}
-    require(len(index) == len(indexed) == 260 and indexed.keys() == ledger.keys(), "Archive index differs")
+    require(len(index) == len(indexed) == len(ledger) and indexed.keys() == ledger.keys(), "Archive index differs")
     for k in BUDGETS:
         keys = sorted(key for key in ledger if key[1] == k)
         expected = {paths(key)[1] + "/" + name for key in keys for name in FILES}
@@ -149,8 +152,9 @@ def main():
     p.add_argument("--runs", type=Path, default=Path(__file__).with_name("final_runs.csv"))
     p.add_argument("--models", type=Path, default=Path(__file__).with_name("models"))
     p.add_argument("--fits", type=Path, nargs="+", help="Training roots for pack; never include calibration fits")
+    p.add_argument("--study", choices=STUDIES, default="original", help="Required method set in the run ledger")
     args = p.parse_args()
-    ledger = load_ledger(args.runs)
+    ledger = load_ledger(args.runs, STUDIES[args.study])
     if args.command == "verify":
         verify(args.models, ledger)
     else:

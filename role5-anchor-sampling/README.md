@@ -1,5 +1,15 @@
 # Role 5 · Expert anchor sampling
 
+[Browse the seven-method study](phase5/guide_audit/README.md) · [Download by K](phase5/guide_audit/models/README.md) · [Find a model](phase5/guide_audit/models/index.csv)
+
+## Final seven-sampler study
+
+All 455 fits cover 13 objects, seven samplers and five budgets. Each fit used seed 42 and 100 epochs. The 30-seed coverage experiment and the repeated training experiments use different protocols.
+
+[Seven-sampler results](phase5/guide_audit/neural/results.md) · [Coverage and trained error](phase5/guide_audit/seven_sampler_budgets.pdf) · [Per-model archive index](phase5/guide_audit/model_index.csv) · [Assignment audit](phase5/guide_audit/requirements_audit.md)
+
+The four-sampler matrix below is a subset of this study.
+
 ## All 260 trained models across five anchor budgets
 
 The 13 objects in Table 1 have four matched samplers at each of 32, 64, 128, 256 and 512 anchors. Every fit used seed 42 and 100 epochs. The 52 previously reported 128-anchor fits are included in this matrix. The separate cross-machine calibration is excluded.

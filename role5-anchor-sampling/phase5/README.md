@@ -1,5 +1,15 @@
 # 角色 5 · 13 个形状的锚点采样比较
 
+[五档统一模型下载](guide_audit/models/README.md) · [按形状、采样方法和 K 查找](guide_audit/models/index.csv) · [完整复现说明](guide_audit/README.md)
+
+## 七种方法的最终结果
+
+13 个形状、5 档锚点预算、每种方法 65 个模型。每个模型固定训练种子 42，训练 100 轮。几何实验另用了 30 个采样种子。
+
+[七法结果与适用范围](guide_audit/neural/results.md) · [覆盖与训练误差随 K 变化](guide_audit/seven_sampler_budgets.pdf) · [455 个权重、历史与测试记录](guide_audit/model_index.csv) · [分工核验](guide_audit/requirements_audit.md)
+
+以下保留此前四种方法、以 128 个锚点为主的阶段性分析。
+
 最稳定的发现是最坏覆盖：在 128 个锚点、30 个采样种子下，FPS 在每个形状上的平均最大空隙都是四种方法中最小的。训练后的整体测试 MAE 只有一个训练种子，无法据此区分哪种采样方法总体更好。
 
 ## 五档锚点预算

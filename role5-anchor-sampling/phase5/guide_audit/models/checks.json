@@ -1,0 +1,64 @@
+{
+  "budgets": [
+    32,
+    64,
+    128,
+    256,
+    512
+  ],
+  "by_budget": {
+    "128": 91,
+    "256": 91,
+    "32": 91,
+    "512": 91,
+    "64": 91
+  },
+  "by_training_machine": {
+    "Apple M4": 368,
+    "Apple M5": 87
+  },
+  "byte_identical_best_weights": 455,
+  "byte_identical_histories": 455,
+  "epochs_per_model": 100,
+  "exact_original_test_dictionaries": 455,
+  "files_sha256": {
+    "index.csv": "b6458d46e8a1023b2dabdea6389d0c0c7a81dd2145a35dc16712696c29d27ec5",
+    "models_K128.zip": "ce84df964baf15233a2291273622e3be5f8472498ce69f99e28502f8538bb8a7",
+    "models_K256.zip": "1695668ba0e70ddaa3ed7c289edb8db4681d1398cb3b03d30abcef17e59ba681",
+    "models_K32.zip": "f78cb3355cdfa8df17a2cfa8ef8ba8c2440b74f8fff7f322e9e67d87a59cdc10",
+    "models_K512.zip": "aacc3ce4bc7d4f88a477c47d914732a0e983d304f227f97d32f08d094d910b71",
+    "models_K64.zip": "4f7af787c55b54fd7cb5506f9b49e9ffd3cd12437cafd59d2ea3e688603222d0"
+  },
+  "input_metrics_layouts": 5,
+  "methods": [
+    "random",
+    "fps",
+    "d2",
+    "poisson",
+    "kmedoids",
+    "curvature",
+    "dpp"
+  ],
+  "models": 455,
+  "models_excluding_calibration_and_smoke": true,
+  "output_metrics_layouts": 1,
+  "samplers": 7,
+  "schema_version": "role5.model-metrics.v1",
+  "seed": 42,
+  "shapes": 13,
+  "source_archives_sha256": {
+    "../budget_sweep/neural/models/models_K128.zip": "352eb29e862a39acc23ebbcb77754a5458915a137f9ac7dea83ea4fbe7e81666",
+    "../budget_sweep/neural/models/models_K256.zip": "a591d237f45333a0f5e18e69991c5fea50961c0733ef7b4e52ac40b5834a69f8",
+    "../budget_sweep/neural/models/models_K32.zip": "6fe1ea607f417a76ee3652cca717ec746bb154eeeb9ebc31017e8ce5893c1a37",
+    "../budget_sweep/neural/models/models_K512.zip": "dc448dbbd27ad112dd566afe943d490b07579501bf81b7ccc1383405ded96f3e",
+    "../budget_sweep/neural/models/models_K64.zip": "4def49cc47445f81af0c7de91262133593adec68aa4fcacfc1ecba176852bdf8",
+    "extension_training/models/models_K128.zip": "44c0ff4d890497222abc62f03924196ff7cfc0e8b1375d7a284ee2af5ce9a84b",
+    "extension_training/models/models_K256.zip": "081d66dfbc70445f43065ae8b7c369455ded4828d98b5f29dc2d27f08586253f",
+    "extension_training/models/models_K32.zip": "59cede39efa73e54c42b3e8b0fbc42776a73dfa22f4a5357d23719009993885a",
+    "extension_training/models/models_K512.zip": "268f672568be5dca184f78d956ccc3ad56fbea431d18ba88c3e552a983de4932",
+    "extension_training/models/models_K64.zip": "eee54acf64742a3f600adafbd998f3d14f87e03b97420c6a7bc0ef6b208e9dc1"
+  },
+  "source_index_sha256": "11e107dfea69ab4540ddfee14beb08cf24c0c1201875b7b32456dd4fcc065e85",
+  "source_ledger_sha256": "ed6f1722c031e1e13b51eae9eb44b618b0e1df5605b50dcf5a87d1f34fdccdea",
+  "total_recorded_epochs": 45500
+}

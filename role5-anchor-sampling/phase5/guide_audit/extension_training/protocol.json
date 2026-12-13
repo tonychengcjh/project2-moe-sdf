@@ -1,0 +1,61 @@
+{
+  "epochs": 100,
+  "seed": 42,
+  "anchor_counts": [
+    32,
+    64,
+    128,
+    256,
+    512
+  ],
+  "methods": [
+    "kmedoids",
+    "curvature",
+    "dpp"
+  ],
+  "source_sha256": {
+    "src/models.py": "fcd63e8ed687409c60b965d0c61fdaa701e28601b17c8d60c4645d4da31ac838",
+    "src/train.py": "579b49268592cd7d999a04e65f6b0b277c89543f157fb8aed62a1e9481c59765",
+    "src/run_sweep.py": "29809233a1bc7c6de652b4ec8a843561be2f05d7b82bbcb4f9a5ae363a5ff82b"
+  },
+  "sampler_sha256": "78d6aca9f4e5fbe6b381da12e0db8ea4bfd36e046b3a2f51343dc942bc7bf416",
+  "shapes": [
+    "100028",
+    "101341",
+    "101636",
+    "1336194",
+    "255522",
+    "278455",
+    "48495",
+    "49208",
+    "509312",
+    "66479",
+    "789077",
+    "a1017765200c668c6ecd5ddc73f570a8",
+    "f672eccfe1739e962dcf15e1dea29cf0"
+  ],
+  "environment": {
+    "chip": "Apple M4",
+    "backend": "mps",
+    "os": "macOS-26.5.2-arm64-arm-64bit",
+    "architecture": "arm64",
+    "torch": "2.15.0",
+    "python": "3.12.13",
+    "numpy": "2.5.5"
+  },
+  "input_versions": {
+    "48495": "thingi10k_48495_seed42_8116fda9ad",
+    "49208": "thingi10k_49208_seed42_36cfc39eb8",
+    "66479": "thingi10k_66479_seed42_f0725f0ddc",
+    "100028": "thingi10k_100028_seed42_5115a703c3",
+    "101341": "thingi10k_101341_seed42_516c9f6309",
+    "101636": "thingi10k_101636_seed42_97811d2863",
+    "255522": "thingi10k_255522_seed42_4c3e259812",
+    "278455": "thingi10k_278455_seed42_a3209752d1",
+    "509312": "thingi10k_509312_seed42_206717ff18",
+    "789077": "thingi10k_789077_seed42_83556056b8",
+    "1336194": "thingi10k_1336194_seed42_871f9b6d12",
+    "a1017765200c668c6ecd5ddc73f570a8": "shapenet_a1017765200c668c6ecd5ddc73f570a8_seed42_c3be98d46d",
+    "f672eccfe1739e962dcf15e1dea29cf0": "shapenet_f672eccfe1739e962dcf15e1dea29cf0_seed42_c67e8f5414"
+  }
+}
