@@ -27,7 +27,7 @@ def write(path, value):
     tmp.replace(path)
 
 
-def run_one(target, data, key, shape, method, hashes):
+def run_one(target, data, key, shape, method, hashes, k=128):
     from src.models import MoESDF
     from src.run_sweep import MOE_BASE
     from src.train import evaluate, set_seed, train_model
@@ -35,18 +35,18 @@ def run_one(target, data, key, shape, method, hashes):
 
     cfg = dict(
         MOE_BASE,
-        experts=128,
+        experts=k,
         anchor_sampling=method,
         device="mps",
         seed=42,
         epochs=100,
         distance_modulation=True,
     )
-    run = target / f"{shape}_K128_s42_{method}"
+    run = target / f"{shape}_K{k}_s42_{method}"
     run.mkdir(parents=True, exist_ok=True)
     mfile, hfile, weights = run / "metrics.json", run / "history.json", run / "best.pt"
-    ids = np.asarray(select_indices(data["surface_points"], 128, method, 42))
-    if ids.shape != (128,) or len(set(ids.tolist())) != 128:
+    ids = np.asarray(select_indices(data["surface_points"], k, method, 42))
+    if ids.shape != (k,) or len(set(ids.tolist())) != k:
         raise ValueError(f"Sampler returned invalid indices for {run.name}")
     anchors = data["surface_points"][ids]
     normals = data["surface_normals"][ids]
