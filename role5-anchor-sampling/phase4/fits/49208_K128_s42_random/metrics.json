@@ -1,0 +1,58 @@
+{
+  "shape_id": "49208",
+  "config": {
+    "model": "moe",
+    "experts": 128,
+    "expert_feature_dim": 16,
+    "query_key_dim": 16,
+    "query_hidden_dim": 32,
+    "query_hidden_layers": 2,
+    "residual_hidden_dim": 64,
+    "residual_hidden_layers": 2,
+    "activation": "softplus",
+    "attention": "softmax",
+    "temperature": 1.0,
+    "distance_modulation": true,
+    "per_expert_sigma": false,
+    "anchor_sampling": "random",
+    "learning_rate": 0.001,
+    "batch_size": 512,
+    "epochs": 100,
+    "loss": "l1",
+    "eikonal_weight": 0.0,
+    "device": "mps",
+    "seed": 42
+  },
+  "dataset_version": "thingi10k_49208_seed42_36cfc39eb8",
+  "input_hashes": {
+    "region_test": "9f2a74800a0ec82a7b7032a55f05f3b2205eb2d144908f8b16d7927706ef1647",
+    "region_train": "c198bd93c71b66243fc74922b45a1d37b2611905c5acfd12b7d2135deb289102",
+    "region_val": "d82bbfa4735b1746af6d8851638223aae3b130b3adc0377b7a5a9e8e4b41976c",
+    "sdf_test": "b1e64c2a415e2fbfe3245320aef0ad250d0a3afef2668bbe1d600aedde7c1f80",
+    "sdf_train": "b0078d2c858b3a2e46f20169d4b6f9861f1b842ae54c456e5ab241388aa610d4",
+    "sdf_val": "6855f68a3bced399c79dfe960bdca4842317936650a4f5f70caec67a9cb60626",
+    "surface_normals": "fc2c90a88600da7ccb37a59cc1b58e6baaf37c5b8594a1e3aa3a3cfbde34024e",
+    "surface_points": "25426f61a1591cb2ce954271f0a91a30a379cd72a0fa7dbfc72a7888ff5c9ac5",
+    "x_test": "2cead8621fa0162b91cb2e0bada29754963063d7f6c0d50043bf4b93572705e8",
+    "x_train": "4bc744e936292957c739bf69c0e713e83b895fa23e5b969de1b59a61e326474e",
+    "x_val": "d0d2ac6ea9e6b72989b499bbff292c6387dbf0ce2f30bf8f9792a68cb030c256"
+  },
+  "source_hashes": {
+    "src/models.py": "fcd63e8ed687409c60b965d0c61fdaa701e28601b17c8d60c4645d4da31ac838",
+    "src/train.py": "579b49268592cd7d999a04e65f6b0b277c89543f157fb8aed62a1e9481c59765",
+    "src/run_sweep.py": "29809233a1bc7c6de652b4ec8a843561be2f05d7b82bbcb4f9a5ae363a5ff82b"
+  },
+  "torch_version": "2.15.0",
+  "train_seconds": 53.73091287499847,
+  "best_epoch": 98,
+  "val_mae": 0.002682370599359274,
+  "sigma_init": 0.05855724960565567,
+  "test": {
+    "mae": 0.0026041404344141483,
+    "mse": 1.951693593582604e-05,
+    "mae_uniform": 0.0022635506466031075,
+    "mae_near_small_sigma": 0.0024560014717280865,
+    "mae_near_large_sigma": 0.003433458274230361,
+    "mae_near": 0.0029447299893945456
+  }
+}

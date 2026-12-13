@@ -1,0 +1,28 @@
+Training 49208_K128_s42_random
+Finished 49208_K128_s42_random: MAE 0.0026041, 53.7 seconds
+Training 49208_K128_s42_fps
+Finished 49208_K128_s42_fps: MAE 0.0027580, 52.7 seconds
+Training 66479_K128_s42_random
+Finished 66479_K128_s42_random: MAE 0.0028468, 55.0 seconds
+Training 66479_K128_s42_fps
+Finished 66479_K128_s42_fps: MAE 0.0024134, 53.8 seconds
+Training 101341_K128_s42_random
+Finished 101341_K128_s42_random: MAE 0.0054522, 53.1 seconds
+Training 101341_K128_s42_fps
+Finished 101341_K128_s42_fps: MAE 0.0058387, 52.1 seconds
+Training 255522_K128_s42_random
+Finished 255522_K128_s42_random: MAE 0.0040597, 52.7 seconds
+Training 255522_K128_s42_fps
+Finished 255522_K128_s42_fps: MAE 0.0035502, 52.4 seconds
+Training 278455_K128_s42_random
+Finished 278455_K128_s42_random: MAE 0.0008224, 54.8 seconds
+Training 278455_K128_s42_fps
+Finished 278455_K128_s42_fps: MAE 0.0004664, 52.4 seconds
+Training 789077_K128_s42_random
+Finished 789077_K128_s42_random: MAE 0.0033278, 52.5 seconds
+Training 789077_K128_s42_fps
+Finished 789077_K128_s42_fps: MAE 0.0038344, 52.2 seconds
+Training 1336194_K128_s42_random
+Finished 1336194_K128_s42_random: MAE 0.0034090, 52.1 seconds
+Training 1336194_K128_s42_fps
+Finished 1336194_K128_s42_fps: MAE 0.0030951, 52.6 seconds

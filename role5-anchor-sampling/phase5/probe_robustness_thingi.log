@@ -1,0 +1,17 @@
+thingi10k_100028_seed42_5115a703c3: 600 radii
+thingi10k_101341_seed42_516c9f6309: 600 radii
+thingi10k_101636_seed42_97811d2863: 600 radii
+thingi10k_1336194_seed42_871f9b6d12: 600 radii
+thingi10k_255522_seed42_4c3e259812: 600 radii
+thingi10k_278455_seed42_a3209752d1: 600 radii
+thingi10k_48495_seed42_8116fda9ad: 600 radii
+thingi10k_49208_seed42_36cfc39eb8: 600 radii
+thingi10k_509312_seed42_206717ff18: 600 radii
+thingi10k_66479_seed42_f0725f0ddc: 600 radii
+thingi10k_789077_seed42_83556056b8: 600 radii
+cohort probe_set comparator  shapes  baseline_mean  fps_mean  reduction_pct  shape_wins  shape_ties  pairs  seed_wins  seed_ties
+   all  20261214    poisson      11       0.132393  0.128806       2.709869          11           0    330        244          0
+   all  20261215    poisson      11       0.132095  0.128850       2.456561          11           0    330        224          0
+   all  20261216    poisson      11       0.132305  0.128660       2.755173          11           0    330        243          0
+   all  20261217    poisson      11       0.132147  0.128486       2.770073          11           0    330        241          0
+   all     union    poisson      11       0.133951  0.130450       2.614084          11           0    330        231          0

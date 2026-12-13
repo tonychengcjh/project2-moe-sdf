@@ -1,0 +1,8 @@
+{
+  "samples.npz": "8b4847467b2235dd6197828d113a1b96125e3d1e1eb31e28a7169f2ce81e7bd7",
+  "normalized_mesh.npz": "f9dc5b8c604ff475019ce3d36839ec2d47cc26cc194420edefab85577a42a457",
+  "src/models.py": "fcd63e8ed687409c60b965d0c61fdaa701e28601b17c8d60c4645d4da31ac838",
+  "src/data_utils.py": "074147979890da7d3ce4da237ccab2590e6326654fe8102b92ac7de13bae50e2",
+  "samplers.py": "1fa4bfaf8020c5544017e3e76ba1db65f8bc242e91bb29110061e7357c517661",
+  "geometry.py": "2543e290f48cd578f8e45614afc0da8ae358ce13f1d4194828ac9efb7be2d2c6"
+}

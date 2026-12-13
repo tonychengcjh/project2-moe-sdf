@@ -1,0 +1,11 @@
+# FPS coverage and local expert comparison
+
+Primary endpoint fixed before running: maximum distance from 16,384 independent area-weighted mesh probes to the nearest anchor at K=128. Shape is the reporting unit. Compare all available original Thingi10K shapes with matching samples and normalized mesh; add any available ShapeNet models as a separate cohort. Use the team's random-without-replacement and greedy FPS selectors with seeds 100 through 129 for both. Probe seed 20261201 stays fixed for comparability with the earlier report. Secondary budgets: 64 and 256.
+
+Secondary endpoints: exact finite-candidate radius, 95th-percentile and mean probe distance, untrained nearest tangent-plane expert MAE on held-out SDF labels (all and near-surface points). This last metric tests a component of the model. It does not measure a trained attention network. For each endpoint, average seeds within shape first and then average shapes with equal weights. Record exceptions and seed variability. No post-hoc shape filtering. Supplement the comparisons with the finite metric k-center guarantee and a strict two-cluster comparison.
+
+## End-to-end training extension
+
+Use every Thingi10K shape outside the original four, with the same default bandwidth initialization rule, K=128, seed 42, and the team's 100-epoch training loop on Apple MPS. The decision to test all seven with this seed was made before starting their fits. Train both samplers on the same shape, split and network settings. As in the original protocol, the bandwidth is initialized from each method's anchor spacing and remains learnable. This compares two end-to-end sampling configurations including their bandwidth consequences. Choose the best-validation-MAE checkpoint, then evaluate held-out test MAE as the primary training endpoint. Report near-surface and uniform-query MAE as secondary endpoints.
+
+For the full 11-shape summary, draw only the matching seed-42 records for the original four from the published phase 1 and phase 2 archives. Publish all 11 rows, the seven-new-shape comparison, the count with a lower observed MAE, and the percentage reduction of equal-shape means. A win here is descriptive at a single seed. The final report's two-standard-error rule across three seeds cannot be applied to this extension.

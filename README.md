@@ -2,6 +2,8 @@
 
 Columbia Data Mining · Fall 2026
 
+On the role 5 branch, see the [13-shape comparison of four anchor samplers](role5-anchor-sampling/phase5/README.md) for surface coverage, half-budget tests, and end-to-end SDF accuracy.
+
 This project compares an attention-based mixture of local geometry experts with a coordinate MLP for per-shape signed-distance fitting.
 
 ## Current status
