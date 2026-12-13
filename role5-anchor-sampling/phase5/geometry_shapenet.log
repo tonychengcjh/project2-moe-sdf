@@ -1,0 +1,7 @@
+shapenet_a1017765200c668c6ecd5ddc73f570a8_seed42_c3be98d46d: 120 runs; seed-100 radii verified by exhaustive distances
+shapenet_f672eccfe1739e962dcf15e1dea29cf0_seed42_c67e8f5414: 120 runs; seed-100 radii verified by exhaustive distances
+{"shape_count": 13, "row_count": 1560, "phase4_rows": 660, "phase4_scalar_checks": 3960, "max_phase4_abs_error": 0.0, "independent_brute_force_radii": 104, "method_names": ["random", "fps", "poisson", "d2"], "python": "3.12.13", "numpy": "2.5.5", "scipy": "1.18.1", "pandas": "3.1.1"}
+cohort    metric comparator  baseline_mean  fps_mean  reduction_pct  shapes  shape_wins  shape_ties  seed_wins  seed_ties  pairs
+   all probe_max         d2       0.174213   0.12383      28.919991      13          13           0        390          0    390
+   all probe_max    poisson       0.126839   0.12383       2.372089      13          13           0        263          0    390
+   all probe_max     random       0.231912   0.12383      46.604491      13          13           0        390          0    390

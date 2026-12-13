@@ -1,0 +1,25 @@
+shapenet_a1017765200c668c6ecd5ddc73f570a8_seed42_c3be98d46d: 120 additional observations
+shapenet_f672eccfe1739e962dcf15e1dea29cf0_seed42_c67e8f5414: 120 additional observations
+thingi10k_100028_seed42_5115a703c3: 120 additional observations
+thingi10k_101341_seed42_516c9f6309: 120 additional observations
+thingi10k_101636_seed42_97811d2863: 120 additional observations
+thingi10k_1336194_seed42_871f9b6d12: 120 additional observations
+thingi10k_255522_seed42_4c3e259812: 120 additional observations
+thingi10k_278455_seed42_a3209752d1: 120 additional observations
+thingi10k_48495_seed42_8116fda9ad: 120 additional observations
+thingi10k_49208_seed42_36cfc39eb8: 120 additional observations
+thingi10k_509312_seed42_206717ff18: 120 additional observations
+thingi10k_66479_seed42_f0725f0ddc: 120 additional observations
+thingi10k_789077_seed42_83556056b8: 120 additional observations
+# 半预算比较：FPS 64/128 个锚点对照其他方法 128/256 个锚点
+
+共 13 个正式形状，每个形状 30 个配对种子，独立表面探针与等预算主试验相同。每格给出 FPS 相对对照方法的降幅及胜出的形状数，正值表示 FPS 距离较小。每个形状先平均种子，再对形状等权。
+
+|FPS 锚点|对照锚点|对照方法|最大距离 降幅／胜出形状|平均距离 降幅／胜出形状|95 分位距离 降幅／胜出形状|
+|---:|---:|---|---:|---:|---:|
+|64|128|k-means++ D²|+0.89% ／ 9/13|-29.25% ／ 0/13|-17.63% ／ 0/13|
+|64|128|离散泊松盘|-36.13% ／ 0/13|-41.58% ／ 0/13|-41.91% ／ 0/13|
+|64|128|随机|+25.54% ／ 13/13|-13.27% ／ 0/13|+5.93% ／ 12/13|
+|128|256|k-means++ D²|+2.56% ／ 11/13|-26.75% ／ 0/13|-15.39% ／ 0/13|
+|128|256|离散泊松盘|-30.90% ／ 0/13|-38.17% ／ 0/13|-37.25% ／ 0/13|
+|128|256|随机|+27.54% ／ 13/13|-11.84% ／ 0/13|+6.81% ／ 13/13|

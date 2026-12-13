@@ -1,0 +1,132 @@
+[
+  {
+    "version": "thingi10k_48495_seed42_8116fda9ad",
+    "method": "random",
+    "identical_tensors": 19
+  },
+  {
+    "version": "thingi10k_48495_seed42_8116fda9ad",
+    "method": "fps",
+    "identical_tensors": 19
+  },
+  {
+    "version": "thingi10k_49208_seed42_36cfc39eb8",
+    "method": "random",
+    "identical_tensors": 19
+  },
+  {
+    "version": "thingi10k_49208_seed42_36cfc39eb8",
+    "method": "fps",
+    "identical_tensors": 19
+  },
+  {
+    "version": "thingi10k_66479_seed42_f0725f0ddc",
+    "method": "random",
+    "identical_tensors": 19
+  },
+  {
+    "version": "thingi10k_66479_seed42_f0725f0ddc",
+    "method": "fps",
+    "identical_tensors": 19
+  },
+  {
+    "version": "thingi10k_100028_seed42_5115a703c3",
+    "method": "random",
+    "identical_tensors": 19
+  },
+  {
+    "version": "thingi10k_100028_seed42_5115a703c3",
+    "method": "fps",
+    "identical_tensors": 19
+  },
+  {
+    "version": "thingi10k_101341_seed42_516c9f6309",
+    "method": "random",
+    "identical_tensors": 19
+  },
+  {
+    "version": "thingi10k_101341_seed42_516c9f6309",
+    "method": "fps",
+    "identical_tensors": 19
+  },
+  {
+    "version": "thingi10k_101636_seed42_97811d2863",
+    "method": "random",
+    "identical_tensors": 19
+  },
+  {
+    "version": "thingi10k_101636_seed42_97811d2863",
+    "method": "fps",
+    "identical_tensors": 19
+  },
+  {
+    "version": "thingi10k_255522_seed42_4c3e259812",
+    "method": "random",
+    "identical_tensors": 19
+  },
+  {
+    "version": "thingi10k_255522_seed42_4c3e259812",
+    "method": "fps",
+    "identical_tensors": 19
+  },
+  {
+    "version": "thingi10k_278455_seed42_a3209752d1",
+    "method": "random",
+    "identical_tensors": 19
+  },
+  {
+    "version": "thingi10k_278455_seed42_a3209752d1",
+    "method": "fps",
+    "identical_tensors": 19
+  },
+  {
+    "version": "thingi10k_509312_seed42_206717ff18",
+    "method": "random",
+    "identical_tensors": 19
+  },
+  {
+    "version": "thingi10k_509312_seed42_206717ff18",
+    "method": "fps",
+    "identical_tensors": 19
+  },
+  {
+    "version": "thingi10k_789077_seed42_83556056b8",
+    "method": "random",
+    "identical_tensors": 19
+  },
+  {
+    "version": "thingi10k_789077_seed42_83556056b8",
+    "method": "fps",
+    "identical_tensors": 19
+  },
+  {
+    "version": "thingi10k_1336194_seed42_871f9b6d12",
+    "method": "random",
+    "identical_tensors": 19
+  },
+  {
+    "version": "thingi10k_1336194_seed42_871f9b6d12",
+    "method": "fps",
+    "identical_tensors": 19
+  },
+  {
+    "version": "shapenet_a1017765200c668c6ecd5ddc73f570a8_seed42_c3be98d46d",
+    "method": "random",
+    "identical_tensors": 19
+  },
+  {
+    "version": "shapenet_a1017765200c668c6ecd5ddc73f570a8_seed42_c3be98d46d",
+    "method": "fps",
+    "identical_tensors": 19
+  },
+  {
+    "version": "shapenet_f672eccfe1739e962dcf15e1dea29cf0_seed42_c67e8f5414",
+    "method": "random",
+    "identical_tensors": 19
+  },
+  {
+    "version": "shapenet_f672eccfe1739e962dcf15e1dea29cf0_seed42_c67e8f5414",
+    "method": "fps",
+    "identical_tensors": 19
+  }
+]
