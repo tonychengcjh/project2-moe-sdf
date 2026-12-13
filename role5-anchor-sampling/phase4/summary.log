@@ -1,0 +1,6 @@
+all mae 11 6 random=0.0030781 fps=0.0030244 reduction=1.744%
+all near_mae 11 5 random=0.0032406 fps=0.0034211 reduction=-5.570%
+all uniform_mae 11 9 random=0.0029157 fps=0.0026278 reduction=9.874%
+additional mae 7 4 random=0.0032174 fps=0.0031366 reduction=2.513%
+additional near_mae 7 3 random=0.0035187 fps=0.0036739 reduction=-4.411%
+additional uniform_mae 7 5 random=0.0029162 fps=0.0025992 reduction=10.868%

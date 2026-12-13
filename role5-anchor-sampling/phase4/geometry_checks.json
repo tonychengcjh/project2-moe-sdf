@@ -1,0 +1,24 @@
+{
+  "exhaustive_endpoint_checks": 44,
+  "max_absolute_disagreement": 0.0,
+  "conditional_seed_bootstrap_reduction_pct_95": [
+    44.66889584751111,
+    46.29974622454529
+  ],
+  "bootstrap_seed": 20261213,
+  "draws": 10000,
+  "random_two_anchor_radii": [
+    10.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    10.0
+  ],
+  "fps_two_anchor_radii": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ]
+}
