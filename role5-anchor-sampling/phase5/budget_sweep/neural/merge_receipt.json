@@ -1,0 +1,14 @@
+{
+  "formal_fits": 260,
+  "calibration_rows_excluded": 1,
+  "local_ledger_sha256": "e479b7ebbb63c77ce937027284305a5d6c805280af12d7a846ce681bd2b73057",
+  "takeover_ledger_sha256": "1f8cde36e7ae320a5e3ae04aa5e0af36700a73970f10bf54ed5bff7d3639af4e",
+  "accepted_formal_sha256": "86ee90cb0dab22cbb8c2c77a3c305bcd7d01aacb7d5bc3e48e8880bae221e91d",
+  "accepted_calibration_sha256": "c556e7c51de8b439776c77d799a077ce56f5cbd69423358f1dfdc8068fccd8e3",
+  "acceptance_receipt_sha256": "08308a749694ec601f0c114c0630b0c21944484f5bbcba85ff4e66523fd98d11",
+  "local_calibration_mae": 0.004177449271082878,
+  "friend_calibration_mae": 0.004177449271082878,
+  "independent_training_relative_change_pct": 0.0,
+  "friend_max_same_weight_test_delta": 0.0,
+  "friend_max_same_weight_val_delta": 0.0
+}

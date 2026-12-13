@@ -1,0 +1,11 @@
+{
+  "shape": "48495",
+  "method": "fps",
+  "k": 512,
+  "points": 2048,
+  "max_prediction_diff": 0.0,
+  "batch_sizes": [
+    2048,
+    1024
+  ]
+}

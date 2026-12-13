@@ -1,5 +1,11 @@
 # Role 5 · Expert anchor sampling
 
+## All 260 trained models across five anchor budgets
+
+The 13 objects in Table 1 have four matched samplers at each of 32, 64, 128, 256 and 512 anchors. Every fit used seed 42 and 100 epochs. The 52 previously reported 128-anchor fits are included in this matrix. The separate cross-machine calibration is excluded.
+
+[Training results and interpretation](phase5/budget_sweep/neural/results.md) · [Trained SDF error curve](phase5/budget_sweep/neural/trained_sdf_by_k.pdf) · [Coverage curve](phase5/budget_sweep/coverage_and_plane_by_k.pdf) · [All model weights and training histories](phase5/budget_sweep/neural/models/) · [Reproduction and verification](phase5/budget_sweep/neural/README.md)
+
 ## All 13 report shapes · Four anchor samplers
 
 [Phase 5 results](phase5/README.md) · [Section 6 text and captions](phase5/section6_for_alex.md) · [Coverage by object](phase5/method_comparison.pdf) · [Half-budget comparison](phase5/half_budget_report.md) · [Reproduction](phase5/复现步骤.md)
