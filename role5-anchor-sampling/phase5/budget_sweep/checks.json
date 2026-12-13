@@ -1,0 +1,66 @@
+{
+  "rows": 7800,
+  "shapes": 13,
+  "budgets": [
+    32,
+    64,
+    128,
+    256,
+    512
+  ],
+  "methods": [
+    "random",
+    "fps",
+    "poisson",
+    "d2"
+  ],
+  "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129
+  ],
+  "probe_seed": 20261201,
+  "probes": 16384,
+  "k128_regression": {
+    "rows": 1560,
+    "scalar_comparisons": 9360,
+    "max_abs_difference": 0.0
+  },
+  "half_budget_regression": {
+    "rows": 3120,
+    "scalar_comparisons": 9360,
+    "max_abs_difference": 0.0
+  },
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.1",
+  "script_sha256": "449dd3aa4faf16742759b23fe5aa6ed8d51ca9da3729cead728635c51562dc0a"
+}

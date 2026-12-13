@@ -2,7 +2,7 @@
 
 ## All 13 report shapes · Four anchor samplers
 
-[Phase 5 results and report-ready paragraph](phase5/README.md) · [Per-shape comparison](phase5/method_comparison.pdf) · [Half-budget comparison](phase5/half_budget_report.md) · [Reproduction](phase5/复现步骤.md)
+[Phase 5 results](phase5/README.md) · [Section 6 text and captions](phase5/section6_for_alex.md) · [Coverage by object](phase5/method_comparison.pdf) · [Half-budget comparison](phase5/half_budget_report.md) · [Reproduction](phase5/复现步骤.md)
 
 At 128 anchors, FPS yielded the smallest maximum surface-probe distance on all 11 Thingi10K objects and both ShapeNet objects after averaging 30 sampling seeds per object. Reported alongside the coverage result are independent-probe checks and 52 matched model fits at training seed 42.
 
