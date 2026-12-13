@@ -1,0 +1,16 @@
+thingi10k_100028_seed42_5115a703c3: 120 runs; seed-100 radii verified by exhaustive distances
+thingi10k_101341_seed42_516c9f6309: 120 runs; seed-100 radii verified by exhaustive distances
+thingi10k_101636_seed42_97811d2863: 120 runs; seed-100 radii verified by exhaustive distances
+thingi10k_1336194_seed42_871f9b6d12: 120 runs; seed-100 radii verified by exhaustive distances
+thingi10k_255522_seed42_4c3e259812: 120 runs; seed-100 radii verified by exhaustive distances
+thingi10k_278455_seed42_a3209752d1: 120 runs; seed-100 radii verified by exhaustive distances
+thingi10k_48495_seed42_8116fda9ad: 120 runs; seed-100 radii verified by exhaustive distances
+thingi10k_49208_seed42_36cfc39eb8: 120 runs; seed-100 radii verified by exhaustive distances
+thingi10k_509312_seed42_206717ff18: 120 runs; seed-100 radii verified by exhaustive distances
+thingi10k_66479_seed42_f0725f0ddc: 120 runs; seed-100 radii verified by exhaustive distances
+thingi10k_789077_seed42_83556056b8: 120 runs; seed-100 radii verified by exhaustive distances
+{"shape_count": 11, "row_count": 1320, "phase4_rows": 660, "phase4_scalar_checks": 3960, "max_phase4_abs_error": 0.0, "independent_brute_force_radii": 88, "method_names": ["random", "fps", "poisson", "d2"], "python": "3.12.13", "numpy": "2.5.5", "scipy": "1.18.1", "pandas": "3.1.1"}
+cohort    metric comparator  baseline_mean  fps_mean  reduction_pct  shapes  shape_wins  shape_ties  seed_wins  seed_ties  pairs
+   all probe_max         d2       0.180941  0.128836      28.796377      11          11           0        330          0    330
+   all probe_max    poisson       0.132131  0.128836       2.493168      11          11           0        226          0    330
+   all probe_max     random       0.236303  0.128836      45.478337      11          11           0        330          0    330

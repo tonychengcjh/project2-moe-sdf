@@ -1,0 +1,16 @@
+START a1017765200c668c6ecd5ddc73f570a8_K128_s42_random
+DONE a1017765200c668c6ecd5ddc73f570a8_K128_s42_random: MAE=0.00468341, restored delta=0, 88.9s
+START a1017765200c668c6ecd5ddc73f570a8_K128_s42_fps
+DONE a1017765200c668c6ecd5ddc73f570a8_K128_s42_fps: MAE=0.00473733, restored delta=0, 86.7s
+START a1017765200c668c6ecd5ddc73f570a8_K128_s42_poisson
+DONE a1017765200c668c6ecd5ddc73f570a8_K128_s42_poisson: MAE=0.00520441, restored delta=0, 85.2s
+START a1017765200c668c6ecd5ddc73f570a8_K128_s42_d2
+DONE a1017765200c668c6ecd5ddc73f570a8_K128_s42_d2: MAE=0.00458624, restored delta=0, 87.3s
+START f672eccfe1739e962dcf15e1dea29cf0_K128_s42_random
+DONE f672eccfe1739e962dcf15e1dea29cf0_K128_s42_random: MAE=0.00524907, restored delta=0, 85.0s
+START f672eccfe1739e962dcf15e1dea29cf0_K128_s42_fps
+DONE f672eccfe1739e962dcf15e1dea29cf0_K128_s42_fps: MAE=0.00540398, restored delta=0, 84.1s
+START f672eccfe1739e962dcf15e1dea29cf0_K128_s42_poisson
+DONE f672eccfe1739e962dcf15e1dea29cf0_K128_s42_poisson: MAE=0.00511015, restored delta=0, 84.3s
+START f672eccfe1739e962dcf15e1dea29cf0_K128_s42_d2
+DONE f672eccfe1739e962dcf15e1dea29cf0_K128_s42_d2: MAE=0.00542511, restored delta=0, 83.8s

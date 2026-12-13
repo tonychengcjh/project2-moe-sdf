@@ -1,0 +1,8 @@
+shapenet_a1017765200c668c6ecd5ddc73f570a8_seed42_c3be98d46d: 600 radii
+shapenet_f672eccfe1739e962dcf15e1dea29cf0_seed42_c67e8f5414: 600 radii
+cohort probe_set comparator  shapes  baseline_mean  fps_mean  reduction_pct  shape_wins  shape_ties  pairs  seed_wins  seed_ties
+   all  20261214    poisson      13       0.127112  0.123733       2.658363          13           0    390        284          0
+   all  20261215    poisson      13       0.126839  0.123821       2.379695          13           0    390        263          0
+   all  20261216    poisson      13       0.126999  0.123685       2.609756          13           0    390        280          0
+   all  20261217    poisson      13       0.126871  0.123556       2.613221          13           0    390        279          0
+   all     union    poisson      13       0.128635  0.125374       2.534787          13           0    390        271          0

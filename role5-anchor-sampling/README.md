@@ -1,6 +1,12 @@
 # Role 5 · Expert anchor sampling
 
-## Latest results · 13 December 2026
+## All 13 report shapes · Four anchor samplers
+
+[Phase 5 results and report-ready paragraph](phase5/README.md) · [Per-shape comparison](phase5/method_comparison.pdf) · [Half-budget comparison](phase5/half_budget_report.md) · [Reproduction](phase5/复现步骤.md)
+
+At 128 anchors, FPS yielded the smallest maximum surface-probe distance on all 11 Thingi10K objects and both ShapeNet objects after averaging 30 sampling seeds per object. Reported alongside the coverage result are independent-probe checks and 52 matched model fits at training seed 42.
+
+## Earlier 11-shape FPS versus random study
 
 [Phase 4 report and report-ready English paragraph](phase4/README.md) · [Coverage versus trained SDF error](phase4/coverage_and_test_mae.pdf) · [Reproduction](phase4/复现说明.md) · [Coverage guarantee](phase4/理论说明.md)
 
