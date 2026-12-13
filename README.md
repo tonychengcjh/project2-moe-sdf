@@ -2,7 +2,17 @@
 
 Columbia Data Mining · Fall 2026
 
-On the role 5 branch, see the [13-shape comparison of four anchor samplers](role5-anchor-sampling/phase5/README.md) for surface coverage, half-budget tests, and end-to-end SDF accuracy.
+## Role 5 · Seven anchor samplers
+
+The [study guide](role5-anchor-sampling/phase5/guide_audit/README.md) covers 13 shapes and five anchor budgets. All 455 fits from both Macs use a common index and file layout.
+
+| Find | Open |
+|---|---|
+| Model by shape, method or budget | [Unified model index](role5-anchor-sampling/phase5/guide_audit/models/index.csv) · [Five downloads by K](role5-anchor-sampling/phase5/guide_audit/models/README.md) |
+| Coverage, test error and training history | [Figure](role5-anchor-sampling/phase5/guide_audit/seven_sampler_budgets.pdf) · [Results](role5-anchor-sampling/phase5/guide_audit/neural/results.md) · [All fits](role5-anchor-sampling/phase5/guide_audit/neural/final_runs.csv) |
+| Section 6 and reproducibility | [Report text](role5-anchor-sampling/phase5/guide_audit/report_section7samplers.tex) · [Assignment audit](role5-anchor-sampling/phase5/guide_audit/requirements_audit.md) · [Sampling API](role5-anchor-sampling/phase5/sampling_api.md) |
+
+## Team project
 
 This project compares an attention-based mixture of local geometry experts with a coordinate MLP for per-shape signed-distance fitting.
 
