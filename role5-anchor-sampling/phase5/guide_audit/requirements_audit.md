@@ -1,6 +1,12 @@
 # 角色 5 作业与分工核对
 
-455 项正式训练及归档验收均已完成。每种方法各有 65 项，独立校准另计。 [455 项正式训练](neural/final_runs.csv) · [七法训练误差与曲线](neural/results.md) · [逐模型归档索引](model_index.csv)
+455 项正式训练及归档验收均已完成。每种方法各有 65 项，独立校准另计。 [455 项正式训练](neural/final_runs.csv) · [七法训练误差与曲线](neural/results.md) · [按 K 下载](models/README.md) · [统一模型索引](models/index.csv)
+
+## 报告与文件核验
+
+- 第 6.2 节和图 6 使用七法实验。附录 A.3 指向[七法实验提交 `be6cb0c4f90d`](https://github.com/tonychengcjh/project2-moe-sdf/commit/be6cb0c4f90d8aec18db6c9ebc02058dc413abfa)，附录范围表列出 455 项训练和 13,650 条几何记录。原有法向感知精炼实验单独计数。
+- 将该提交导出到独立目录，再从总账重建五个 ZIP 和统一索引。六份文件的 SHA-256 与原件一致。455 个模型的锚点和归一化法向与归档逐项相符。
+- 合并 M4 训练的 368 项和 M5 训练的 87 项后，六项测试指标逐值相同，45,500 轮训练历史和权重保留原字节。[统一归档的验证结果](models/checks.json) · [原始归档索引](model_index.csv) · [正文数字复核](neural/report_claims.json)
 
 ## 审查依据与分工口径
 
