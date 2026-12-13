@@ -1,5 +1,13 @@
 # Role 5 · Expert anchor sampling
 
+## Latest results · 13 December 2026
+
+[Phase 4 report and report-ready English paragraph](phase4/README.md) · [Coverage versus trained SDF error](phase4/coverage_and_test_mae.pdf) · [Reproduction](phase4/复现说明.md) · [Coverage guarantee](phase4/理论说明.md)
+
+Phase 4 tests 11 Thingi10K shapes using 30 new sampling seeds and extends the seed-42, 100-epoch MoE comparison from four to all eleven shapes. With 128 anchors, FPS reduces the maximum independent surface-probe distance by 45.5% at equal budget. Even against 256 random anchors, 128 FPS anchors reduce the maximum probe distance by 26.4%. The report gives the separate end-to-end MAE comparison for every shape.
+
+## Earlier experiments
+
 Random and farthest-point sampling experiments for the Thingi10K MoE-SDF models. The original experiments used Apple MPS and team baseline commit `c8d6e9ed0253ce537087714d6c7163b1978822dc`. Use the team environment and preprocessed datasets under the repository root. The optional MLP comparison expects the archived `moe-sdf-local` handoff there as well.
 
 Run these commands from this directory after activating the project environment. Keep each phase’s generated records for the next phase.

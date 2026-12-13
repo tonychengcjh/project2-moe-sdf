@@ -1,0 +1,125 @@
+{
+  "count": 22,
+  "metrics": [
+    "mae",
+    "mse",
+    "mae_uniform",
+    "mae_near_small_sigma",
+    "mae_near_large_sigma",
+    "mae_near"
+  ],
+  "tolerance": 1e-06,
+  "max_abs_diff": 0.0,
+  "runs": [
+    {
+      "shape": "100028",
+      "method": "fps",
+      "max_abs_diff": 0.0
+    },
+    {
+      "shape": "100028",
+      "method": "random",
+      "max_abs_diff": 0.0
+    },
+    {
+      "shape": "101636",
+      "method": "fps",
+      "max_abs_diff": 0.0
+    },
+    {
+      "shape": "101636",
+      "method": "random",
+      "max_abs_diff": 0.0
+    },
+    {
+      "shape": "48495",
+      "method": "fps",
+      "max_abs_diff": 0.0
+    },
+    {
+      "shape": "48495",
+      "method": "random",
+      "max_abs_diff": 0.0
+    },
+    {
+      "shape": "509312",
+      "method": "fps",
+      "max_abs_diff": 0.0
+    },
+    {
+      "shape": "509312",
+      "method": "random",
+      "max_abs_diff": 0.0
+    },
+    {
+      "shape": "1336194",
+      "method": "random",
+      "max_abs_diff": 0.0
+    },
+    {
+      "shape": "49208",
+      "method": "random",
+      "max_abs_diff": 0.0
+    },
+    {
+      "shape": "255522",
+      "method": "random",
+      "max_abs_diff": 0.0
+    },
+    {
+      "shape": "101341",
+      "method": "random",
+      "max_abs_diff": 0.0
+    },
+    {
+      "shape": "789077",
+      "method": "random",
+      "max_abs_diff": 0.0
+    },
+    {
+      "shape": "101341",
+      "method": "fps",
+      "max_abs_diff": 0.0
+    },
+    {
+      "shape": "66479",
+      "method": "random",
+      "max_abs_diff": 0.0
+    },
+    {
+      "shape": "66479",
+      "method": "fps",
+      "max_abs_diff": 0.0
+    },
+    {
+      "shape": "49208",
+      "method": "fps",
+      "max_abs_diff": 0.0
+    },
+    {
+      "shape": "255522",
+      "method": "fps",
+      "max_abs_diff": 0.0
+    },
+    {
+      "shape": "1336194",
+      "method": "fps",
+      "max_abs_diff": 0.0
+    },
+    {
+      "shape": "278455",
+      "method": "fps",
+      "max_abs_diff": 0.0
+    },
+    {
+      "shape": "789077",
+      "method": "fps",
+      "max_abs_diff": 0.0
+    },
+    {
+      "shape": "278455",
+      "method": "random",
+      "max_abs_diff": 0.0
+    }
+  ]
+}

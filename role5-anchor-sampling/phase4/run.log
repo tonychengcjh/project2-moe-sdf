@@ -1,0 +1,30 @@
+thingi10k_100028_seed42_5115a703c3: completed 180 observations
+thingi10k_101341_seed42_516c9f6309: completed 180 observations
+thingi10k_101636_seed42_97811d2863: completed 180 observations
+thingi10k_1336194_seed42_871f9b6d12: completed 180 observations
+thingi10k_255522_seed42_4c3e259812: completed 180 observations
+thingi10k_278455_seed42_a3209752d1: completed 180 observations
+thingi10k_48495_seed42_8116fda9ad: completed 180 observations
+thingi10k_49208_seed42_36cfc39eb8: completed 180 observations
+thingi10k_509312_seed42_206717ff18: completed 180 observations
+thingi10k_66479_seed42_f0725f0ddc: completed 180 observations
+thingi10k_789077_seed42_83556056b8: completed 180 observations
+  k         metric   random      fps  shapes  shape_wins  seed_wins  pairs  reduction_pct
+ 64  candidate_max 0.306805 0.171330      11          11        330    330      44.156502
+ 64 plane_near_mae 0.033028 0.027689      11          10        275    330      16.163465
+ 64 plane_test_mae 0.125524 0.104777      11           9        252    330      16.528410
+ 64      probe_max 0.311348 0.179731      11          11        330    330      42.273280
+ 64     probe_mean 0.109214 0.088097      11          11        330    330      19.335623
+ 64      probe_p95 0.212850 0.141750      11          11        330    330      33.403742
+128  candidate_max 0.232108 0.118168      11          11        330    330      49.089112
+128 plane_near_mae 0.022436 0.018937      11          10        289    330      15.595884
+128 plane_test_mae 0.096218 0.084269      11           9        236    330      12.418477
+128      probe_max 0.236303 0.128836      11          11        330    330      45.478337
+128     probe_mean 0.078065 0.062853      11          11        330    330      19.485762
+128      probe_p95 0.150735 0.099742      11          11        330    330      33.830069
+256  candidate_max 0.170964 0.082358      11          11        330    330      51.827170
+256 plane_near_mae 0.015136 0.012541      11          11        314    330      17.147995
+256 plane_test_mae 0.073036 0.066988      11           8        227    330       8.281276
+256      probe_max 0.174957 0.095673      11          11        330    330      45.315951
+256     probe_mean 0.056363 0.045603      11          11        330    330      19.089713
+256      probe_p95 0.107363 0.072148      11          11        330    330      32.800532
