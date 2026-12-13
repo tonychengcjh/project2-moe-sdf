@@ -1,0 +1,340 @@
+PID 79463, started 2026-12-13 14:35:52 +0800
+Preflight OK; 56/260 complete
+START 48495_K32_s42_fps
+DONE 48495_K32_s42_fps: MAE=0.00398265, restored delta=0, 16.1s
+Verified 57/260
+START 48495_K512_s42_fps
+DONE 48495_K512_s42_fps: MAE=0.00185105, restored delta=0, 178.2s
+Verified 58/260
+START 48495_K32_s42_random
+DONE 48495_K32_s42_random: MAE=0.00310438, restored delta=0, 16.2s
+Verified 59/260
+START 48495_K32_s42_poisson
+DONE 48495_K32_s42_poisson: MAE=0.00417656, restored delta=0, 15.9s
+Verified 60/260
+START 48495_K32_s42_d2
+DONE 48495_K32_s42_d2: MAE=0.00402371, restored delta=0, 15.9s
+Verified 61/260
+START 49208_K32_s42_random
+DONE 49208_K32_s42_random: MAE=0.00382237, restored delta=0, 15.8s
+Verified 62/260
+START 49208_K32_s42_fps
+DONE 49208_K32_s42_fps: MAE=0.00437148, restored delta=0, 16.0s
+Verified 63/260
+START 49208_K32_s42_poisson
+DONE 49208_K32_s42_poisson: MAE=0.00419056, restored delta=0, 16.3s
+Verified 64/260
+START 49208_K32_s42_d2
+DONE 49208_K32_s42_d2: MAE=0.00394976, restored delta=0, 16.3s
+Verified 65/260
+START 66479_K32_s42_random
+DONE 66479_K32_s42_random: MAE=0.00354543, restored delta=0, 16.0s
+Verified 66/260
+START 66479_K32_s42_fps
+DONE 66479_K32_s42_fps: MAE=0.00425914, restored delta=0, 15.8s
+Verified 67/260
+START 66479_K32_s42_poisson
+DONE 66479_K32_s42_poisson: MAE=0.00363707, restored delta=0, 16.6s
+Verified 68/260
+START 66479_K32_s42_d2
+DONE 66479_K32_s42_d2: MAE=0.00416373, restored delta=0, 16.6s
+Verified 69/260
+START 100028_K32_s42_random
+DONE 100028_K32_s42_random: MAE=0.00313042, restored delta=0, 15.8s
+Verified 70/260
+START 100028_K32_s42_fps
+DONE 100028_K32_s42_fps: MAE=0.00417745, restored delta=0, 16.8s
+Verified 71/260
+START 100028_K32_s42_poisson
+DONE 100028_K32_s42_poisson: MAE=0.00412757, restored delta=0, 16.8s
+Verified 72/260
+START 100028_K32_s42_d2
+PID 80494, started 2026-12-13 14:45:56 +0800
+Preflight OK; 72/260 complete
+START 100028_K32_s42_d2
+DONE 100028_K32_s42_d2: MAE=0.00367507, restored delta=0, 16.2s
+Verified 73/260
+START 101636_K32_s42_random
+DONE 101636_K32_s42_random: MAE=0.00121068, restored delta=0, 16.6s
+Verified 74/260
+START 101636_K32_s42_fps
+DONE 101636_K32_s42_fps: MAE=0.00143114, restored delta=0, 16.0s
+Verified 75/260
+START 101636_K32_s42_poisson
+DONE 101636_K32_s42_poisson: MAE=0.00140008, restored delta=0, 16.5s
+Verified 76/260
+START 101636_K32_s42_d2
+DONE 101636_K32_s42_d2: MAE=0.00141920, restored delta=0, 16.8s
+Verified 77/260
+START 509312_K32_s42_random
+DONE 509312_K32_s42_random: MAE=0.01064649, restored delta=0, 16.7s
+Verified 78/260
+START 509312_K32_s42_fps
+DONE 509312_K32_s42_fps: MAE=0.01144917, restored delta=0, 16.4s
+Verified 79/260
+START 509312_K32_s42_poisson
+DONE 509312_K32_s42_poisson: MAE=0.01153521, restored delta=0, 17.2s
+Verified 80/260
+START 509312_K32_s42_d2
+DONE 509312_K32_s42_d2: MAE=0.01085711, restored delta=0, 16.7s
+Verified 81/260
+START 1336194_K32_s42_random
+DONE 1336194_K32_s42_random: MAE=0.00425684, restored delta=0, 17.1s
+Verified 82/260
+START 1336194_K32_s42_fps
+DONE 1336194_K32_s42_fps: MAE=0.00416809, restored delta=0, 16.7s
+Verified 83/260
+START 1336194_K32_s42_poisson
+DONE 1336194_K32_s42_poisson: MAE=0.00470723, restored delta=0, 16.2s
+Verified 84/260
+START 1336194_K32_s42_d2
+DONE 1336194_K32_s42_d2: MAE=0.00456115, restored delta=0, 16.3s
+Verified 85/260
+START a1017765200c668c6ecd5ddc73f570a8_K32_s42_random
+DONE a1017765200c668c6ecd5ddc73f570a8_K32_s42_random: MAE=0.00636809, restored delta=0, 19.3s
+Verified 86/260
+START a1017765200c668c6ecd5ddc73f570a8_K32_s42_fps
+DONE a1017765200c668c6ecd5ddc73f570a8_K32_s42_fps: MAE=0.00596893, restored delta=0, 21.4s
+Verified 87/260
+START a1017765200c668c6ecd5ddc73f570a8_K32_s42_poisson
+DONE a1017765200c668c6ecd5ddc73f570a8_K32_s42_poisson: MAE=0.00612710, restored delta=0, 42.4s
+Verified 88/260
+START a1017765200c668c6ecd5ddc73f570a8_K32_s42_d2
+DONE a1017765200c668c6ecd5ddc73f570a8_K32_s42_d2: MAE=0.00618880, restored delta=0, 25.9s
+Verified 89/260
+START f672eccfe1739e962dcf15e1dea29cf0_K32_s42_random
+DONE f672eccfe1739e962dcf15e1dea29cf0_K32_s42_random: MAE=0.00700409, restored delta=0, 31.2s
+Verified 90/260
+START f672eccfe1739e962dcf15e1dea29cf0_K32_s42_fps
+DONE f672eccfe1739e962dcf15e1dea29cf0_K32_s42_fps: MAE=0.00819851, restored delta=0, 17.5s
+Verified 91/260
+START f672eccfe1739e962dcf15e1dea29cf0_K32_s42_poisson
+DONE f672eccfe1739e962dcf15e1dea29cf0_K32_s42_poisson: MAE=0.00737466, restored delta=0, 16.9s
+Verified 92/260
+START f672eccfe1739e962dcf15e1dea29cf0_K32_s42_d2
+DONE f672eccfe1739e962dcf15e1dea29cf0_K32_s42_d2: MAE=0.00761930, restored delta=0, 17.5s
+Verified 93/260
+START 48495_K64_s42_random
+DONE 48495_K64_s42_random: MAE=0.00273541, restored delta=0, 25.8s
+Verified 94/260
+START 48495_K64_s42_fps
+DONE 48495_K64_s42_fps: MAE=0.00280433, restored delta=0, 25.1s
+Verified 95/260
+START 48495_K64_s42_poisson
+DONE 48495_K64_s42_poisson: MAE=0.00323740, restored delta=0, 24.4s
+Verified 96/260
+START 48495_K64_s42_d2
+DONE 48495_K64_s42_d2: MAE=0.00285790, restored delta=0, 24.7s
+Verified 97/260
+START 49208_K64_s42_random
+DONE 49208_K64_s42_random: MAE=0.00292333, restored delta=0, 24.2s
+Verified 98/260
+START 49208_K64_s42_fps
+DONE 49208_K64_s42_fps: MAE=0.00332067, restored delta=0, 23.6s
+Verified 99/260
+START 49208_K64_s42_poisson
+DONE 49208_K64_s42_poisson: MAE=0.00312394, restored delta=0, 23.7s
+Verified 100/260
+START 49208_K64_s42_d2
+DONE 49208_K64_s42_d2: MAE=0.00315085, restored delta=0, 25.9s
+Verified 101/260
+START 101636_K64_s42_random
+DONE 101636_K64_s42_random: MAE=0.00110446, restored delta=0, 26.0s
+Verified 102/260
+START 101636_K64_s42_fps
+DONE 101636_K64_s42_fps: MAE=0.00097914, restored delta=0, 26.0s
+Verified 103/260
+START 101636_K64_s42_poisson
+DONE 101636_K64_s42_poisson: MAE=0.00097863, restored delta=0, 25.0s
+Verified 104/260
+START 101636_K64_s42_d2
+DONE 101636_K64_s42_d2: MAE=0.00106893, restored delta=0, 24.6s
+Verified 105/260
+START 509312_K64_s42_random
+DONE 509312_K64_s42_random: MAE=0.00878976, restored delta=0, 25.4s
+Verified 106/260
+START 509312_K64_s42_fps
+DONE 509312_K64_s42_fps: MAE=0.00928449, restored delta=0, 24.5s
+Verified 107/260
+START 509312_K64_s42_poisson
+DONE 509312_K64_s42_poisson: MAE=0.00957783, restored delta=0, 24.0s
+Verified 108/260
+START 509312_K64_s42_d2
+DONE 509312_K64_s42_d2: MAE=0.00915643, restored delta=0, 24.2s
+Verified 109/260
+START a1017765200c668c6ecd5ddc73f570a8_K64_s42_random
+DONE a1017765200c668c6ecd5ddc73f570a8_K64_s42_random: MAE=0.00540832, restored delta=0, 25.5s
+Verified 110/260
+START a1017765200c668c6ecd5ddc73f570a8_K64_s42_fps
+DONE a1017765200c668c6ecd5ddc73f570a8_K64_s42_fps: MAE=0.00544437, restored delta=0, 26.3s
+Verified 111/260
+START a1017765200c668c6ecd5ddc73f570a8_K64_s42_poisson
+DONE a1017765200c668c6ecd5ddc73f570a8_K64_s42_poisson: MAE=0.00606903, restored delta=0, 25.5s
+Verified 112/260
+START a1017765200c668c6ecd5ddc73f570a8_K64_s42_d2
+DONE a1017765200c668c6ecd5ddc73f570a8_K64_s42_d2: MAE=0.00529206, restored delta=0, 24.9s
+Verified 113/260
+START f672eccfe1739e962dcf15e1dea29cf0_K64_s42_random
+DONE f672eccfe1739e962dcf15e1dea29cf0_K64_s42_random: MAE=0.00655919, restored delta=0, 25.3s
+Verified 114/260
+START f672eccfe1739e962dcf15e1dea29cf0_K64_s42_fps
+DONE f672eccfe1739e962dcf15e1dea29cf0_K64_s42_fps: MAE=0.00630956, restored delta=0, 25.5s
+Verified 115/260
+START f672eccfe1739e962dcf15e1dea29cf0_K64_s42_poisson
+DONE f672eccfe1739e962dcf15e1dea29cf0_K64_s42_poisson: MAE=0.00644378, restored delta=0, 23.6s
+Verified 116/260
+START f672eccfe1739e962dcf15e1dea29cf0_K64_s42_d2
+DONE f672eccfe1739e962dcf15e1dea29cf0_K64_s42_d2: MAE=0.00634768, restored delta=0, 24.2s
+Verified 117/260
+START 49208_K256_s42_random
+DONE 49208_K256_s42_random: MAE=0.00240194, restored delta=0, 89.8s
+Verified 118/260
+START 49208_K256_s42_fps
+DONE 49208_K256_s42_fps: MAE=0.00245524, restored delta=0, 84.1s
+Verified 119/260
+START 49208_K256_s42_poisson
+DONE 49208_K256_s42_poisson: MAE=0.00253251, restored delta=0, 84.3s
+Verified 120/260
+START 49208_K256_s42_d2
+DONE 49208_K256_s42_d2: MAE=0.00237322, restored delta=0, 86.5s
+Verified 121/260
+START 100028_K256_s42_poisson
+DONE 100028_K256_s42_poisson: MAE=0.00170272, restored delta=0, 90.0s
+Verified 122/260
+START 100028_K256_s42_d2
+DONE 100028_K256_s42_d2: MAE=0.00180435, restored delta=0, 85.3s
+Verified 123/260
+START 101636_K256_s42_random
+DONE 101636_K256_s42_random: MAE=0.00060870, restored delta=0, 84.8s
+Verified 124/260
+START 101636_K256_s42_fps
+DONE 101636_K256_s42_fps: MAE=0.00044415, restored delta=0, 84.5s
+Verified 125/260
+START 101636_K256_s42_poisson
+DONE 101636_K256_s42_poisson: MAE=0.00046360, restored delta=0, 87.6s
+Verified 126/260
+START 101636_K256_s42_d2
+DONE 101636_K256_s42_d2: MAE=0.00055120, restored delta=0, 86.9s
+Verified 127/260
+START 509312_K256_s42_random
+DONE 509312_K256_s42_random: MAE=0.00508690, restored delta=0, 90.4s
+Verified 128/260
+START 509312_K256_s42_fps
+DONE 509312_K256_s42_fps: MAE=0.00451380, restored delta=0, 87.4s
+Verified 129/260
+START 509312_K256_s42_poisson
+DONE 509312_K256_s42_poisson: MAE=0.00470872, restored delta=0, 86.2s
+Verified 130/260
+START 509312_K256_s42_d2
+DONE 509312_K256_s42_d2: MAE=0.00472347, restored delta=0, 87.4s
+Verified 131/260
+START a1017765200c668c6ecd5ddc73f570a8_K256_s42_random
+DONE a1017765200c668c6ecd5ddc73f570a8_K256_s42_random: MAE=0.00451595, restored delta=0, 86.8s
+Verified 132/260
+START a1017765200c668c6ecd5ddc73f570a8_K256_s42_fps
+DONE a1017765200c668c6ecd5ddc73f570a8_K256_s42_fps: MAE=0.00442791, restored delta=0, 85.5s
+Verified 133/260
+START a1017765200c668c6ecd5ddc73f570a8_K256_s42_poisson
+DONE a1017765200c668c6ecd5ddc73f570a8_K256_s42_poisson: MAE=0.00477856, restored delta=0, 87.9s
+Verified 134/260
+START a1017765200c668c6ecd5ddc73f570a8_K256_s42_d2
+DONE a1017765200c668c6ecd5ddc73f570a8_K256_s42_d2: MAE=0.00481553, restored delta=0, 87.3s
+Verified 135/260
+START f672eccfe1739e962dcf15e1dea29cf0_K256_s42_random
+DONE f672eccfe1739e962dcf15e1dea29cf0_K256_s42_random: MAE=0.00510945, restored delta=0, 86.0s
+Verified 136/260
+START f672eccfe1739e962dcf15e1dea29cf0_K256_s42_fps
+DONE f672eccfe1739e962dcf15e1dea29cf0_K256_s42_fps: MAE=0.00472693, restored delta=0, 88.7s
+Verified 137/260
+START f672eccfe1739e962dcf15e1dea29cf0_K256_s42_poisson
+DONE f672eccfe1739e962dcf15e1dea29cf0_K256_s42_poisson: MAE=0.00496884, restored delta=0, 88.9s
+Verified 138/260
+START f672eccfe1739e962dcf15e1dea29cf0_K256_s42_d2
+DONE f672eccfe1739e962dcf15e1dea29cf0_K256_s42_d2: MAE=0.00479086, restored delta=0, 87.7s
+Verified 139/260
+START 48495_K512_s42_random
+DONE 48495_K512_s42_random: MAE=0.00204353, restored delta=0, 171.1s
+Verified 140/260
+START 48495_K512_s42_poisson
+DONE 48495_K512_s42_poisson: MAE=0.00193295, restored delta=0, 178.0s
+Verified 141/260
+START 48495_K512_s42_d2
+DONE 48495_K512_s42_d2: MAE=0.00187209, restored delta=0, 169.1s
+Verified 142/260
+START 49208_K512_s42_random
+DONE 49208_K512_s42_random: MAE=0.00218497, restored delta=0, 165.7s
+Verified 143/260
+START 49208_K512_s42_fps
+DONE 49208_K512_s42_fps: MAE=0.00202278, restored delta=0, 164.8s
+Verified 144/260
+START 49208_K512_s42_poisson
+DONE 49208_K512_s42_poisson: MAE=0.00202348, restored delta=0, 172.4s
+Verified 145/260
+START 49208_K512_s42_d2
+DONE 49208_K512_s42_d2: MAE=0.00199515, restored delta=0, 279.9s
+Verified 146/260
+START 101636_K512_s42_random
+DONE 101636_K512_s42_random: MAE=0.00045502, restored delta=0, 243.8s
+Verified 147/260
+START 101636_K512_s42_fps
+DONE 101636_K512_s42_fps: MAE=0.00032805, restored delta=0, 187.0s
+Verified 148/260
+START 101636_K512_s42_poisson
+DONE 101636_K512_s42_poisson: MAE=0.00030759, restored delta=0, 180.5s
+Verified 149/260
+START 101636_K512_s42_d2
+DONE 101636_K512_s42_d2: MAE=0.00039113, restored delta=0, 182.9s
+Verified 150/260
+START 509312_K512_s42_random
+DONE 509312_K512_s42_random: MAE=0.00435322, restored delta=0, 175.6s
+Verified 151/260
+START 509312_K512_s42_fps
+DONE 509312_K512_s42_fps: MAE=0.00412028, restored delta=0, 175.1s
+Verified 152/260
+START 509312_K512_s42_poisson
+DONE 509312_K512_s42_poisson: MAE=0.00403443, restored delta=0, 169.3s
+Verified 153/260
+START 509312_K512_s42_d2
+RESUME 2026-12-13T17:21:35.602115+08:00 assigned_local.csv
+PID 84015, started 2026-12-13 17:21:36 +0800
+Preflight OK; 153/260 complete
+START 509312_K512_s42_d2
+DONE 509312_K512_s42_d2: MAE=0.00403863, restored delta=0, 196.2s
+Verified 154/260
+START 1336194_K512_s42_random
+DONE 1336194_K512_s42_random: MAE=0.00264138, restored delta=0, 180.0s
+Verified 155/260
+START 1336194_K512_s42_fps
+DONE 1336194_K512_s42_fps: MAE=0.00262775, restored delta=0, 168.1s
+Verified 156/260
+START 1336194_K512_s42_poisson
+DONE 1336194_K512_s42_poisson: MAE=0.00247445, restored delta=0, 167.9s
+Verified 157/260
+START 1336194_K512_s42_d2
+DONE 1336194_K512_s42_d2: MAE=0.00251482, restored delta=0, 167.7s
+Verified 158/260
+START a1017765200c668c6ecd5ddc73f570a8_K512_s42_random
+DONE a1017765200c668c6ecd5ddc73f570a8_K512_s42_random: MAE=0.00397765, restored delta=0, 167.3s
+Verified 159/260
+START a1017765200c668c6ecd5ddc73f570a8_K512_s42_fps
+DONE a1017765200c668c6ecd5ddc73f570a8_K512_s42_fps: MAE=0.00357235, restored delta=0, 167.6s
+Verified 160/260
+START a1017765200c668c6ecd5ddc73f570a8_K512_s42_poisson
+DONE a1017765200c668c6ecd5ddc73f570a8_K512_s42_poisson: MAE=0.00396629, restored delta=0, 167.2s
+Verified 161/260
+START a1017765200c668c6ecd5ddc73f570a8_K512_s42_d2
+DONE a1017765200c668c6ecd5ddc73f570a8_K512_s42_d2: MAE=0.00369388, restored delta=0, 169.6s
+Verified 162/260
+START f672eccfe1739e962dcf15e1dea29cf0_K512_s42_random
+DONE f672eccfe1739e962dcf15e1dea29cf0_K512_s42_random: MAE=0.00411562, restored delta=0, 166.6s
+Verified 163/260
+START f672eccfe1739e962dcf15e1dea29cf0_K512_s42_fps
+DONE f672eccfe1739e962dcf15e1dea29cf0_K512_s42_fps: MAE=0.00383252, restored delta=0, 165.8s
+Verified 164/260
+START f672eccfe1739e962dcf15e1dea29cf0_K512_s42_poisson
+DONE f672eccfe1739e962dcf15e1dea29cf0_K512_s42_poisson: MAE=0.00411405, restored delta=0, 165.3s
+Verified 165/260
+START f672eccfe1739e962dcf15e1dea29cf0_K512_s42_d2
+DONE f672eccfe1739e962dcf15e1dea29cf0_K512_s42_d2: MAE=0.00418985, restored delta=0, 165.9s
+Verified 166/260
+Local assignment complete: 94/94; 166/260 cells available on this machine

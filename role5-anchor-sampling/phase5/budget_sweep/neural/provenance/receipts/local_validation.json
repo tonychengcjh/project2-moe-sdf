@@ -1,0 +1,21 @@
+{
+  "actual_local_cells": 173,
+  "completion_sha256": "788c960536e426ad8127f2e76b346aaf4218a89c9d17601333915084f49b7381",
+  "epochs_per_cell": 100,
+  "evaluation_backend": "mps",
+  "evaluation_torch": "2.15.0",
+  "held_out_test_queries_per_shape": 8192,
+  "max_test_difference": 0.0,
+  "max_validation_difference": 0.0,
+  "sampler_sha256": "1fa4bfaf8020c5544017e3e76ba1db65f8bc242e91bb29110061e7357c517661",
+  "source_sha256": {
+    "src/models.py": "fcd63e8ed687409c60b965d0c61fdaa701e28601b17c8d60c4645d4da31ac838",
+    "src/run_sweep.py": "29809233a1bc7c6de652b4ec8a843561be2f05d7b82bbcb4f9a5ae363a5ff82b",
+    "src/train.py": "579b49268592cd7d999a04e65f6b0b277c89543f157fb8aed62a1e9481c59765"
+  },
+  "table_sha256": "26d20feee6489fba7f42cd4abb979f3bf776bdbdf6f6cee436fba595e4363a8b",
+  "testing_tolerance_abs": 1e-06,
+  "training_seed": 42,
+  "validation_queries_per_shape": 8192,
+  "verification_script_sha256": "adccadc7be22969838c30117dee28a78ac575718b47b26298d48ea66267c4fae"
+}

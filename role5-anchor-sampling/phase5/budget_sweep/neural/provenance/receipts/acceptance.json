@@ -1,0 +1,24 @@
+{
+  "archive_sha256": "0a7bc35cbcf14e24c6b31713ad662414c6ad9d6073e0a907be0b1a464962bcbd",
+  "assignment_sha256": "ccefa12b46ee605434d5a0db3afc06c75ad7282b63878d6eeedc07e8f2ebcd32",
+  "torch_version": "2.15.0",
+  "evaluation_platform": "macOS-26.5.2-arm64-arm-64bit",
+  "evaluation_backend": "mps",
+  "verified_formal": 87,
+  "verified_calibration": 1,
+  "local_overlap_checked": true,
+  "score_tolerance": 1e-06,
+  "source_hashes": {
+    "src/models.py": "fcd63e8ed687409c60b965d0c61fdaa701e28601b17c8d60c4645d4da31ac838",
+    "src/train.py": "579b49268592cd7d999a04e65f6b0b277c89543f157fb8aed62a1e9481c59765",
+    "src/run_sweep.py": "29809233a1bc7c6de652b4ec8a843561be2f05d7b82bbcb4f9a5ae363a5ff82b"
+  },
+  "sampler_sha256": "1fa4bfaf8020c5544017e3e76ba1db65f8bc242e91bb29110061e7357c517661",
+  "runner_sha256": "aa0c09974066d22c241b5d2841642e9d9f99fe426ba794f1e95c49b284b3778d",
+  "calibration_note": "The 1e-6 tolerance checks re-evaluation of the SAME weights; independent training differences are reported separately and are not an equivalence test.",
+  "source_interpretation": "Independent MPS re-evaluation of returned weights. Training hardware and software remain separately recorded. Calibration cells are not formal replicates.",
+  "verified_tables_sha256": {
+    "verified_formal.csv": "86ee90cb0dab22cbb8c2c77a3c305bcd7d01aacb7d5bc3e48e8880bae221e91d",
+    "verified_calibration.csv": "c556e7c51de8b439776c77d799a077ce56f5cbd69423358f1dfdc8068fccd8e3"
+  }
+}

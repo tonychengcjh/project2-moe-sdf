@@ -1,0 +1,40 @@
+{
+  "cells": 260,
+  "shapes": 13,
+  "budgets": [
+    32,
+    64,
+    128,
+    256,
+    512
+  ],
+  "methods": [
+    "random",
+    "d2",
+    "poisson",
+    "fps"
+  ],
+  "seed": 42,
+  "epochs_per_fit": 100,
+  "source_counts": {
+    "budget_sweep": 117,
+    "friend_mps_reverified": 87,
+    "phase5": 52,
+    "phase1_reverified": 4
+  },
+  "assignment_counts": {
+    "assigned_local": 94,
+    "returned_friend": 87,
+    "before_split": 72,
+    "taken_over_locally": 7
+  },
+  "training_machine_counts": {
+    "Apple M4": 173,
+    "Apple M5": 87
+  },
+  "evaluation_machine_counts": {
+    "Apple M4": 260
+  },
+  "ledger_sha256": "00fb0227a8d0e69782830ec7cf6a3509aa6f9e1ea5a20faa75d02e9161f88dfd",
+  "averaging": "One observation per shape, method, and K. Relative changes average within-shape ratios."
+}

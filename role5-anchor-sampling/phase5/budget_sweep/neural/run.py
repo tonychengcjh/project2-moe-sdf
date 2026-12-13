@@ -41,11 +41,33 @@ def row(shape, k, method, source, metrics):
                 uniform_mae=float(metrics["mae_uniform"]))
 
 
+def read_assignment(path, samples):
+    jobs=set()
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        for rec in csv.DictReader(f):
+            shape=rec.get("shape") or rec.get("shape_id")
+            k=int(rec.get("k") or rec["K"])
+            method=rec["method"]
+            job=(shape,k,method)
+            if shape not in samples or k not in BUDGETS or method not in METHODS or job in jobs:
+                raise ValueError(f"Invalid or duplicated assignment row: {job}")
+            if "seed" in rec and int(rec["seed"])!=42:
+                raise ValueError(f"Unexpected seed for {job}")
+            if "epochs" in rec and int(rec["epochs"])!=100:
+                raise ValueError(f"Unexpected epoch budget for {job}")
+            jobs.add(job)
+    if not jobs:
+        raise ValueError("Empty assignment")
+    return jobs
+
+
 def main():
     p=argparse.ArgumentParser()
     for arg in ("repo", "processed", "out", "phase1_fits"):
         p.add_argument("--"+arg, type=Path, required=True)
     p.add_argument("--phase5-runs", type=Path, default=PHASE/"neural/runs.csv")
+    p.add_argument("--assignment", type=Path, required=True,
+                   help="Only these (shape, k, method) cells may be newly trained")
     args=p.parse_args()
     repo=args.repo.resolve()
     out=args.out.resolve()
@@ -69,6 +91,12 @@ def main():
         assert shape not in samples and all(hashlib.sha256(data[key].tobytes()).hexdigest()==v for key,v in meta["array_sha256"].items())
         samples[shape]=(data,meta["array_sha256"],version)
     assert len(samples)==13
+    assigned=read_assignment(args.assignment,samples)
+    binding=out/"assigned_cells.json"
+    signature=dict(sha256=phase5.sha(args.assignment),cells=[list(x) for x in sorted(assigned)])
+    if binding.exists() and load_json(binding)!=signature:
+        raise ValueError("Assignment differs from the persisted list in this output directory")
+    phase5.write(binding,signature)
     rows={}
     with args.phase5_runs.open() as f:
         for r in csv.DictReader(f):
@@ -98,6 +126,8 @@ def main():
         write_csv(out/"runs.csv",[rows[k] for k in sorted(rows)])
         phase5.write(out/"progress.json",dict(completed=len(rows),target=260,reused=56,
                     new_completed=len(rows)-56,remaining=260-len(rows),pid=os.getpid(),
+                    assigned_target=len(assigned),assigned_completed=len(assigned.intersection(rows)),
+                    assigned_remaining=len(assigned.difference(rows)),assignment_sha256=signature["sha256"],
                     updated_local=time.strftime("%Y-%m-%d %H:%M:%S %z")))
     # Prior completed fits survive interruptions. Verify their files through run_one.
     predict=train.predict
@@ -119,7 +149,7 @@ def main():
     order.extend((shape,k,m) for k in (32,64,256,512) for shape in samples for m in METHODS)
     for shape,k,method in order:
         key=(shape,k,method)
-        if key in rows:
+        if key in rows or key not in assigned:
             continue
         data,hashes,version=samples[shape]
         train.predict=predict if k<512 else lambda model,x,device: predict(model,x,device,batch_size=1024)
@@ -141,8 +171,9 @@ def main():
         rows[key]=row(*key,"budget_sweep",metrics["test"])
         persist()
         print(f"Verified {len(rows)}/260", flush=True)
-    assert len(rows)==260
-    print("Complete: 260/260 verified", flush=True)
+    assert assigned.issubset(rows)
+    print(f"Local assignment complete: {len(assigned)}/{len(assigned)}; "
+          f"{len(rows)}/260 cells available on this machine", flush=True)
 
 
 if __name__=="__main__":

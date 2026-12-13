@@ -1,0 +1,25 @@
+RESUME 2026-12-13T17:58:39.506567+08:00 assigned_takeover.csv
+PID 84898, started 2026-12-13 17:58:40 +0800
+Preflight OK; 56/260 complete
+START 66479_K512_s42_random
+DONE 66479_K512_s42_random: MAE=0.00249926, restored delta=0, 165.7s
+Verified 57/260
+START 66479_K512_s42_fps
+DONE 66479_K512_s42_fps: MAE=0.00217324, restored delta=0, 164.5s
+Verified 58/260
+START 66479_K512_s42_poisson
+DONE 66479_K512_s42_poisson: MAE=0.00226927, restored delta=0, 252.8s
+Verified 59/260
+START 789077_K512_s42_random
+DONE 789077_K512_s42_random: MAE=0.00210498, restored delta=0, 263.1s
+Verified 60/260
+START 789077_K512_s42_fps
+DONE 789077_K512_s42_fps: MAE=0.00256785, restored delta=0, 179.7s
+Verified 61/260
+START 789077_K512_s42_poisson
+DONE 789077_K512_s42_poisson: MAE=0.00238490, restored delta=0, 174.2s
+Verified 62/260
+START 789077_K512_s42_d2
+DONE 789077_K512_s42_d2: MAE=0.00210702, restored delta=0, 174.7s
+Verified 63/260
+Local assignment complete: 7/7; 63/260 cells available on this machine

@@ -32,7 +32,7 @@ FPS 在 K=64、128、256、512 四档的平均最坏距离最低。K=32 时 Pois
 
 切平面预测的等权平均测试 MAE 在 K=32–256 时以 FPS 最低；K=512 时 Poisson-disk sampling 略低。固定 K=128，按表 1 口径先对每个形状计算 $(\mathrm{FPS}-\mathrm{reference})/\mathrm{reference}$，再对形状等权平均。相对随机、D²、Poisson-disk sampling，变动依次为 -14.8%、-10.8%、-5.7%。[五档预算按表 1 口径的相对变化](table1_relative_changes.csv)
 
-分工指南第 9–11 页还要求衡量模型精度随 $K$ 的变化。完整网络训练后的 SDF 误差应在对应的训练实验中单独报告。
+分工指南第 9–11 页还要求衡量模型精度随 $K$ 的变化。四种方法和五档预算的完整网络训练结果见[训练后 SDF 误差曲线及分析](neural/results.md)，其中 260 个模型均训练 100 轮。
 
 **Figure caption.** Independent-probe covering radius (left) and held-out SDF error of the nearest-anchor tangent plane before training (right) versus anchor budget. Each point averages 30 sampling seeds per shape and then weights the 13 shapes equally. Lower is better in both panels.
 
