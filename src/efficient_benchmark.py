@@ -11,6 +11,8 @@ Subcommands (outputs in results/efficient_attention/)
               topk_reconstruction.csv
   favor_moe   post hoc FAVOR+ of the trained moe_mod_k256 attention (seed 42 per shape): total variation
               to the exact softmax and test MAE against r, and against a scaled sigma -> favor_posthoc.csv
+  fused       separable softmax query with fused logits vs the earlier [B, K, 3] form and the matched MLP,
+              timed in interleaved rounds (ratios are robust to thermal drift)  -> fused_logits.csv
   favor_var   variance exponent |u + v_j*|^2 of the positive random features at the top expert j*
               (relative MSE of one FAVOR+ weight = (exp(.) - 1) / r)      -> favor_variance.csv
   favor_sep   FAVOR+ swapped into the trained moe_sep_k256 checkpoints (train exact, deploy linear)
@@ -133,6 +135,38 @@ def scaling(expert_counts=(32, 64, 128, 256, 512, 1024, 2048), brute_limit=512):
     mlp_ms = frame[frame['model'] == 'mlp_matched_k256'].set_index('device')['query_ms']
     frame['over_mlp'] = frame['query_ms'] / frame['device'].map(mlp_ms)
     return write(frame, 'scaling.csv')
+
+
+def separable_unfused(model, x):
+    """The earlier separable softmax query: explicit [B, K, 3] differences and three mixtures."""
+    a = torch.softmax(model.attention_logits(x), dim=1)
+    normals, beta, readout = model.expert_tables()
+    return ((a @ normals) * x).sum(1, keepdim=True) - a @ beta[:, None] \
+        + ((a @ readout) * model.features(x)).sum(1, keepdim=True)
+
+
+def fused(expert_counts=(64, 256, 1024), rounds=7):
+    data, rows = timing_data(), []
+    for device in devices():
+        reference = build_model(dict(MOE_BASE, experts=256, distance_modulation=True, seed=42), data)
+        mlp = build_model(matched_mlp_config(count_parameters(reference), hidden_layers=3, activation='softplus'),
+                          data).to(device).eval()
+        x = torch.rand(BATCH, 3, device=device) * 2 - 1
+        for k in expert_counts:
+            sep = build_model(dict(MOE_BASE, experts=k, distance_modulation=True, seed=42, model='moe_sep'),
+                              data).to(device).eval()
+            calls = {'matched MLP': lambda: mlp(x), 'separable, unfused': lambda: separable_unfused(sep, x),
+                     'separable, fused': lambda: sep(x)}
+            times = {name: [] for name in calls}
+            for _ in range(rounds):
+                for name, fn in calls.items():
+                    times[name].append(median_ms(fn, device, repeats=10))
+            mlp_ms = float(np.median(times['matched MLP']))
+            for name, values in times.items():
+                rows.append({'device': device, 'experts': k, 'model': name, 'query_ms': float(np.median(values)),
+                             'over_mlp': float(np.median(values)) / mlp_ms})
+                print(device, k, name, f"{rows[-1]['query_ms']:.2f} ms ({rows[-1]['over_mlp']:.2f}x MLP)", flush=True)
+    return write(pd.DataFrame(rows), 'fused_logits.csv')
 
 
 # ---------------------------------------------------------------- post hoc top-k
@@ -326,7 +360,7 @@ def topk_recon(ks=(32,), device=None):
 
 
 COMMANDS = {'breakdown': breakdown, 'topk_recon': topk_recon, 'scaling': scaling, 'topk': topk, 'favor_moe': favor_moe,
-            'favor_var': favor_var, 'favor_sep': favor_sep, 'tables': tables}
+            'fused': fused, 'favor_var': favor_var, 'favor_sep': favor_sep, 'tables': tables}
 
 
 def main():

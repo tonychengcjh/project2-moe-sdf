@@ -1,0 +1,19 @@
+device,experts,model,query_ms,over_mlp
+cpu,64,matched MLP,3.85165,1
+cpu,64,"separable, unfused",6.51179,1.69065
+cpu,64,"separable, fused",4.32592,1.12313
+cpu,256,matched MLP,3.8061,1
+cpu,256,"separable, unfused",15.178,3.98779
+cpu,256,"separable, fused",6.8125,1.78989
+cpu,1024,matched MLP,4.54069,1
+cpu,1024,"separable, unfused",58.1594,12.8085
+cpu,1024,"separable, fused",16.9069,3.72341
+mps,64,matched MLP,1.1555,1
+mps,64,"separable, unfused",2.41523,2.0902
+mps,64,"separable, fused",1.60852,1.39206
+mps,256,matched MLP,1.1749,1
+mps,256,"separable, unfused",5.87658,5.00179
+mps,256,"separable, fused",2.24792,1.91329
+mps,1024,matched MLP,1.3891,1
+mps,1024,"separable, unfused",21.4516,15.4427
+mps,1024,"separable, fused",5.45904,3.9299

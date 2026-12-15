@@ -245,6 +245,19 @@ class SeparableMoESDF(nn.Module):
             logits = logits - dist2 / (2 * self.log_sigma.exp() ** 2)
         return logits
 
+    def fused_logits(self, x):
+        """attention_logits up to the per-query constant -|x|^2 / (2 sigma^2), which softmax cancels.
+
+        |x - p_j|^2 = |x|^2 - 2 x.p_j + |p_j|^2, so content and distance terms become one [B, d + 3] x
+        [d + 3, K] product plus a per-expert bias, without the [B, K, 3] difference tensor."""
+        q = self.query(x) / self.temperature
+        if not self.modulated:
+            return q @ self.keys.T
+        s2 = self.log_sigma.exp() ** 2
+        u = torch.cat([q, x / s2], dim=1)
+        v = torch.cat([self.keys, self.anchors], dim=1)
+        return torch.addmm(-self.anchors.pow(2).sum(1) / (2 * s2), u, v.T)
+
     # ------------------------------------------------ FAVOR+ attention
     def _query_vectors(self, x):
         q = self.query(x) / math.sqrt(self.temperature)
@@ -298,10 +311,11 @@ class SeparableMoESDF(nn.Module):
         if x.ndim != 2 or x.shape[1] != 3:
             raise ValueError(f'Expected queries of shape [B, 3], got {tuple(x.shape)}.')
         if self.mode == 'softmax':
-            a = self.attention(x)                                                   # [B, K]
+            a = torch.softmax(self.fused_logits(x), dim=1)                          # [B, K]
             normals, beta, readout = self.expert_tables()
-            return ((a @ normals) * x).sum(1, keepdim=True) - a @ beta[:, None] \
-                + ((a @ readout) * self.features(x)).sum(1, keepdim=True)
+            mixed = a @ torch.cat([normals, beta[:, None], readout], dim=1)         # [B, 3 + 1 + H + 1]
+            return (mixed[:, :3] * x).sum(1, keepdim=True) - mixed[:, 3:4] \
+                + (mixed[:, 4:] * self.features(x)).sum(1, keepdim=True)
         if self.training or self._cache is None:
             cache = self.precompute()
             if not self.training and not torch.is_grad_enabled():

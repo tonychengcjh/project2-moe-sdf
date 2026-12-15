@@ -54,6 +54,13 @@ class SeparableTests(unittest.TestCase):
             x = torch.rand(40, 3, dtype=torch.float64) * 2 - 1
             torch.testing.assert_close(model(x), direct_separable(model, x))
 
+    def test_fused_logits_differ_by_a_per_query_constant(self):
+        for modulated in (True, False):
+            model = small('moe_sep', distance_modulation=modulated, sigma_init=0.05)
+            x = torch.rand(40, 3, dtype=torch.float64) * 2 - 1
+            gap = model.attention_logits(x) - model.fused_logits(x)
+            torch.testing.assert_close(gap, gap[:, :1].expand_as(gap))
+
     def test_favor_cache_matches_its_explicit_weights(self):
         model = small('moe_favor', features=32).eval()
         x = torch.rand(40, 3, dtype=torch.float64) * 2 - 1
