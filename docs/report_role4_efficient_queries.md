@@ -1,5 +1,7 @@
 # Efficient queries for the MoE SDF (draft report section, role 4)
 
+Early draft. The final text is Section 7 and Appendix C of the team report, which also covers the fused-logit separable query and the measured variance exponent.
+
 Figures: `results/efficient_attention/*.png`. Tables: `results/efficient_attention/*.csv`. Full analysis: notebook 05.
 All timings are from one Apple M2 (8 GB), batch 8,192 queries, median of 20 synchronized calls.
 Accuracy is the mean over shapes of three-seed means (11 Thingi10K shapes and one ShapeNet airplane) unless stated otherwise.
