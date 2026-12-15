@@ -11,6 +11,8 @@ Subcommands (outputs in results/efficient_attention/)
               topk_reconstruction.csv
   favor_moe   post hoc FAVOR+ of the trained moe_mod_k256 attention (seed 42 per shape): total variation
               to the exact softmax and test MAE against r, and against a scaled sigma -> favor_posthoc.csv
+  favor_var   variance exponent |u + v_j*|^2 of the positive random features at the top expert j*
+              (relative MSE of one FAVOR+ weight = (exp(.) - 1) / r)      -> favor_variance.csv
   favor_sep   FAVOR+ swapped into the trained moe_sep_k256 checkpoints (train exact, deploy linear)
                                                                                     -> favor_swap.csv
   tables      merged accuracy / speed tables from the sweeps (needs the CSVs above) -> comparison.csv
@@ -213,6 +215,29 @@ def favor_moe(features=(16, 64, 256, 1024, 4096), scales=(1, 2, 4, 8, 16), devic
     return pd.DataFrame(rows)
 
 
+def favor_var(scales=(1, 2, 4, 8, 16), device='cpu', points=4096):
+    """Positive random features estimate exp(u.v) with relative variance (exp(|u + v|^2) - 1) / r
+    (Choromanski et al. 2021, Lemma 2). Record that exponent at each query's highest-weight expert."""
+    rows = []
+    runs = team_runs()
+    for run in runs[runs['seed'] == 42].itertuples():
+        model, _, data, _ = load_run(Path('.'), run.run_id, device)
+        x = torch.as_tensor(data['x_test'][:points], device=device)
+        with torch.no_grad():
+            for scale in scales:
+                sigma = model.log_sigma.exp() * scale
+                root = model.temperature ** 0.5
+                u = torch.cat([model.query(x) / root, x / sigma], 1)
+                v = torch.cat([model.keys / root, model.anchors / sigma], 1)
+                top = (u @ v.T - model.anchors.pow(2).sum(1) / (2 * sigma ** 2)).argmax(1)
+                e = (u + v[top]).pow(2).sum(1)
+                rows.append({'shape_id': run.shape_id, 'run_id': run.run_id, 'sigma_scale': scale,
+                             'sigma': float(sigma.detach()), 'exponent_median': float(e.median()),
+                             'exponent_p10': float(e.quantile(0.1)), 'exponent_p90': float(e.quantile(0.9))})
+    write(pd.DataFrame(rows), 'favor_variance.csv')
+    return pd.DataFrame(rows)
+
+
 def favor_sep(features=(16, 64, 128, 256, 512, 1024, 4096), device='cpu'):
     runs = pd.read_csv(SWEEP_RUNS, dtype={'shape_id': str, 'run_id': str})
     runs = runs[(runs['variant'] == 'moe_sep_k256') & (runs['status'] == 'ok')]
@@ -301,7 +326,7 @@ def topk_recon(ks=(32,), device=None):
 
 
 COMMANDS = {'breakdown': breakdown, 'topk_recon': topk_recon, 'scaling': scaling, 'topk': topk, 'favor_moe': favor_moe,
-            'favor_sep': favor_sep, 'tables': tables}
+            'favor_var': favor_var, 'favor_sep': favor_sep, 'tables': tables}
 
 
 def main():
