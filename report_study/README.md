@@ -15,9 +15,9 @@ The first command checks the geometric results, the twelve training logs and oth
 
 | Report evidence | Files |
 |---|---|
-| Figure 20 and Table 11, near-surface plane error | [165 measurements](anchor_check.csv), [refinement code](anchors.py), [figure](figures/refinement.pdf) |
-| Table 12, original random and FPS controls | [Three blocks](../role5-anchor-sampling/experiment-records/phase1-paired_training.csv), [other three shapes and width controls](../role5-anchor-sampling/experiment-records/phase2-individual_runs.csv) |
-| Appendix D.5, Figure 27 and Table 14 | [Training code](train_refined.py), [12 fits](refined/fits.csv), [paired analysis](paired.py), [figure](figures/fit_changes.pdf) |
+| Appendix D.1, Figure 20 and Table 13, near-surface plane error | [165 measurements](anchor_check.csv), [refinement code](anchors.py), [figure](figures/refinement.pdf) |
+| Appendix D.3, Table 14, original random and FPS controls | [Three blocks](../role5-anchor-sampling/experiment-records/phase1-paired_training.csv), [other three shapes and width controls](../role5-anchor-sampling/experiment-records/phase2-individual_runs.csv) |
+| Appendix D.5, Figure 27 and Table 16 | [Training code](train_refined.py), [12 fits](refined/fits.csv), [paired analysis](paired.py), [figure](figures/fit_changes.pdf) |
 
 The geometry check uses 11 Thingi10K shapes, three seeds and five sampling rules. Near-surface plane MAE averaged 0.01782 for refined FPS and 0.01879 for standard FPS. The trained comparison uses four shapes and seeds 42, 43 and 44. Relative to random sampling, refined FPS changed mean test MAE by +12.4% on Three blocks, -20.9% on the harmonic sphere, -1.5% on the wireframe and -0.9% on the star flake. Only the sphere cleared the report's two-standard-error threshold.
 
